@@ -62,7 +62,10 @@ Features:
 - CUUL publisher bar.
 - AJLII journal band.
 - Sky-blue primary journal colour.
-- Black navigation bar for journal menu items.
+- Visible primary links for current issue, archives, and about; secondary links remain in the clearly labelled More menu.
+- High-contrast navigation with wrapped links on small screens and a separate search area on desktop.
+- Search submissions and advanced filters stay within the active journal, preserving the journal theme on results pages.
+- OJS user navigation shows account links when signed in; the standard OJS "Keep me logged in" option controls persistent sign-in.
 - Search area.
 - AI Discovery Assistant signal in the navigation region.
 - Admin-selectable cover-style journal masthead with the journal thumbnail, open-access marker, and optional verified CiteScore and Impact Factor values. The current AJLII heading remains the default.

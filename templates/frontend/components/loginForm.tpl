@@ -67,7 +67,7 @@
 			<div class="col-md-6">
 				<div class="form-group form-check form-group-remember">
 					<input type="checkbox" class="form-check-input" name="remember" id="{$rememberId}" value="1"
-					       checked="$remember">
+					       {if $remember}checked{/if}>
 					<label for="{$rememberId}" class="form-check-label">
 						<small class="form-text">
 							{translate key="user.login.rememberUsernameAndPassword"}

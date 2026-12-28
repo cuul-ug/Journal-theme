@@ -76,6 +76,8 @@ The theme settings can switch between the current AJLII heading and a cover-styl
 
 The PDF viewer can be switched on or off in the theme settings. When off, the PDF.js plugin's standard viewer markup is used.
 
+Journal search forms keep requests and filters within the active journal so results retain the AJLII theme. Account navigation follows OJS login state, and persistent sign-in uses OJS's standard "Keep me logged in" option and server-side session policy.
+
 ## English Standard
 
 All AJLII-authored English interface text, documentation, SEO copy, GEO copy, AEO answer capsules, and structured-data prose should use British English spelling, grammar, and punctuation. Preserve technical identifiers, schema.org property names, file names, code symbols, and official licence URLs exactly as required by OJS, JSON-LD, Creative Commons, and related standards.

@@ -16,6 +16,14 @@
 
 {capture assign="homeUrl"}{url page="index" router=\PKP\core\PKPApplication::ROUTE_PAGE}{/capture}
 {assign var="homeUrl" value=$homeUrl|strip}
+{capture assign="ajliiHeaderSearchUrl"}
+	{if $currentContext}
+		{url journal=$currentContext->getPath() page="search" op="search"}
+	{else}
+		{url page="search" op="search"}
+	{/if}
+{/capture}
+{assign var="ajliiHeaderSearchUrl" value=$ajliiHeaderSearchUrl|strip}
 
 {* Logo or site title. Only use <h1> heading on the homepage.
 	 Otherwise that should go to the page title. *}
@@ -61,7 +69,7 @@
 				</a>
 				<div class="ajlii-header-tools" aria-label="{translate key="common.navigation.user"}">
 					<a class="ajlii-tool-link ajlii-tool-info" href="{url page="information"}" aria-label="{translate key="plugins.themes.ajlii.information.title"}">i</a>
-					<a class="ajlii-tool-link ajlii-tool-user" href="{url page="login"}" data-ajlii-login-open data-bs-toggle="modal" data-bs-target="#loginModal" role="button" aria-haspopup="dialog" aria-controls="loginModal" aria-label="{translate key="user.login"}"><span>{translate key="user.login"}</span></a>
+					{load_menu name="user" id="userNav" ulClass="navbar-nav ajlii-user-nav" liClass="nav-item"}
 				</div>
 			</div>
 		</div>
@@ -117,7 +125,7 @@
 				</a>
 				<div class="ajlii-header-tools" aria-label="{translate key="common.navigation.user"}">
 					<a class="ajlii-tool-link ajlii-tool-info" href="{url page="information"}" aria-label="{translate key="plugins.themes.ajlii.information.title"}">i</a>
-					<a class="ajlii-tool-link ajlii-tool-user" href="{url page="login"}" data-ajlii-login-open data-bs-toggle="modal" data-bs-target="#loginModal" role="button" aria-haspopup="dialog" aria-controls="loginModal" aria-label="{translate key="user.login"}"><span>{translate key="user.login"}</span></a>
+					{load_menu name="user" id="userNav" ulClass="navbar-nav ajlii-user-nav" liClass="nav-item"}
 				</div>
 			</div>
 		</div>
@@ -139,21 +147,28 @@
 		<div class="visually-hidden">{$pageTitleTranslated|escape}</div>
 
 	{* Main navigation *}
-	<nav class="navbar navbar-expand-lg navbar-light ajlii-header-nav" aria-label="{translate key="plugins.themes.ajlii.nav.menu"}">
+	{capture assign="primaryMenu"}
+		{load_menu name="primary" id="primaryNav" ulClass="navbar-nav" liClass="nav-item"}
+	{/capture}
+	<nav class="navbar navbar-expand-lg navbar-light ajlii-header-nav" aria-label="{translate key="plugins.themes.ajlii.nav.primary"}">
+		<div class="ajlii-primary-nav-links">
+			{if !empty(trim($primaryMenu))}
+				{$primaryMenu}
+			{elseif $currentContext}
+				<ul id="primaryNav" class="navbar-nav">
+					<li class="nav-item"><a class="nav-link" href="{url page="issue" op="current"}">{translate key="journal.currentIssue"}</a></li>
+					<li class="nav-item"><a class="nav-link" href="{url page="issue" op="archive"}">{translate key="journal.archives"}</a></li>
+					<li class="nav-item"><a class="nav-link" href="{url page="about"}">{translate key="about.aboutContext"}</a></li>
+				</ul>
+			{/if}
+		</div>
 		<div class="dropdown ajlii-global-menu">
-			<button class="btn ajlii-menu-trigger dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{translate key="plugins.themes.ajlii.nav.menu"}">
-				<span>{translate key="plugins.themes.ajlii.nav.menu"}</span>
+			<button class="btn ajlii-menu-trigger dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{translate key="plugins.themes.ajlii.nav.more"}">
+				<span>{translate key="plugins.themes.ajlii.nav.more"}</span>
 			</button>
 			<div class="dropdown-menu ajlii-nav-dropdown">
-				{capture assign="primaryMenu"}
-					{load_menu name="primary" id="primaryNav" ulClass="navbar-nav" liClass="nav-item"}
-				{/capture}
-				{if !empty(trim($primaryMenu)) || $currentContext}
-					<div class="ajlii-nav-section">{$primaryMenu}</div>
-				{/if}
 				<div class="ajlii-nav-section">
 					<a class="dropdown-item" href="{url page="information"}">{translate key="plugins.themes.ajlii.information.title"}</a>
-					<a class="dropdown-item" href="{url page="issue" op="archive"}">{translate key="journal.archives"}</a>
 					<a class="dropdown-item" href="{url page="announcements"}">{translate key="announcement.announcements"}</a>
 					<a class="dropdown-item" href="{url page="about" op="submissions"}">{translate key="plugins.themes.ajlii.homeTools.makeSubmission"}</a>
 					<a class="dropdown-item" href="{url page="about" op="contact"}">{translate key="plugins.themes.ajlii.footer.contactPage"}</a>
@@ -161,7 +176,7 @@
 			</div>
 		</div>
 
-		<form class="ajlii-header-search" action="{url page="search" op="search"}" method="get" role="search" data-ajlii-header-search>
+		<form class="ajlii-header-search" action="{$ajliiHeaderSearchUrl|escape}" method="get" role="search" data-ajlii-header-search>
 			<label class="visually-hidden" for="ajliiHeaderSearchScope">{translate key="plugins.themes.ajlii.search.scopeLabel"}</label>
 			<select id="ajliiHeaderSearchScope" class="ajlii-header-search-scope" data-ajlii-search-scope aria-label="{translate|escape key="plugins.themes.ajlii.search.scopeLabel"}">
 				<option value="query">{translate key="plugins.themes.ajlii.search.scopeAll"}</option>
@@ -181,9 +196,6 @@
 			<strong>{translate key="plugins.themes.ajlii.aiDiscovery"}</strong>
 		</div>
 	</nav>
-
-	{* Repeat the userNav for positioning on large screens *}
-	{load_menu name="user" id="userNav" ulClass="navbar-nav" liClass="nav-item"}
 
 	{* Language switcher *}
 	{include file="frontend/components/languageSwitcher.tpl" id="languageLargeNav"}

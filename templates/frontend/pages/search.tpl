@@ -65,7 +65,15 @@
 				{capture name="searchFormUrl"}{url escape=false}{/capture}
 				{assign var=formUrlParameters value=[]}{* Prevent Smarty warning *}
 				{$smarty.capture.searchFormUrl|parse_url:$smarty.const.PHP_URL_QUERY|parse_str:$formUrlParameters}
-				<form class="form-search" method="get" action="{$smarty.capture.searchFormUrl|strtok:"?"|escape}">
+				{capture assign="ajliiSearchPageAction"}
+					{if $currentContext}
+						{url journal=$currentContext->getPath() page="search" op="search"}
+					{else}
+						{url page="search" op="search"}
+					{/if}
+				{/capture}
+				{assign var="ajliiSearchPageAction" value=$ajliiSearchPageAction|strip}
+				<form class="form-search" method="get" action="{$ajliiSearchPageAction|escape}">
 					{foreach from=$formUrlParameters key=paramKey item=paramValue}
 						<input type="hidden" name="{$paramKey|escape}" value="{$paramValue|escape}"/>
 					{/foreach}
@@ -106,7 +114,7 @@
 
 					<div class="form-group form-group-buttons">
 						<button class="btn btn-primary" type="submit">{translate key="common.search"}</button>
-						<a class="btn btn-outline-primary" href="{url page="search"}">{translate key="plugins.themes.ajlii.search.clear"}</a>
+						<a class="btn btn-outline-primary" href="{$ajliiSearchPageAction|escape}">{translate key="plugins.themes.ajlii.search.clear"}</a>
 					</div>
 				</form>
 			</aside>
