@@ -82,17 +82,17 @@
 					<{$siteNameTag} class="ajlii-journal-title">
 						<a href="{$homeUrl|escape}">{translate key="plugins.themes.ajlii.journalTitle"}</a>
 					</{$siteNameTag}>
-					<p class="ajlii-masthead-open-access">Gold open access</p>
+					<p class="ajlii-masthead-open-access">{translate key="plugins.themes.ajlii.metric.openAccessValue"}</p>
 				</div>
-				{if $ajliiJournalMastheadCiteScore || $ajliiJournalMastheadImpactFactor}
+				{if $ajliiJournalMastheadCiteScore != '' || $ajliiJournalMastheadImpactFactor != ''}
 					<dl class="ajlii-masthead-metrics" aria-label="Journal metrics">
-						{if $ajliiJournalMastheadCiteScore}
+						{if $ajliiJournalMastheadCiteScore != ''}
 							<div>
 								<dt>CiteScore</dt>
 								<dd>{$ajliiJournalMastheadCiteScore|escape}</dd>
 							</div>
 						{/if}
-						{if $ajliiJournalMastheadImpactFactor}
+						{if $ajliiJournalMastheadImpactFactor != ''}
 							<div>
 								<dt>Impact Factor</dt>
 								<dd>{$ajliiJournalMastheadImpactFactor|escape}</dd>

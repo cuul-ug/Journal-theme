@@ -72,6 +72,8 @@ The theme settings include an editable, multilingual editorial and publication p
 
 These policies support transparent editorial practice but do not guarantee Scopus acceptance or a Q1 ranking. Scopus selection also evaluates content, journal standing, publication regularity, online availability, and other criteria; quartile rankings depend on external citation metrics.
 
+The theme settings can switch between the current AJLII heading and a cover-style journal masthead. The cover uses the journal thumbnail (or falls back to the page-header logo); optional CiteScore and Impact Factor values are shown only when entered. Enter verified current metrics only.
+
 The PDF viewer can be switched on or off in the theme settings. When off, the PDF.js plugin's standard viewer markup is used.
 
 ## English Standard

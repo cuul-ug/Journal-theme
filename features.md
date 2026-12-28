@@ -65,6 +65,7 @@ Features:
 - Black navigation bar for journal menu items.
 - Search area.
 - AI Discovery Assistant signal in the navigation region.
+- Admin-selectable cover-style journal masthead with the journal thumbnail, open-access marker, and optional verified CiteScore and Impact Factor values. The current AJLII heading remains the default.
 
 Example navigation areas:
 

@@ -195,7 +195,7 @@ class AfricanJournalThemePlugin extends ThemePlugin
         $this->addOption('journalHeaderStyle', 'FieldOptions', [
             'type' => 'radio',
             'label' => 'Journal header layout',
-            'description' => 'Choose the current AJLII heading or a cover-style journal masthead.',
+            'description' => 'Choose the current AJLII heading or a cover-style masthead using the journal thumbnail and optional metrics.',
             'options' => [
                 [
                     'value' => 'current',
