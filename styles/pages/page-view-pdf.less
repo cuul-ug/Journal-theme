@@ -9,39 +9,71 @@
  * @link templates/frontend/pages/viewPdf.tpl
  */
 .page-view-pdf {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	height: 100vh;
+	height: 100dvh;
+	overflow: hidden;
 	background: @light-grey;
 }
 
 .pdf-header {
 	display: flex;
-	justify-content: space-around;
-	position: relative;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	flex: 0 0 auto;
 	z-index: 3;
-	padding-top: 10px;
+	padding: 0.6rem 1rem;
+	background: @light-grey;
 }
 
 .pdf-return-article {
-	max-width: 70%;
+	min-width: 0;
+	flex: 1 1 auto;
 	overflow-x: hidden;
 	text-overflow: ellipsis;
 }
 
 .pdf-download-button {
-	max-width: 30%;
+	flex: 0 0 auto;
 }
 
 .pdf-frame {
-	position: absolute;
-	top: 0;
-	left: 0;
-	right: 0;
-	bottom: 0;
-	overflow-y: hidden;
+	position: relative;
+	flex: 1 1 auto;
+	min-height: 0;
+	width: 100%;
+	overflow: hidden;
 
 	iframe {
+		display: block;
 		width: 100%;
 		height: 100%;
-		padding-top: 64px;
+		min-height: 0;
 		border: none;
+	}
+}
+
+.ajlii-editorial-policies {
+	margin-top: 2rem;
+	padding: 1.5rem;
+	border: 1px solid @faded-grey;
+	border-left: 4px solid @primary;
+	background: @contrast;
+
+	h2,
+	h3 {
+		color: @primary-text;
+	}
+
+	h2 {
+		font-size: 1.5rem;
+	}
+
+	h3 {
+		margin-top: 1.5rem;
+		font-size: 1.1rem;
 	}
 }

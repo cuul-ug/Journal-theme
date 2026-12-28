@@ -39,6 +39,11 @@
 	{/if}
 {/strip}{/capture}
 
+{assign var="journalMastheadImage" value=""}
+{if $currentContext}
+	{assign var="journalMastheadImage" value=$currentContext->getLocalizedData('journalThumbnail')}
+{/if}
+
 <!DOCTYPE html>
 <html lang="{$currentLocale|replace:"_":"-"}" xml:lang="{$currentLocale|replace:"_":"-"}">
 {if !$pageTitleTranslated}{capture assign="pageTitleTranslated"}{translate key=$pageTitle}{/capture}{/if}
@@ -46,43 +51,95 @@
 <body dir="{$currentLocaleLangDir|escape|default:"ltr"}">
 
 {* Header *}
-<header class="main-header">
-	<div class="ajlii-publisher-bar">
-		<div class="container ajlii-publisher-inner">
-			<a class="ajlii-publisher-mark" href="https://cuul.or.ug" aria-label="{translate key="plugins.themes.ajlii.publisher"}">
-				<span class="ajlii-publisher-logo" aria-hidden="true">
-					{if $displayPageHeaderLogo}
-						{$brand}
-					{else}
-						CUUL
-					{/if}
-				</span>
-				<span class="ajlii-publisher-subtitle">{translate key="plugins.themes.ajlii.publisher"}</span>
-			</a>
-			<div class="ajlii-header-tools" aria-label="{translate key="common.navigation.user"}">
-				<a class="ajlii-tool-link ajlii-tool-info" href="{url page="information"}" aria-label="{translate key="plugins.themes.ajlii.information.title"}">i</a>
-				<a class="ajlii-tool-link ajlii-tool-user" href="{url page="login"}" data-ajlii-login-open data-bs-toggle="modal" data-bs-target="#loginModal" role="button" aria-haspopup="dialog" aria-controls="loginModal" aria-label="{translate key="user.login"}"><span>{translate key="user.login"}</span></a>
+<header class="main-header{if $ajliiJournalHeaderStyle == 'cover'} ajlii-header-cover-mode{/if}">
+	{if $ajliiJournalHeaderStyle == 'cover'}
+		<div class="ajlii-publisher-bar ajlii-masthead-top">
+			<div class="container ajlii-publisher-inner">
+				<a class="ajlii-publisher-mark" href="https://cuul.or.ug" aria-label="{translate key="plugins.themes.ajlii.publisher"}">
+					<span class="ajlii-publisher-logo" aria-hidden="true">CUUL</span>
+					<span class="ajlii-publisher-subtitle">{translate key="plugins.themes.ajlii.publisher"}</span>
+				</a>
+				<div class="ajlii-header-tools" aria-label="{translate key="common.navigation.user"}">
+					<a class="ajlii-tool-link ajlii-tool-info" href="{url page="information"}" aria-label="{translate key="plugins.themes.ajlii.information.title"}">i</a>
+					<a class="ajlii-tool-link ajlii-tool-user" href="{url page="login"}" data-ajlii-login-open data-bs-toggle="modal" data-bs-target="#loginModal" role="button" aria-haspopup="dialog" aria-controls="loginModal" aria-label="{translate key="user.login"}"><span>{translate key="user.login"}</span></a>
+				</div>
 			</div>
 		</div>
-	</div>
 
-	<div class="ajlii-journal-band">
-		<div class="container ajlii-journal-inner">
-			<{$siteNameTag} class="ajlii-journal-title">
-				<a href="{$homeUrl|escape}">{translate key="plugins.themes.ajlii.journalTitle"}</a>
-			</{$siteNameTag}>
-			<div class="ajlii-cuul-badge" aria-label="{translate key="plugins.themes.ajlii.publisher"}">
-				<span>CUUL</span>
-				<small>Open Access<br>Knowledge</small>
+		<div class="ajlii-masthead-band">
+			<div class="container ajlii-masthead-inner">
+				<div class="ajlii-masthead-cover">
+					{if $journalMastheadImage}
+						<img src="{$publicFilesDir}/{$journalMastheadImage.uploadName|escape:"url"}"
+							{if $journalMastheadImage.altText}alt="{$journalMastheadImage.altText|escape}"{else}alt="{translate key="plugins.themes.ajlii.journalTitle"}"{/if}>
+					{elseif $displayPageHeaderLogo}
+						<div class="ajlii-masthead-cover-logo">{$brand}</div>
+					{else}
+						<span class="ajlii-masthead-cover-fallback" aria-hidden="true">AJLII</span>
+					{/if}
+				</div>
+				<div class="ajlii-masthead-identity">
+					<{$siteNameTag} class="ajlii-journal-title">
+						<a href="{$homeUrl|escape}">{translate key="plugins.themes.ajlii.journalTitle"}</a>
+					</{$siteNameTag}>
+					<p class="ajlii-masthead-open-access">Gold open access</p>
+				</div>
+				{if $ajliiJournalMastheadCiteScore || $ajliiJournalMastheadImpactFactor}
+					<dl class="ajlii-masthead-metrics" aria-label="Journal metrics">
+						{if $ajliiJournalMastheadCiteScore}
+							<div>
+								<dt>CiteScore</dt>
+								<dd>{$ajliiJournalMastheadCiteScore|escape}</dd>
+							</div>
+						{/if}
+						{if $ajliiJournalMastheadImpactFactor}
+							<div>
+								<dt>Impact Factor</dt>
+								<dd>{$ajliiJournalMastheadImpactFactor|escape}</dd>
+							</div>
+						{/if}
+					</dl>
+				{/if}
 			</div>
 		</div>
-	</div>
+	{else}
+		<div class="ajlii-publisher-bar">
+			<div class="container ajlii-publisher-inner">
+				<a class="ajlii-publisher-mark" href="https://cuul.or.ug" aria-label="{translate key="plugins.themes.ajlii.publisher"}">
+					<span class="ajlii-publisher-logo" aria-hidden="true">
+						{if $displayPageHeaderLogo}
+							{$brand}
+						{else}
+							CUUL
+						{/if}
+					</span>
+					<span class="ajlii-publisher-subtitle">{translate key="plugins.themes.ajlii.publisher"}</span>
+				</a>
+				<div class="ajlii-header-tools" aria-label="{translate key="common.navigation.user"}">
+					<a class="ajlii-tool-link ajlii-tool-info" href="{url page="information"}" aria-label="{translate key="plugins.themes.ajlii.information.title"}">i</a>
+					<a class="ajlii-tool-link ajlii-tool-user" href="{url page="login"}" data-ajlii-login-open data-bs-toggle="modal" data-bs-target="#loginModal" role="button" aria-haspopup="dialog" aria-controls="loginModal" aria-label="{translate key="user.login"}"><span>{translate key="user.login"}</span></a>
+				</div>
+			</div>
+		</div>
+
+		<div class="ajlii-journal-band">
+			<div class="container ajlii-journal-inner">
+				<{$siteNameTag} class="ajlii-journal-title">
+					<a href="{$homeUrl|escape}">{translate key="plugins.themes.ajlii.journalTitle"}</a>
+				</{$siteNameTag}>
+				<div class="ajlii-cuul-badge" aria-label="{translate key="plugins.themes.ajlii.publisher"}">
+					<span>CUUL</span>
+					<small>Open Access<br>Knowledge</small>
+				</div>
+			</div>
+		</div>
+	{/if}
 
 	<div class="container ajlii-nav-container">
 		<div class="visually-hidden">{$pageTitleTranslated|escape}</div>
 
 	{* Main navigation *}
-	<nav class="navbar navbar-expand-lg navbar-light ajlii-header-nav" aria-label="{translate key="common.navigation"}">
+	<nav class="navbar navbar-expand-lg navbar-light ajlii-header-nav" aria-label="{translate key="plugins.themes.ajlii.nav.menu"}">
 		<div class="dropdown ajlii-global-menu">
 			<button class="btn ajlii-menu-trigger dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{translate key="plugins.themes.ajlii.nav.menu"}">
 				<span>{translate key="plugins.themes.ajlii.nav.menu"}</span>

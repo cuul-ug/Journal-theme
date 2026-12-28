@@ -175,6 +175,89 @@ class AfricanJournalThemePlugin extends ThemePlugin
             'default' => '1',
         ]);
 
+        $this->addOption('pdfViewerEnabled', 'FieldOptions', [
+            'type' => 'radio',
+            'label' => 'AJLII PDF viewer',
+            'description' => 'Turn off to use the PDF.js plugin default viewer without AJLII viewer chrome.',
+            'options' => [
+                [
+                    'value' => '1',
+                    'label' => 'On',
+                ],
+                [
+                    'value' => '0',
+                    'label' => 'Off',
+                ],
+            ],
+            'default' => '1',
+        ]);
+
+        $this->addOption('journalHeaderStyle', 'FieldOptions', [
+            'type' => 'radio',
+            'label' => 'Journal header layout',
+            'description' => 'Choose the current AJLII heading or a cover-style journal masthead.',
+            'options' => [
+                [
+                    'value' => 'current',
+                    'label' => 'Current AJLII heading',
+                ],
+                [
+                    'value' => 'cover',
+                    'label' => 'Cover and journal metrics',
+                ],
+            ],
+            'default' => 'current',
+        ]);
+
+        $this->addOption('journalMastheadCiteScore', 'FieldText', [
+            'label' => 'Journal CiteScore',
+            'description' => 'Optional verified value shown in the cover-style masthead. Leave blank if not currently indexed or verified.',
+            'default' => '',
+        ]);
+
+        $this->addOption('journalMastheadImpactFactor', 'FieldText', [
+            'label' => 'Journal Impact Factor',
+            'description' => 'Optional verified value shown in the cover-style masthead. Leave blank if not currently indexed or verified.',
+            'default' => '',
+        ]);
+
+        $defaultEditorialPolicies = <<<'POLICIES'
+<h2>Editorial and publication policies</h2>
+<p>AJLII is a peer-reviewed, gold open-access journal published by the Consortium of Uganda University Libraries. These policies describe the journal's editorial standards and apply to authors, editors and reviewers.</p>
+<h3>Editorial scope and independence</h3>
+<p>Editors assess submissions against the journal's published aims and scope, scholarly contribution and research integrity. Editorial decisions are based on the quality and relevance of the work, not on commercial interests, author identity or ability to pay publication charges. Editors must declare conflicts of interest and recuse themselves when necessary.</p>
+<h3>Peer review</h3>
+<p>Research articles undergo double-anonymous peer review by qualified subject and methodological specialists. Editors screen submissions before review, select reviewers with relevant expertise, protect confidential materials and make the final publication decision. Reviewers must provide objective, evidence-based feedback and disclose any conflict of interest.</p>
+<h3>Publication ethics and research integrity</h3>
+<p>Authors must submit original work, credit sources, disclose funding and competing interests, and obtain permissions for reused material. The journal investigates credible allegations of plagiarism, duplicate publication, data fabrication or falsification, authorship disputes and other misconduct fairly and confidentially, using recognised publication-ethics guidance where appropriate.</p>
+<h3>Authorship and contributor responsibility</h3>
+<p>All listed authors must have made a substantial contribution, approve the submitted and published versions, and accept responsibility for the integrity of the work. The corresponding author confirms that all contributors agree to submission. Requests to change authorship after submission require written agreement from all affected authors and editorial approval.</p>
+<h3>Competing interests and funding</h3>
+<p>Authors must disclose financial and non-financial interests, funding sources and the funder's role. Editors and reviewers must disclose relevant interests and withdraw from handling a submission when impartiality could reasonably be questioned.</p>
+<h3>Research involving people or sensitive data</h3>
+<p>Authors must report applicable ethics approval, informed consent and safeguards for participant privacy. Identifiable information must not be published without appropriate permission. Editors may request supporting documentation when needed to assess ethical compliance.</p>
+<h3>Generative AI and assisted technologies</h3>
+<p>Authors must disclose material use of generative AI or AI-assisted tools in manuscript preparation or research, describe the tool's role, and verify all generated material. AI tools cannot be listed as authors; human authors remain responsible for accuracy, originality, attribution and integrity. Editors and reviewers must protect confidential submissions and must not enter them into external AI services without authorisation.</p>
+<h3>Complaints and appeals</h3>
+<p>Authors may appeal an editorial decision or raise a concern by writing to the editorial office with the article details and supporting reasons. A suitably independent editor or publisher representative reviews the matter. Appeals do not guarantee a change of decision and do not bypass peer review. Complaints about editorial conduct are handled confidentially and without retaliation.</p>
+<h3>Corrections, retractions and expressions of concern</h3>
+<p>When a published article contains a material error or integrity concern, the journal assesses the evidence and may publish a correction, expression of concern or retraction. Notices identify the affected work, explain the reason and remain linked to the article record. Retractions are reserved for serious problems that invalidate findings or undermine the integrity of the publication record.</p>
+<h3>Open access, copyright and publication charges</h3>
+<p>AJLII provides immediate open access to its published content under the Creative Commons Attribution 4.0 International licence. The current article processing charge is USD 25. Fee-waiver arrangements for CUUL conference presenters are described in the journal's author guidance. Payment or waiver decisions do not affect editorial assessment.</p>
+<h3>Publication schedule and digital preservation</h3>
+<p>AJLII publishes two issues each year, scheduled for June and December. The journal will communicate material schedule changes to readers. The publisher should keep the journal's digital-preservation and archiving arrangements current in its public journal information and only name services that are actively configured.</p>
+<h3>Research data and transparency</h3>
+<p>Authors should include a data-availability statement and cite any repository or supporting materials where applicable. Shared data must respect consent, confidentiality, licensing and legal restrictions. Editors may request clarification when data availability is necessary to assess the reported research.</p>
+POLICIES;
+
+        $this->addOption('editorialPolicies', 'FieldRichTextarea', [
+            'label' => 'Editorial and publication policies',
+            'description' => "Editable, multilingual policy draft displayed on the public About page. Review it against the journal's actual procedures, charges and preservation services before publication.",
+            'isMultilingual' => true,
+            'default' => ['en_US' => $defaultEditorialPolicies],
+            'toolbar' => 'formatselect | bold italic | bullist numlist | link',
+        ]);
+
         for ($slideIndex = 1; $slideIndex <= 5; $slideIndex++) {
             foreach ([
                 'ImageUrl' => __('plugins.themes.ajlii.option.heroSlideImageUrl.description'),
@@ -364,6 +447,16 @@ class AfricanJournalThemePlugin extends ThemePlugin
                 }
             }
 
+            $issns = [];
+            if ($context) {
+                foreach (['onlineIssn', 'printIssn'] as $issnSetting) {
+                    $issn = trim((string) $context->getSetting($issnSetting));
+                    if ($issn !== '') {
+                        $issns[$issn] = $issn;
+                    }
+                }
+            }
+
             $templateMgr->assign([
                 'languageToggleLocales' => $locales,
                 'loginUrl' => $loginUrl,
@@ -371,7 +464,15 @@ class AfricanJournalThemePlugin extends ThemePlugin
                 'ajliiHomepageSliderEnabled' => $this->getOption('heroSliderEnabled') !== '0',
                 'ajliiHomepageSliderAutoplay' => $this->getOption('heroSliderAutoplay') !== '0',
                 'ajliiHomepageSliderSlides' => $this->getHeroSliderSlides(),
+                'ajliiPdfViewerEnabled' => $this->getOption('pdfViewerEnabled') !== '0',
+                'ajliiJournalHeaderStyle' => $this->getOption('journalHeaderStyle') === 'cover' ? 'cover' : 'current',
+                'ajliiJournalMastheadCiteScore' => trim((string) $this->getOption('journalMastheadCiteScore')),
+                'ajliiJournalMastheadImpactFactor' => trim((string) $this->getOption('journalMastheadImpactFactor')),
                 'ajliiHomepageFeatureCards' => $this->getHomeFeatureCards($request),
+                'ajliiEditorialPolicies' => $this->getLocalizedOption('editorialPolicies', Locale::getLocale())
+                    ?: $this->getLocalizedOption('editorialPolicies', 'en_US')
+                    ?: '',
+                'ajliiIssns' => array_values($issns),
                 'ajliiAiProvider' => $this->getOption('aiProvider') ?: 'openai',
                 'ajliiAiModel' => $this->getOption('aiModel') ?: '',
                 'ajliiAiProxyUrl' => $this->getOption('aiProxyUrl') ?: '',

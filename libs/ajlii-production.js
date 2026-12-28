@@ -94,10 +94,39 @@
 		const widget = document.querySelector('[data-ajlii-cookie-consent]');
 		const settingsButtons = document.querySelectorAll('[data-cookie-settings]');
 		const storageKey = 'ajliiCookieConsent.v1';
+		const noticeSeenKey = 'ajliiCookieNoticeSeen.v1';
 		const defaults = { necessary: true, performance: false, functional: false, targeting: false, updatedAt: null };
 		if (!widget) return;
 		const banner = widget.querySelector('.ajlii-cookie-banner');
 		const modal = widget.querySelector('[data-cookie-modal]');
+		let autoDismissTimer = null;
+
+		const noticeWasSeen = function () {
+			try {
+				return sessionStorage.getItem(noticeSeenKey) === '1';
+			} catch (error) {
+				return false;
+			}
+		};
+
+		const markNoticeSeen = function () {
+			try {
+				sessionStorage.setItem(noticeSeenKey, '1');
+			} catch (error) {}
+		};
+
+		const stopAutoDismiss = function () {
+			if (autoDismissTimer) {
+				window.clearTimeout(autoDismissTimer);
+				autoDismissTimer = null;
+			}
+		};
+
+		const dismissNotice = function () {
+			markNoticeSeen();
+			if (banner) banner.hidden = true;
+			if (!modal || modal.hidden) widget.hidden = true;
+		};
 
 		const storedValue = function () {
 			try {
@@ -131,10 +160,12 @@
 		};
 
 		const save = function (nextState) {
+			stopAutoDismiss();
 			state = Object.assign({}, defaults, nextState, { necessary: true, updatedAt: new Date().toISOString() });
 			try {
 				sessionStorage.setItem(storageKey, JSON.stringify(state));
 			} catch (error) {}
+			markNoticeSeen();
 			syncInputs();
 			publish();
 			if (banner) banner.hidden = true;
@@ -150,9 +181,10 @@
 		};
 
 		const openSettings = function () {
+			stopAutoDismiss();
 			syncInputs();
 			widget.hidden = false;
-			if (banner && !storedValue()) banner.hidden = false;
+			if (banner && !storedValue() && !noticeWasSeen()) banner.hidden = false;
 			if (modal) modal.hidden = false;
 			const firstInput = widget.querySelector('[data-cookie-category]');
 			if (firstInput) firstInput.focus();
@@ -178,7 +210,8 @@
 					return;
 				}
 				if (action === 'close') {
-					if (banner) banner.hidden = true;
+					stopAutoDismiss();
+					dismissNotice();
 					if (modal) modal.hidden = true;
 					widget.hidden = true;
 					return;
@@ -207,8 +240,9 @@
 			save: save
 		};
 
-		if (!storedValue()) {
+		if (!storedValue() && !noticeWasSeen()) {
 			openBanner();
+			autoDismissTimer = window.setTimeout(dismissNotice, 10000);
 		} else {
 			widget.hidden = true;
 			if (banner) banner.hidden = true;

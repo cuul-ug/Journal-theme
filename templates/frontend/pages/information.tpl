@@ -34,8 +34,8 @@
 			<ul>
 				<li><a href="{url page="about" op="submissions"}">{translate key="plugins.themes.ajlii.information.authorGuidelines"}</a></li>
 				<li><a href="{url page="about" op="submissions"}">{translate key="plugins.themes.ajlii.information.apc"}</a></li>
-				<li><a href="{url page="about"}">{translate key="plugins.themes.ajlii.information.peerReview"}</a></li>
-				<li><a href="{url page="about"}">{translate key="plugins.themes.ajlii.information.ethics"}</a></li>
+				<li><a href="{url page="about"}#ajliiPublicationPolicies">{translate key="plugins.themes.ajlii.information.peerReview"}</a></li>
+				<li><a href="{url page="about"}#ajliiPublicationPolicies">{translate key="plugins.themes.ajlii.information.ethics"}</a></li>
 				<li><a href="{url page="information" op="authors"}">{translate key="plugins.themes.ajlii.footer.forAuthors"}</a></li>
 			</ul>
 		</article>

@@ -24,11 +24,18 @@ The theme supports generative and answer engine discovery through:
 - FAQPage JSON-LD for common AI/search questions about AJLII;
 - journal-level Periodical JSON-LD with mission, focus areas, ethics, access model, publisher, audience, and sameAs authority links;
 - article-level ScholarlyArticle JSON-LD with title, abstract, authors, ORCID links, DOI, publication date, keywords, references, licence, and publisher;
+- journal-level Periodical JSON-LD including the configured print and online ISSNs;
 - freshness signals through visible update text and dateModified metadata;
 - configurable official profile links for website, ORCID, DOAJ, Crossref, Google Scholar, LinkedIn, YouTube, and repository/archive pages;
 - an optional AI and referral citation monitor endpoint that receives lightweight page, referrer, source, timestamp, and user-agent events.
 
 Configure authority URLs and the citation monitor endpoint in the theme settings. The monitor endpoint must be an HTTPS URL owned by the journal or institution.
+
+## Cookie consent and visitor analytics
+
+The cookie notice appears once per browser tab session and closes automatically after 10 seconds. Dismissing the notice does not grant optional cookie consent; visitors can reopen cookie settings at any time, and optional choices are limited to the current session.
+
+The citation monitor is not a country/city analytics dashboard. Geographic visit reporting requires an institution-managed server-side collector and dashboard; the theme does not resolve visitor locations or send geographic analytics without that integration.
 
 ## Plugin Identity
 
@@ -60,6 +67,12 @@ The theme uses a restrained scholarly layout:
 - serif article typography and sans-serif interface text;
 - simple cards, alerts, buttons, and navigation treatment;
 - accessible link and focus states.
+
+The theme settings include an editable, multilingual editorial and publication policy draft, displayed on the public About page. It covers peer review, publication ethics, authorship, competing interests, AI use, complaints and appeals, corrections and retractions, open access, charges, publication schedule, and research data. The journal should review and localise the draft to match its actual procedures before publication.
+
+These policies support transparent editorial practice but do not guarantee Scopus acceptance or a Q1 ranking. Scopus selection also evaluates content, journal standing, publication regularity, online availability, and other criteria; quartile rankings depend on external citation metrics.
+
+The PDF viewer can be switched on or off in the theme settings. When off, the PDF.js plugin's standard viewer markup is used.
 
 ## English Standard
 

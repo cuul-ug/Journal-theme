@@ -135,6 +135,10 @@
 					<div class="homepage-journal-description long-text" id="homepageDescription">
 						{$journalDescription|strip_unsafe_html}
 					</div>
+					<div class="homepage-description-buttons hidden" id="homepageDescriptionButtons">
+						<button type="button" class="btn btn-link hidden" id="homepageDescriptionMore" aria-controls="homepageDescription">{translate key="common.more"}</button>
+						<button type="button" class="btn btn-link hidden" id="homepageDescriptionLess" aria-controls="homepageDescription">{translate key="common.close"}</button>
+					</div>
 				{else}
 					<p>{translate key="plugins.themes.ajlii.currentIssueFallback"}</p>
 				{/if}

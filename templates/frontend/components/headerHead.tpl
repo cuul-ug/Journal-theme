@@ -85,6 +85,13 @@
 		"@type": "Periodical",
 		"name": "{$ajliiJournalTitle|escape:"javascript"}",
 		"alternateName": "AJLII",
+		{if $ajliiIssns}
+		"issn": [
+			{foreach from=$ajliiIssns item=issn name=ajliiIssn}
+				"{$issn|escape:"javascript"}"{if !$smarty.foreach.ajliiIssn.last},{/if}
+			{/foreach}
+		],
+		{/if}
 		"description": "{$ajliiSeoDescription|escape:"javascript"}",
 		"abstract": "{$ajliiSeoMission|escape:"javascript"}",
 		"publisher": {ldelim}
