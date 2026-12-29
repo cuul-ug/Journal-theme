@@ -3,8 +3,8 @@
 /**
  * @file plugins/themes/ajlii/AfricanJournalThemePlugin.inc.php
  *
- * Copyright (c) 2014-2025 Simon Fraser University
- * Copyright (c) 2003-2025 John Willinsky
+ * Copyright (c) 2014-2026 Simon Fraser University
+ * Copyright (c) 2003-2026 John Willinsky
  * Distributed under the GNU GPL v3. For full terms see the file docs/COPYING.
  *
  * @class AfricanJournalThemePlugin
@@ -92,6 +92,12 @@ class AfricanJournalThemePlugin extends ThemePlugin
         $this->addOption('citationMonitorUrl', 'FieldText', [
             'label' => __('plugins.themes.ajlii.option.citationMonitorUrl.label'),
             'description' => __('plugins.themes.ajlii.option.citationMonitorUrl.description'),
+            'default' => '',
+        ]);
+
+        $this->addOption('altmetricEndpoint', 'FieldText', [
+            'label' => __('plugins.themes.ajlii.option.altmetricEndpoint.label'),
+            'description' => __('plugins.themes.ajlii.option.altmetricEndpoint.description'),
             'default' => '',
         ]);
 
@@ -224,40 +230,79 @@ class AfricanJournalThemePlugin extends ThemePlugin
         ]);
 
         $defaultEditorialPolicies = <<<'POLICIES'
-<h2>Editorial and publication policies</h2>
-<p>AJLII is a peer-reviewed, gold open-access journal published by the Consortium of Uganda University Libraries. These policies describe the journal's editorial standards and apply to authors, editors and reviewers.</p>
-<h3>Editorial scope and independence</h3>
-<p>Editors assess submissions against the journal's published aims and scope, scholarly contribution and research integrity. Editorial decisions are based on the quality and relevance of the work, not on commercial interests, author identity or ability to pay publication charges. Editors must declare conflicts of interest and recuse themselves when necessary.</p>
+<h2>AJLII journal policies and information</h2>
+<p><strong>Draft for editorial and publisher review.</strong> The text below is editable in Theme Settings. Confirm every operational detail, contact route, fee, service and governance commitment against current AJLII practice and obtain the required approval before selecting “Publish”. No indexing, preservation service, contact person or review deadline is claimed here unless verified by the journal.</p>
+<h3>About AJLII</h3>
+<p>The African Journal of Library and Information Innovations (AJLII) is published by the Consortium of Uganda University Libraries (CUUL). The journal provides a scholarly forum for research, practice and innovation in library and information services, information science and related fields, with attention to African contexts and knowledge systems.</p>
+<h3>Aims and scope</h3>
+<p>AJLII considers original research, reviews and practice-focused scholarship relevant to libraries, archives, information services, scholarly communication, digital inclusion, information technology, knowledge organisation and related areas. Authors should explain the contribution and relevance of their work, use appropriate methods and cite sources accurately. Finalise the accepted article types and any scope exclusions in the journal's author guidance.</p>
+<h3>Editorial governance</h3>
+<p>The editor and editorial board oversee the journal's scope, peer review and publication decisions. Editorial responsibilities, affiliations and any appointment terms should be kept current in the OJS Editorial Masthead. Editors must declare conflicts and recuse themselves where impartiality could reasonably be questioned. The publisher and sponsor do not direct decisions on individual manuscripts.</p>
 <h3>Peer review</h3>
-<p>Research articles undergo double-anonymous peer review by qualified subject and methodological specialists. Editors screen submissions before review, select reviewers with relevant expertise, protect confidential materials and make the final publication decision. Reviewers must provide objective, evidence-based feedback and disclose any conflict of interest.</p>
-<h3>Publication ethics and research integrity</h3>
-<p>Authors must submit original work, credit sources, disclose funding and competing interests, and obtain permissions for reused material. The journal investigates credible allegations of plagiarism, duplicate publication, data fabrication or falsification, authorship disputes and other misconduct fairly and confidentially, using recognised publication-ethics guidance where appropriate.</p>
-<h3>Authorship and contributor responsibility</h3>
-<p>All listed authors must have made a substantial contribution, approve the submitted and published versions, and accept responsibility for the integrity of the work. The corresponding author confirms that all contributors agree to submission. Requests to change authorship after submission require written agreement from all affected authors and editorial approval.</p>
-<h3>Competing interests and funding</h3>
-<p>Authors must disclose financial and non-financial interests, funding sources and the funder's role. Editors and reviewers must disclose relevant interests and withdraw from handling a submission when impartiality could reasonably be questioned.</p>
-<h3>Research involving people or sensitive data</h3>
-<p>Authors must report applicable ethics approval, informed consent and safeguards for participant privacy. Identifiable information must not be published without appropriate permission. Editors may request supporting documentation when needed to assess ethical compliance.</p>
+<p>Research submissions are assessed by editors and, where appropriate, independent subject and methodological reviewers. The journal's intended model is double-anonymous review when submissions can be anonymised; editors should explain any exceptions to authors. Reviewers provide evidence-based feedback, protect confidential material, disclose conflicts and do not use unpublished work for personal advantage. Editors make the final decision. Publish review-time targets only after the editorial office confirms that they are supportable.</p>
+<h3>Reviewer guidelines</h3>
+<p>Reviewers should assess originality, relevance, methods, evidence, clarity, ethical safeguards and the validity of conclusions. Comments should be constructive, specific and respectful. Reviewers should identify relevant uncited work without requesting inappropriate citations, report suspected integrity concerns confidentially to the editor, and decline assignments outside their expertise or affected by a conflict of interest. Reviewers must not upload confidential submissions to external services, including generative AI tools, without explicit authorisation.</p>
+<h3>Author guidelines</h3>
+<p>Submissions must be relevant to AJLII, original, clearly written and prepared according to the current OJS author instructions. Authors are responsible for accurate citations, permissions, ethics statements, funding and competing-interest disclosures, and a data-availability statement where applicable. The corresponding author must ensure that all contributors approve the submission and the author list. File formats, length limits and reference style should be stated in the current submission instructions.</p>
+<h3>Submission checklist</h3>
+<ul><li>The work is within the journal's scope and is not under consideration elsewhere, except where the editor has agreed otherwise.</li><li>All authors approve the submitted version and author order.</li><li>Identifying details are removed from files prepared for anonymous review where required.</li><li>Permissions, ethics approval, consent, funding, conflicts and data-availability information are supplied when relevant.</li><li>References and reused material are properly attributed and licensed.</li></ul>
+<h3>Publication ethics and malpractice</h3>
+<p>AJLII expects honest reporting, proper attribution, transparent methods and responsible authorship. The journal assesses credible concerns about plagiarism, duplicate publication, fabricated or falsified data, undisclosed conflicts, inappropriate authorship and other misconduct fairly and confidentially. Editors may request original data or supporting records, contact institutions where warranted, and issue a correction, expression of concern or retraction when the evidence supports it.</p>
+<h3>Authorship and contributor roles</h3>
+<p>Authorship is reserved for people who made a substantial scholarly contribution, approved the final work and accept responsibility for their contribution. Other contributions should be acknowledged with permission. The corresponding author confirms agreement from all authors. After submission, author-list changes require a reason and written agreement from all affected authors and editorial approval. Generative AI systems cannot be authors.</p>
+<h3>Conflicts of interest and funding</h3>
+<p>Authors must declare financial and non-financial interests that could influence, or appear to influence, the work and identify funding sources and the funder's role. Editors and reviewers must disclose relevant interests and withdraw from a decision when independence may be compromised. The journal should record and publish disclosures with the article when appropriate.</p>
+<h3>Research ethics and data</h3>
+<p>Authors must report relevant ethics committee approval, informed consent and safeguards for people, communities and sensitive information. Identifiable information must not be published without appropriate permission. Data and materials should be shared where lawful and ethical, with restrictions explained. Editors may request ethics documentation or supporting data when needed to assess the research.</p>
+<h3>Plagiarism and similarity screening</h3>
+<p>Submissions may be screened for textual similarity and attribution concerns. A similarity score is a prompt for editorial assessment, not by itself proof of misconduct. Editors review context, sources and author responses before deciding whether further action is warranted. Name a screening vendor only after confirming the service is licensed and in active use.</p>
 <h3>Generative AI and assisted technologies</h3>
-<p>Authors must disclose material use of generative AI or AI-assisted tools in manuscript preparation or research, describe the tool's role, and verify all generated material. AI tools cannot be listed as authors; human authors remain responsible for accuracy, originality, attribution and integrity. Editors and reviewers must protect confidential submissions and must not enter them into external AI services without authorisation.</p>
+<p>Authors must disclose material use of generative AI or AI-assisted tools in research or manuscript preparation, describe the tool's role and verify all output. Human authors remain responsible for accuracy, originality, citations and integrity. Editors and reviewers must protect confidential submissions and must not place them in external AI services without authorisation. AI-generated content must not be presented as a source or evidence without appropriate verification and disclosure.</p>
+<h3>Corrections, retractions and withdrawals</h3>
+<p>Before publication, authors may request withdrawal through the editorial office with reasons and co-author agreement. After publication, AJLII assesses material errors and integrity concerns and may publish a correction, expression of concern or retraction. Notices identify the affected article, explain the action and remain linked to the publication record. Retraction is used when serious problems undermine the reliability or integrity of the work.</p>
+<h3>Misconduct allegations</h3>
+<p>Anyone may raise a specific, evidence-based concern with the editorial office. The journal acknowledges and assesses allegations confidentially, gives affected authors a fair opportunity to respond, and seeks independent or institutional input where appropriate. The journal avoids prejudging unresolved claims and records the outcome and any action taken.</p>
 <h3>Complaints and appeals</h3>
-<p>Authors may appeal an editorial decision or raise a concern by writing to the editorial office with the article details and supporting reasons. A suitably independent editor or publisher representative reviews the matter. Appeals do not guarantee a change of decision and do not bypass peer review. Complaints about editorial conduct are handled confidentially and without retaliation.</p>
-<h3>Corrections, retractions and expressions of concern</h3>
-<p>When a published article contains a material error or integrity concern, the journal assesses the evidence and may publish a correction, expression of concern or retraction. Notices identify the affected work, explain the reason and remain linked to the article record. Retractions are reserved for serious problems that invalidate findings or undermine the integrity of the publication record.</p>
-<h3>Open access, copyright and publication charges</h3>
-<p>AJLII provides immediate open access to its published content under the Creative Commons Attribution 4.0 International licence. The current article processing charge is USD 25. Fee-waiver arrangements for CUUL conference presenters are described in the journal's author guidance. Payment or waiver decisions do not affect editorial assessment.</p>
-<h3>Publication schedule and digital preservation</h3>
-<p>AJLII publishes two issues each year, scheduled for June and December. The journal will communicate material schedule changes to readers. The publisher should keep the journal's digital-preservation and archiving arrangements current in its public journal information and only name services that are actively configured.</p>
-<h3>Research data and transparency</h3>
-<p>Authors should include a data-availability statement and cite any repository or supporting materials where applicable. Shared data must respect consent, confidentiality, licensing and legal restrictions. Editors may request clarification when data availability is necessary to assess the reported research.</p>
+<p>Authors may appeal a decision by providing the manuscript details, decision date and specific grounds. Complaints about editorial conduct should be sent to a suitably independent publisher representative. A person not involved in the original decision reviews the matter where possible. An appeal does not guarantee a changed decision or bypass peer review, and retaliation for good-faith complaints is not acceptable. Confirm and publish the responsible contact route before enabling this policy.</p>
+<h3>Open access</h3>
+<p>AJLII intends to provide immediate open access to published articles. The journal's current licence, reuse conditions and any exceptions must be displayed with each article and confirmed in OJS before publication of this policy.</p>
+<h3>Copyright and licensing</h3>
+<p>Authors retain or transfer rights according to the agreement presented by the journal at submission. The applicable Creative Commons licence and copyright holder must be stated on each published work. Do not apply a licence retroactively or claim a licence that differs from the article record.</p>
+<h3>Self-archiving</h3>
+<p>Authors should follow the licence and version terms displayed for their article when sharing work in repositories or on personal and institutional sites. The journal should specify permitted versions, attribution and any embargo only after confirming its publishing agreement and repository policy.</p>
+<h3>Article processing charges and waivers</h3>
+<p>AJLII's existing author information lists an article processing charge of USD 25 and a waiver arrangement for eligible CUUL conference presenters. Confirm the current amount, currency, eligibility, payment timing and waiver procedure before publishing. Ability to pay or waiver status must not influence editorial assessment.</p>
+<h3>Digital preservation</h3>
+<p>The publisher should maintain and test a documented preservation and backup plan. This page intentionally does not name a preservation network or promise a backup schedule; add only services and procedures that are actively configured and verified.</p>
+<h3>Privacy</h3>
+<p>OJS processes account and submission information to operate the journal. Optional theme features may send article title, abstract, visible text, page URL and a question to the institution-configured AI proxy when a visitor actively uses the assistant. If enabled and accepted under the site's performance-cookie choice, the citation-monitor endpoint receives page URL, title, referrer, source, browser user-agent and timestamp. The journal must disclose the proxy and monitor operators, retention, international transfers and contact for privacy requests in its approved privacy notice. Cookie choices can be changed through the consent control.</p>
+<h3>Advertising and sponsorship</h3>
+<p>Any advertising or sponsorship must be clearly separated from editorial decisions and labelled. The journal should state whether it accepts advertising, who reviews it and how sponsors are prevented from influencing editorial content. Do not publish a categorical statement until current practice is confirmed.</p>
+<h3>Indexing and metrics</h3>
+<p>List only databases and services that have formally accepted and currently index AJLII. CiteScore, Impact Factor and other performance metrics should be displayed only with a source and reporting period that the journal has verified. Altmetric counts, when configured, indicate online attention and are not measures of research quality or endorsement.</p>
+<h3>Contact</h3>
+<p>Use the contact details maintained in the OJS journal settings and the journal's Contact page for editorial, ethics, complaints and privacy enquiries. Ensure those routes are monitored and identify a separate independent contact for complaints when required.</p>
+<h3>Journal identifier</h3>
+<p>ISSN: 3136-6562.</p>
 POLICIES;
 
         $this->addOption('editorialPolicies', 'FieldRichTextarea', [
             'label' => 'Editorial and publication policies',
-            'description' => "Editable, multilingual policy draft displayed on the public About page. Review it against the journal's actual procedures, charges and preservation services before publication.",
+            'description' => "Editable, multilingual AJLII policy centre draft. Confirm the operational facts, contacts and required editorial/publisher approvals before enabling public display.",
             'isMultilingual' => true,
             'default' => ['en_US' => $defaultEditorialPolicies],
             'toolbar' => 'formatselect | bold italic | bullist numlist | link',
+        ]);
+
+        $this->addOption('policyPagesPublished', 'FieldOptions', [
+            'type' => 'radio',
+            'label' => __('plugins.themes.ajlii.option.policyPagesPublished.label'),
+            'description' => __('plugins.themes.ajlii.option.policyPagesPublished.description'),
+            'options' => [
+                ['value' => '0', 'label' => __('plugins.themes.ajlii.option.policyPagesPublished.no')],
+                ['value' => '1', 'label' => __('plugins.themes.ajlii.option.policyPagesPublished.yes')],
+            ],
+            'default' => '0',
         ]);
 
         for ($slideIndex = 1; $slideIndex <= 5; $slideIndex++) {
@@ -374,6 +419,7 @@ POLICIES;
     public function saveOption($name, $value, $contextId = null) {
         // Validate the base colour setting value.
         if ($name == 'baseColour' && !preg_match('/^#[0-9a-fA-F]{1,6}$/', $value)) $value = null; // pkp/pkp-lib#11974
+        if ($name === 'altmetricEndpoint' && $value && !preg_match('/^https:\/\/[^\s"\'<>]+$/i', $value)) $value = null;
         if (($name == 'aiProxyUrl' || $name == 'citationMonitorUrl' || $name == 'orcidRedirectUri' || preg_match('/^authority.*Url$/', $name)) && $value && !preg_match('/^https?:\/\//i', $value)) $value = null;
         if (preg_match('/^(heroSlide|homeFeature)\d+(ImageUrl|Url)$/', $name) && $value && !preg_match('/^(https?:\/\/|\/)[^\s"\'<>]+$/i', $value)) $value = null;
         if (preg_match('/^countryMap(Authors|Readership|JournalReach)Url$/', $name) && $value && !preg_match('/^(https:\/\/|\/(?!\/))[^\s"\'<>]+$/i', $value)) $value = null;
@@ -505,6 +551,7 @@ POLICIES;
                         $issns[$issn] = $issn;
                     }
                 }
+                $issns['3136-6562'] = '3136-6562';
             }
 
             $countryMapSources = [];
@@ -536,6 +583,9 @@ POLICIES;
                 'ajliiEditorialPolicies' => $this->getLocalizedOption('editorialPolicies', Locale::getLocale())
                     ?: $this->getLocalizedOption('editorialPolicies', 'en_US')
                     ?: '',
+                'ajliiPolicyPagesPublished' => $this->getOption('policyPagesPublished') === '1',
+                'ajliiAltmetricEndpoint' => trim((string) $this->getOption('altmetricEndpoint')),
+                'ajliiIssn' => '3136-6562',
                 'ajliiIssns' => array_values($issns),
                 'ajliiAiProvider' => $this->getOption('aiProvider') ?: 'openai',
                 'ajliiAiModel' => $this->getOption('aiModel') ?: '',

@@ -90,6 +90,19 @@ Default primary colour: #38BDF8
 
 The theme keeps CUUL dark and gold accents for contrast and institutional identity.
 
+## Journal Search and Reference Exports
+
+The active journal's advanced search form offers query, author, title, abstract, galley full text, subject, discipline, article type, coverage, index-term and date-range filters. OJS continues to process the filters and pagination.
+
+Search result actions:
+
+- CSV with article title, visible author names, DOI, date, URL and the submitted search criteria.
+- RIS, BibTeX and CSL-JSON citation files that can be imported into Zotero, Mendeley, EndNote and compatible tools.
+- A text file containing the current criteria and a reusable search URL.
+- Browser print, including the current result page only, for saving as PDF.
+
+Exports do not fetch later result pages or bypass access restrictions. They use metadata already rendered by OJS and do not require OAuth connections to reference managers.
+
 ## Footer
 
 The footer provides a standard open-access journal footer.
@@ -102,6 +115,7 @@ Features:
 - Contact page link.
 - OJS platform link.
 - Optional authority/profile links.
+- ISSN 3136-6562.
 
 Example:
 
@@ -411,6 +425,14 @@ The footer links to:
 https://creativecommons.org/licenses/by/4.0/
 ```
 
+## Editable AJLII Policy Centre
+
+The theme settings include a multilingual rich-text policy centre with the 25 policy and journal-information areas from the supplied AJLII draft: journal overview; aims and scope; governance; peer review; reviewer and author guidance; submission checklist; ethics; authorship; conflicts and funding; research ethics and data; similarity screening; generative AI; corrections and retractions; misconduct; complaints and appeals; open access; copyright and licensing; self-archiving; charges and waivers; preservation; privacy; advertising and sponsorship; indexing and metrics; and contact.
+
+The content is hidden by default. Theme administrators must confirm operational facts, contacts, charges, active services and the required editorial/publisher approvals before enabling public display. The policy centre uses one editable rich-text field on the About page; it does not create 25 separate OJS routes.
+
+ISSN 3136-6562 is shown in the header and footer and included in journal structured metadata. It is labelled neutrally as “ISSN”; the theme does not infer whether it is a print or online identifier.
+
 ## Article Metadata Display
 
 Article pages support standard OJS metadata display.
@@ -434,6 +456,7 @@ Features:
 - References.
 - Licence terms.
 - Usage statistics chart when enabled.
+- Optional DOI-based online-attention score and source counts from an administrator-configured HTTPS endpoint.
 
 Example:
 
@@ -473,6 +496,8 @@ Options:
 - AI model name.
 - AI proxy endpoint URL.
 - AI and referral citation monitor endpoint.
+- Altmetric-compatible endpoint or institution-managed proxy.
+- Policy-centre publication switch; disabled by default.
 - Authority/profile URLs.
 
 Example:
@@ -488,6 +513,12 @@ AI proxy endpoint URL: https://journal.example/api/ai
 The production package keeps the files OJS needs to run the theme.
 
 Static frontend assets are loaded from `libs/app.min.css`, `styles/ajlii-production.css`, and `libs/app.min.js`. The production stylesheet provides shared page layout and a stable fallback for the AJLII header, footer, WCAG panel, reader modal, AI assistant, and discovery panels when server-side LESS compilation is unavailable. OJS plugin output keeps its own component styles and is not clipped or given forced table, navigation, or nested-text styles.
+
+Search printing has a dedicated `@media print` layout. Citation-monitor requests are only sent after performance-cookie consent; optional Altmetric requests use the DOI only and omit credentials and referrer data.
+
+## Integration Boundaries
+
+The theme cannot provide a third-party Altmetric API subscription, API credentials, a server-side proxy, or its data-retention policy. The journal must provision and verify those services. The theme also does not implement a separate email-notification system, institutional analytics dashboard, or external preservation service; those require OJS configuration or infrastructure outside the theme.
 
 ## Managed Homepage Slider
 

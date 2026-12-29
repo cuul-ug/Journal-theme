@@ -10,10 +10,10 @@ The plugin identity, translation namespace, asset paths, visible journal brandin
 
 - Vision: to be the leading platform for transformative library and information science research across Africa.
 - Mission: to advance Pan-African scholarship in academic libraries, digital inclusion, consortia partnerships, and emerging areas while amplifying underrepresented voices.
-- Publication model: gold open access, USD 25 Article Processing Charge, biannual publication in June and December, English language.
-- Editorial process: double-blind peer review by subject specialists and methodological experts, with African scholars and global partners including EIFL and COAR.
+- Publication model: the existing journal profile lists gold open access, a USD 25 Article Processing Charge, biannual publication in June and December, and English language. Confirm these details against current OJS settings before treating them as current policy.
+- Editorial process: the editable policy draft describes independent peer review. Confirm the review model, editorial roster, review targets and partner relationships before publishing those claims.
 - Focus areas: open access, scholarly communication, digital transformation, consortia collaboration, indigenous knowledge, decolonising libraries, higher education impact, policy, advocacy, research data management, user services, heritage digitisation, AI and automation in libraries, records, and archival management.
-- Researcher support: mentorship, pre-submission consultations, writing workshops, and fee waivers for CUUL conference presenters.
+- Researcher support: the current draft lists a fee-waiver arrangement for eligible CUUL conference presenters; confirm eligibility and procedure before publication.
 - Ethics: transparency in funding, AI-assisted tool use, and ethics approval for human or community-based research.
 
 ## GEO and AEO Optimisation
@@ -24,12 +24,12 @@ The theme supports generative and answer engine discovery through:
 - FAQPage JSON-LD for common AI/search questions about AJLII;
 - journal-level Periodical JSON-LD with mission, focus areas, ethics, access model, publisher, audience, and sameAs authority links;
 - article-level ScholarlyArticle JSON-LD with title, abstract, authors, ORCID links, DOI, publication date, keywords, references, licence, and publisher;
-- journal-level Periodical JSON-LD including the configured print and online ISSNs;
+- journal-level Periodical JSON-LD including configured print/online ISSNs and AJLII ISSN 3136-6562;
 - freshness signals through visible update text and dateModified metadata;
 - configurable official profile links for website, ORCID, DOAJ, Crossref, Google Scholar, LinkedIn, YouTube, and repository/archive pages;
-- an optional AI and referral citation monitor endpoint that receives lightweight page, referrer, source, timestamp, and user-agent events.
+- an optional AI and referral citation monitor endpoint that receives page, referrer, source, timestamp, and user-agent events only after performance-cookie consent.
 
-Configure authority URLs and the citation monitor endpoint in the theme settings. The monitor endpoint must be an HTTPS URL owned by the journal or institution.
+Configure authority URLs and the citation monitor endpoint in the theme settings. The monitor endpoint must be an HTTPS URL owned by the journal or institution. The endpoint must follow the journal's privacy notice and retention rules.
 
 ## Cookie consent and visitor analytics
 
@@ -112,11 +112,33 @@ The theme settings include an editable, multilingual editorial and publication p
 
 These policies support transparent editorial practice but do not guarantee Scopus acceptance or a Q1 ranking. Scopus selection also evaluates content, journal standing, publication regularity, online availability, and other criteria; quartile rankings depend on external citation metrics.
 
-The theme settings can switch between the current AJLII heading and a cover-style journal masthead. The cover uses the journal thumbnail (or falls back to the page-header logo); optional CiteScore and Impact Factor values are shown only when entered. Enter verified current metrics only.
+The theme settings can switch between the current AJLII heading and a cover-style journal masthead. ISSN 3136-6562 is displayed in the header and footer. The cover uses the journal thumbnail (or falls back to the page-header logo); optional CiteScore and Impact Factor values are shown only when entered. Enter verified current metrics only.
 
 The PDF viewer can be switched on or off in the theme settings. When off, the PDF.js plugin's standard viewer markup is used.
 
-Journal search forms keep requests and filters within the active journal so results retain the AJLII theme. Account navigation follows OJS login state, and persistent sign-in uses OJS's standard "Keep me logged in" option and server-side session policy.
+Journal search forms keep requests and filters within the active journal so results retain the AJLII theme. Advanced search includes author, title, abstract, full text, subject, discipline, article type, coverage, index terms and publication-date filters. The current results page can be exported as CSV, RIS, BibTeX or CSL-JSON; a text file saves search criteria, and the print action supports browser “Save as PDF”. Exports are limited to results on the current page.
+
+RIS, BibTeX and CSL-JSON are import formats supported by Zotero, Mendeley, EndNote and other reference managers. The theme does not require user OAuth connections to those services.
+
+### Altmetric-compatible article attention
+
+The theme can show an Altmetric-compatible score and source counts for an article with a DOI. In `Settings` > `Website` > `Appearance`, configure an HTTPS endpoint or institution-managed proxy. The endpoint can contain `{doi}` as a placeholder; otherwise the theme appends a `doi` query parameter. It must return JSON such as:
+
+```json
+{
+  "score": 4.2,
+  "cited_by_posts_count": {
+    "news": 1,
+    "blogs": 2
+  }
+}
+```
+
+The browser sends only the article DOI to that endpoint, without credentials or a referrer. Keep provider keys on the server-side proxy. The theme does not claim that a third-party API is free or licensed for a particular use; the journal must verify provider access, terms, CORS and privacy requirements. Missing or unavailable data is reported rather than shown as a zero count.
+
+### AJLII policy centre
+
+The editable policy draft is in the theme's `Editorial and publication policies` setting. It covers the 25 policy and information areas in the supplied AJLII draft and appears in the About page as one linked policy centre. It is hidden by default. Keep `Publish the AJLII policy centre` disabled until the journal confirms operating details, contacts, charges, active services and required editorial/publisher approvals. The draft intentionally avoids claiming an indexing status, preservation service, screening vendor or service-level review deadline that has not been verified.
 
 ## English Standard
 

@@ -79,6 +79,7 @@
 				{$publication->getLocalizedFullTitle(null, 'html')|strip_unsafe_html}
 			</h1>
 
+			{assign var=doiObject value=$publication->getData('doiObject')}
 			{if $section}
 				<div class="article-details-issue-section large-screen">{$section->getLocalizedTitle()|escape}</div>
 			{/if}
@@ -92,8 +93,15 @@
 				</button>
 			</div>
 
+			{if $ajliiAltmetricEndpoint && $doiObject}
+				<section class="ajlii-altmetric" data-ajlii-altmetric data-endpoint="{$ajliiAltmetricEndpoint|escape}" data-doi-url="{$doiObject->getData('resolvingUrl')|escape}" aria-labelledby="ajliiAltmetricTitle">
+					<h2 id="ajliiAltmetricTitle">{translate key="plugins.themes.ajlii.altmetric.title"}</h2>
+					<p data-altmetric-status data-loading="{translate|escape key="plugins.themes.ajlii.altmetric.loading"}" data-unavailable="{translate|escape key="plugins.themes.ajlii.altmetric.unavailable"}" data-empty="{translate|escape key="plugins.themes.ajlii.altmetric.empty"}" role="status" aria-live="polite">{translate key="plugins.themes.ajlii.altmetric.loading"}</p>
+					<dl data-altmetric-counts hidden></dl>
+				</section>
+			{/if}
+
 			{* DOI only for large screens *}
-			{assign var=doiObject value=$publication->getData('doiObject')}
 			{if $doiObject}
 				{assign var="doiUrl" value=$doiObject->getData('resolvingUrl')|escape}
 				<div class="article-details-doi large-screen">

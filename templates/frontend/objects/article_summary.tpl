@@ -17,12 +17,22 @@
  *}
 {assign var="publication" value=$article->getCurrentPublication()}
 {assign var="articlePath" value=$publication->getData('urlPath')|default:$article->getId()}
+{assign var="doiObject" value=$publication->getData('doiObject')}
+{capture assign="articleSummaryUrl"}{if $journal}{url journal=$journal->getPath() page="article" op="view" path=$articlePath}{else}{url page="article" op="view" path=$articlePath}{/if}{/capture}
+{assign var="articleSummaryUrl" value=$articleSummaryUrl|strip}
 
 {if (!$section.hideAuthor && $publication->getData('hideAuthor') == \APP\submission\Submission::AUTHOR_TOC_DEFAULT) || $publication->getData('hideAuthor') == \APP\submission\Submission::AUTHOR_TOC_SHOW}
 	{assign var="showAuthor" value=true}
 {/if}
 
-<div class="article-summary">
+<div class="article-summary"{if $showSearchExport} data-ajlii-search-export data-export-title="{$publication->getLocalizedFullTitle(null, 'text')|escape}" data-export-url="{$articleSummaryUrl|escape}"{if $publication->getData('datePublished')} data-export-date="{$publication->getData('datePublished')|date_format:'%Y-%m-%d'|escape}"{/if}{if $doiObject} data-export-doi="{$doiObject->getData('resolvingUrl')|escape}"{/if}{/if}>
+	{if $showSearchExport && $showAuthor && $publication->getData('authors')}
+		<ul hidden data-search-export-authors>
+			{foreach from=$publication->getData('authors') item=exportAuthor}
+				<li data-search-export-author>{$exportAuthor->getFullName()|escape}</li>
+			{/foreach}
+		</ul>
+	{/if}
 
 	{assign var="submissionPages" value=$publication->getData('pages')}
 	{assign var="submissionDatePublished" value=$publication->getData('datePublished')}
@@ -46,7 +56,7 @@
 	{/if}
 
 	<div class="article-summary-title">
-		<a {if $journal}href="{url journal=$journal->getPath() page="article" op="view" path=$articlePath}"{else}href="{url page="article" op="view" path=$articlePath}"{/if}>
+		<a href="{$articleSummaryUrl|escape}">
 			{$publication->getLocalizedFullTitle(null, 'html')|strip_unsafe_html}
 		</a>
 	</div>
@@ -57,7 +67,6 @@
 		</div>
 	{/if}
 
-	{assign var=doiObject value=$publication->getData('doiObject')}
 	{if $doiObject}
 		{assign var="doiUrl" value=$doiObject->getData('resolvingUrl')|escape}
 		<div class="article-summary-doi">

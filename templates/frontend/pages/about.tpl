@@ -26,7 +26,7 @@
 			</div>
 		</div>
 	</div>
-	{if $ajliiEditorialPolicies}
+	{if $ajliiEditorialPolicies && $ajliiPolicyPagesPublished}
 		<div class="row justify-content-md-center">
 			<div class="col-md-8">
 				<section id="ajliiPublicationPolicies" class="page-content ajlii-editorial-policies">

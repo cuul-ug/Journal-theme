@@ -47,8 +47,20 @@
 				{else}
 					<div class="search-results-list">
 						{iterate from=results item=result}
-							{include file="frontend/objects/article_summary.tpl" article=$result.publishedSubmission journal=$result.journal showDatePublished=true hideGalleys=true}
+							{include file="frontend/objects/article_summary.tpl" article=$result.publishedSubmission journal=$result.journal showDatePublished=true hideGalleys=true showSearchExport=true}
 						{/iterate}
+					</div>
+					<div class="ajlii-search-export-tools" role="group" aria-label="{translate|escape key="plugins.themes.ajlii.search.exportTitle"}">
+						<h3>{translate key="plugins.themes.ajlii.search.exportTitle"}</h3>
+						<p>{translate key="plugins.themes.ajlii.search.exportNote"}</p>
+						<div class="ajlii-search-export-actions">
+							<button type="button" class="btn btn-outline-primary" data-search-export="csv">{translate key="plugins.themes.ajlii.search.exportCsv"}</button>
+							<button type="button" class="btn btn-outline-primary" data-search-export="ris">{translate key="plugins.themes.ajlii.search.exportRis"}</button>
+							<button type="button" class="btn btn-outline-primary" data-search-export="bibtex">{translate key="plugins.themes.ajlii.search.exportBibtex"}</button>
+							<button type="button" class="btn btn-outline-primary" data-search-export="csl">{translate key="plugins.themes.ajlii.search.exportCsl"}</button>
+							<button type="button" class="btn btn-outline-primary" data-search-export="query">{translate key="plugins.themes.ajlii.search.exportQuery"}</button>
+							<button type="button" class="btn btn-outline-primary" data-search-export="print">{translate key="plugins.themes.ajlii.search.exportPdf"}</button>
+						</div>
 					</div>
 					<nav class="pagination search-pagination" aria-label="{translate|escape key="plugins.themes.ajlii.search.pagination"}">
 						{page_info iterator=$results}
@@ -73,11 +85,14 @@
 					{/if}
 				{/capture}
 				{assign var="ajliiSearchPageAction" value=$ajliiSearchPageAction|strip}
-				<form class="form-search" method="get" action="{$ajliiSearchPageAction|escape}">
+				<form class="form-search" method="get" action="{$ajliiSearchPageAction|escape}" aria-describedby="ajliiSearchFilterHelp">
 					{foreach from=$formUrlParameters key=paramKey item=paramValue}
 						<input type="hidden" name="{$paramKey|escape}" value="{$paramValue|escape}"/>
 					{/foreach}
 
+					<p class="search-filter-help" id="ajliiSearchFilterHelp">{translate key="plugins.themes.ajlii.search.filterHint"}</p>
+					<fieldset class="form-search-group">
+						<legend>{translate key="plugins.themes.ajlii.search.filterTerms"}</legend>
 					<div class="form-group form-group-query">
 						<label for="query">{translate key="common.searchQuery"}</label>
 						<input type="search" class="form-control" id="query" name="query" value="{$query|escape}" placeholder="{translate|escape key="plugins.themes.ajlii.search.placeholder"}">
@@ -98,6 +113,46 @@
 						<input type="text" class="form-control" id="subject" name="subject" value="{$subject|escape}">
 					</div>
 
+					<div class="form-group form-group-abstract">
+						<label for="abstract">{translate key="plugins.themes.ajlii.search.abstractLabel"}</label>
+						<input type="text" class="form-control" id="abstract" name="abstract" value="{$abstract|escape}">
+					</div>
+
+					<div class="form-group form-group-full-text">
+						<label for="galleyFullText">{translate key="plugins.themes.ajlii.search.fullTextLabel"}</label>
+						<input type="text" class="form-control" id="galleyFullText" name="galleyFullText" value="{$galleyFullText|escape}">
+					</div>
+					</fieldset>
+
+					<fieldset class="form-search-group">
+						<legend>{translate key="plugins.themes.ajlii.search.filterMetadata"}</legend>
+					<div class="form-group form-group-subject">
+						<label for="subject">{translate key="plugins.themes.ajlii.search.subjectLabel"}</label>
+						<input type="text" class="form-control" id="subject" name="subject" value="{$subject|escape}">
+					</div>
+					<div class="form-group form-group-discipline">
+						<label for="discipline">{translate key="plugins.themes.ajlii.search.disciplineLabel"}</label>
+						<input type="text" class="form-control" id="discipline" name="discipline" value="{$discipline|escape}">
+					</div>
+
+					<div class="form-group form-group-type">
+						<label for="type">{translate key="plugins.themes.ajlii.search.typeLabel"}</label>
+						<input type="text" class="form-control" id="type" name="type" value="{$type|escape}">
+					</div>
+
+					<div class="form-group form-group-coverage">
+						<label for="coverage">{translate key="plugins.themes.ajlii.search.coverageLabel"}</label>
+						<input type="text" class="form-control" id="coverage" name="coverage" value="{$coverage|escape}">
+					</div>
+
+					<div class="form-group form-group-index-terms">
+						<label for="indexTerms">{translate key="plugins.themes.ajlii.search.indexTermsLabel"}</label>
+						<input type="text" class="form-control" id="indexTerms" name="indexTerms" value="{$indexTerms|escape}">
+					</div>
+					</fieldset>
+
+					<fieldset class="form-search-group">
+						<legend>{translate key="plugins.themes.ajlii.search.filterDate"}</legend>
 					<div class="form-group form-group-date-from">
 						<label for="dateFromYear">{translate key="search.dateFrom"}</label>
 						<div class="form-control-date">
@@ -111,6 +166,7 @@
 							{html_select_date class="form-control" prefix="dateTo" time=$dateTo start_year=$yearStart end_year=$yearEnd year_empty="" month_empty="" day_empty="" field_order="YMD"}
 						</div>
 					</div>
+					</fieldset>
 
 					<div class="form-group form-group-buttons">
 						<button class="btn btn-primary" type="submit">{translate key="common.search"}</button>

@@ -371,6 +371,254 @@
 		});
 	};
 
+	const initSearchExports = function () {
+		const page = document.querySelector('.page-search');
+		if (!page) return;
+
+		const records = function () {
+			return Array.from(page.querySelectorAll('[data-ajlii-search-export]')).map(function (item) {
+				return {
+					title: item.getAttribute('data-export-title') || '',
+					url: item.getAttribute('data-export-url') || '',
+					date: item.getAttribute('data-export-date') || '',
+					doi: item.getAttribute('data-export-doi') || '',
+					authors: Array.from(item.querySelectorAll('[data-search-export-author]')).map(function (author) {
+						return author.textContent.trim();
+					}).filter(Boolean)
+				};
+			});
+		};
+
+		const searchCriteria = function () {
+			const form = page.querySelector('.form-search');
+			if (!form) return { text: '', url: window.location.href };
+			const queryEntries = Array.from(new FormData(form).entries()).filter(function (entry) {
+				return typeof entry[1] === 'string' && entry[1].trim() !== '';
+			});
+			const visibleEntries = Array.from(form.elements).filter(function (element) {
+				return element.name && element.type !== 'hidden' && element.type !== 'submit' && element.value.trim() !== '';
+			}).map(function (element) {
+				return [element.name, element.value.trim()];
+			});
+			const text = visibleEntries.map(function (entry) {
+				return entry[0] + ': ' + entry[1].trim();
+			}).join('\n');
+			const url = new URL(form.action, window.location.href);
+			url.search = new URLSearchParams(queryEntries).toString();
+			return { text: text, url: url.toString() };
+		};
+
+		const download = function (filename, content, mimeType) {
+			const blob = new Blob([content], { type: mimeType });
+			const url = URL.createObjectURL(blob);
+			const link = document.createElement('a');
+			link.href = url;
+			link.download = filename;
+			document.body.appendChild(link);
+			link.click();
+			link.remove();
+			window.setTimeout(function () {
+				URL.revokeObjectURL(url);
+			}, 0);
+		};
+
+		const csvCell = function (value) {
+			return '"' + String(value || '').replace(/"/g, '""') + '"';
+		};
+
+		const doiValue = function (value) {
+			return String(value || '').replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, '');
+		};
+
+		const bibtexValue = function (value) {
+			return String(value || '').replace(/\\/g, '\\\\').replace(/[{}]/g, '\\$&').replace(/[\r\n]+/g, ' ');
+		};
+
+		page.addEventListener('click', function (event) {
+			const button = event.target.closest('[data-search-export]');
+			if (!button || !page.contains(button)) return;
+			const format = button.getAttribute('data-search-export');
+			if (format === 'print') {
+				window.print();
+				return;
+			}
+
+			const items = records();
+			const criteria = searchCriteria();
+			if (format === 'query') {
+				download('ajlii-search-criteria.txt', 'AJLII search criteria\n\n' + (criteria.text || 'No filters entered') + '\n\nSearch URL\n' + criteria.url + '\n', 'text/plain;charset=utf-8');
+				return;
+			}
+			if (!items.length) return;
+
+			if (format === 'csv') {
+				const rows = [['Search criteria', 'Title', 'Authors', 'DOI', 'Publication date', 'URL']];
+				items.forEach(function (item) {
+					rows.push([criteria.text, item.title, item.authors.join('; '), doiValue(item.doi), item.date, item.url]);
+				});
+				download('ajlii-search-results.csv', '\ufeff' + rows.map(function (row) {
+					return row.map(csvCell).join(',');
+				}).join('\r\n'), 'text/csv;charset=utf-8');
+				return;
+			}
+			if (format === 'ris') {
+				const output = items.map(function (item) {
+					const lines = ['TY  - JOUR'];
+					item.authors.forEach(function (author) { lines.push('AU  - ' + author); });
+					if (item.title) lines.push('TI  - ' + item.title);
+					if (item.date) lines.push('PY  - ' + item.date.slice(0, 4));
+					if (item.doi) lines.push('DO  - ' + doiValue(item.doi));
+					if (item.url) lines.push('UR  - ' + item.url);
+					if (criteria.text) lines.push('N1  - AJLII search criteria: ' + criteria.text.replace(/[\r\n]+/g, '; '));
+					lines.push('ER  - ');
+					return lines.join('\r\n');
+				});
+				download('ajlii-search-results.ris', output.join('\r\n\r\n'), 'application/x-research-info-systems;charset=utf-8');
+				return;
+			}
+			if (format === 'bibtex') {
+				const output = items.map(function (item, index) {
+					const keySource = doiValue(item.doi) || item.title || 'article-' + (index + 1);
+					const key = keySource.toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 40) || 'article' + (index + 1);
+					const fields = ['  title = {' + bibtexValue(item.title) + '}'];
+					if (item.authors.length) fields.push('  author = {' + bibtexValue(item.authors.join(' and ')) + '}');
+					if (item.date) fields.push('  year = {' + item.date.slice(0, 4) + '}');
+					if (item.doi) fields.push('  doi = {' + bibtexValue(doiValue(item.doi)) + '}');
+					if (item.url) fields.push('  url = {' + bibtexValue(item.url) + '}');
+					if (criteria.text) fields.push('  note = {AJLII search criteria: ' + bibtexValue(criteria.text.replace(/[\r\n]+/g, '; ')) + '}');
+					return '@article{' + key + ',\n' + fields.join(',\n') + '\n}';
+				});
+				download('ajlii-search-results.bib', output.join('\n\n'), 'application/x-bibtex;charset=utf-8');
+				return;
+			}
+			if (format === 'csl') {
+				const output = items.map(function (item, index) {
+					const record = {
+						id: doiValue(item.doi) || item.url || 'ajlii-' + (index + 1),
+						type: 'article-journal',
+						title: item.title,
+						author: item.authors.map(function (author) { return { literal: author }; })
+					};
+					if (item.date && /^\d{4}/.test(item.date)) record.issued = { 'date-parts': [[Number(item.date.slice(0, 4))]] };
+					if (item.doi) record.DOI = doiValue(item.doi);
+					if (item.url) record.URL = item.url;
+					if (criteria.text) record.note = 'AJLII search criteria: ' + criteria.text.replace(/[\r\n]+/g, '; ');
+					return record;
+				});
+				download('ajlii-search-results.json', JSON.stringify(output, null, 2), 'application/vnd.citationstyles.csl+json;charset=utf-8');
+			}
+		});
+	};
+
+	const initAltmetric = function () {
+		document.querySelectorAll('[data-ajlii-altmetric]').forEach(function (root) {
+			const status = root.querySelector('[data-altmetric-status]');
+			const counts = root.querySelector('[data-altmetric-counts]');
+			if (!status || !counts) return;
+
+			const unavailable = status.getAttribute('data-unavailable') || '';
+			const endpoint = root.getAttribute('data-endpoint') || '';
+			const doiUrl = root.getAttribute('data-doi-url') || '';
+			let doi = '';
+			try {
+				doi = decodeURIComponent(new URL(doiUrl, window.location.href).pathname.replace(/^\/+/, ''));
+			} catch (error) {
+				status.textContent = unavailable;
+				return;
+			}
+			if (!doi) {
+				status.textContent = unavailable;
+				return;
+			}
+
+			let requestUrl;
+			try {
+				if (endpoint.indexOf('{doi}') !== -1) {
+					requestUrl = endpoint.replace(/\{doi\}/g, encodeURIComponent(doi));
+				} else {
+					const parsedEndpoint = new URL(endpoint, window.location.href);
+					parsedEndpoint.searchParams.set('doi', doi);
+					requestUrl = parsedEndpoint.toString();
+				}
+				if (new URL(requestUrl, window.location.href).protocol !== 'https:') throw new Error('HTTPS required');
+			} catch (error) {
+				status.textContent = unavailable;
+				return;
+			}
+
+			fetch(requestUrl, { credentials: 'omit', headers: { Accept: 'application/json' }, referrerPolicy: 'no-referrer' })
+				.then(function (response) {
+					if (!response.ok) throw new Error('Altmetric endpoint returned an error');
+					return response.json();
+				})
+				.then(function (data) {
+					const rows = [];
+					const rawScore = data && data.score;
+					const score = Number(rawScore);
+					if (rawScore !== null && rawScore !== undefined && rawScore !== '' && Number.isFinite(score) && score >= 0) rows.push(['Score', String(score)]);
+					const sourceCounts = data && (data.cited_by_posts_count || data.counts);
+					if (sourceCounts && typeof sourceCounts === 'object' && !Array.isArray(sourceCounts)) {
+						Object.keys(sourceCounts).sort().forEach(function (source) {
+							const rawCount = sourceCounts[source];
+							if (rawCount === null || rawCount === undefined || rawCount === '') return;
+							const count = Number(rawCount);
+							if (!Number.isFinite(count) || count < 0) return;
+							const label = source.replace(/[_-]+/g, ' ').replace(/\b\w/g, function (letter) { return letter.toUpperCase(); });
+							rows.push([label, String(count)]);
+						});
+					}
+					counts.replaceChildren();
+					rows.forEach(function (row) {
+						const term = document.createElement('dt');
+						const value = document.createElement('dd');
+						term.textContent = row[0];
+						value.textContent = row[1];
+						counts.append(term, value);
+					});
+					counts.hidden = rows.length === 0;
+					status.textContent = rows.length ? '' : (status.getAttribute('data-empty') || '');
+				})
+				.catch(function () {
+					status.textContent = unavailable;
+					counts.hidden = true;
+				});
+		});
+	};
+
+	const initCitationMonitor = function () {
+		const marker = document.querySelector('[data-ajlii-citation-monitor]');
+		if (!marker) return;
+		let sent = false;
+		const send = function () {
+			const consent = window.ajliiCookieConsent && window.ajliiCookieConsent.get();
+			if (sent || !consent || !consent.performance) return;
+			sent = true;
+			const referrer = document.referrer || '';
+			const source = referrer.replace(/^https?:\/\//i, '').split(/[/?#]/, 1)[0];
+			fetch(marker.getAttribute('data-monitor-url'), {
+				method: 'POST',
+				credentials: 'omit',
+				headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+				referrerPolicy: 'no-referrer',
+				keepalive: true,
+				body: JSON.stringify({
+					url: window.location.href,
+					title: document.title,
+					referrer: referrer,
+					source: source,
+					userAgent: navigator.userAgent,
+					timestamp: new Date().toISOString()
+				})
+			}).then(function (response) {
+				if (!response.ok) throw new Error('Citation monitor endpoint returned an error');
+			}).catch(function (error) {
+				console.error('AJLII citation monitor request failed', error);
+			});
+		};
+		if (window.ajliiCookieConsent) send();
+		window.addEventListener('ajlii:cookieConsent', send);
+	};
+
 	const initCookieConsent = function () {
 		const widget = document.querySelector('[data-ajlii-cookie-consent]');
 		const settingsButtons = document.querySelectorAll('[data-cookie-settings]');
@@ -805,6 +1053,9 @@
 		initLoginModal();
 		initHeaderSearch();
 		initCookieConsent();
+		initCitationMonitor();
+		initSearchExports();
+		initAltmetric();
 		initWcag();
 		initAi();
 	});

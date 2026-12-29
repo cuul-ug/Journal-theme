@@ -4923,3 +4923,138 @@ body.page-view-pdf .pdf-frame iframe {
 .pkp_output_region {
 	min-width: 0;
 }
+
+.ajlii-journal-issn {
+	margin: 0.25rem 0 0;
+	font-size: 0.82rem;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+}
+
+.ajlii-journal-title .ajlii-journal-issn {
+	display: block;
+	font-size: 0.78rem;
+	font-weight: 600;
+	letter-spacing: 0;
+}
+
+.ajlii-search-export-tools {
+	margin: 1.25rem 0;
+	padding: 1rem;
+	border: 1px solid var(--ajlii-line);
+	border-radius: 8px;
+	background: #fff;
+}
+
+.ajlii-search-export-tools h3,
+.ajlii-altmetric h2 {
+	margin: 0 0 0.4rem;
+	color: var(--ajlii-ink);
+	font-size: 1.05rem;
+}
+
+.ajlii-search-export-tools p {
+	margin: 0 0 0.75rem;
+	color: var(--ajlii-muted);
+	font-size: 0.9rem;
+}
+
+.ajlii-search-export-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.ajlii-search-export-actions .btn {
+	min-height: var(--ajlii-touch-target);
+}
+
+.ajlii-altmetric {
+	margin: 1rem 0;
+	padding: 0.9rem 1rem;
+	border: 1px solid var(--ajlii-line);
+	border-left: 4px solid var(--ajlii-sky-dark);
+	border-radius: 6px;
+	background: #fff;
+}
+
+.ajlii-altmetric p {
+	margin: 0.25rem 0 0;
+	color: var(--ajlii-muted);
+}
+
+.ajlii-altmetric dl {
+	display: grid;
+	grid-template-columns: minmax(100px, auto) minmax(0, 1fr);
+	gap: 0.45rem 0.8rem;
+	margin: 0.65rem 0 0;
+}
+
+.ajlii-altmetric dl[hidden] {
+	display: none;
+}
+
+.ajlii-altmetric dt {
+	color: var(--ajlii-muted);
+	font-size: 0.82rem;
+}
+
+.ajlii-altmetric dd {
+	margin: 0;
+	color: var(--ajlii-ink);
+	font-size: 1rem;
+	font-weight: 700;
+}
+
+@media print {
+	@page {
+		margin: 1.5cm;
+	}
+
+	body {
+		background: #fff !important;
+		color: #111 !important;
+		font-size: 10.5pt;
+	}
+
+	.main-header,
+	.site-footer,
+	.site-footer-sidebar,
+	.ajlii-cookie-consent,
+	.ajlii-cookie-floating-button,
+	.ajlii-wcag-widget,
+	.ajlii-ai-panel,
+	.ajlii-discovery-panel,
+	.search-col-filters,
+	.ajlii-search-export-tools,
+	.search-pagination,
+	.article-summary-galleys,
+	.ajlii-article-tools {
+		display: none !important;
+	}
+
+	.page-search {
+		width: 100% !important;
+		max-width: none !important;
+		margin: 0 !important;
+	}
+
+	.search-results-list {
+		gap: 0.4rem;
+	}
+
+	.search-results .article-summary {
+		break-inside: avoid;
+		padding: 0.5rem 0;
+		border: 0;
+		border-bottom: 1px solid #bbb;
+		border-radius: 0;
+		background: #fff;
+		box-shadow: none;
+	}
+
+	a {
+		color: #111 !important;
+		text-decoration: none !important;
+	}
+}

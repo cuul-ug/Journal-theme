@@ -91,6 +91,7 @@
 						<a href="{$homeUrl|escape}">{translate key="plugins.themes.ajlii.journalTitle"}</a>
 					</{$siteNameTag}>
 					<p class="ajlii-masthead-open-access">{translate key="plugins.themes.ajlii.metric.openAccessValue"}</p>
+					<p class="ajlii-journal-issn">{translate key="plugins.themes.ajlii.issn.label"}: {$ajliiIssn|escape}</p>
 				</div>
 				{if $ajliiJournalMastheadCiteScore != '' || $ajliiJournalMastheadImpactFactor != ''}
 					<dl class="ajlii-masthead-metrics" aria-label="Journal metrics">
@@ -134,6 +135,7 @@
 			<div class="container ajlii-journal-inner">
 				<{$siteNameTag} class="ajlii-journal-title">
 					<a href="{$homeUrl|escape}">{translate key="plugins.themes.ajlii.journalTitle"}</a>
+					<span class="ajlii-journal-issn">{translate key="plugins.themes.ajlii.issn.label"}: {$ajliiIssn|escape}</span>
 				</{$siteNameTag}>
 				<div class="ajlii-cuul-badge" aria-label="{translate key="plugins.themes.ajlii.publisher"}">
 					<span>CUUL</span>
@@ -171,6 +173,9 @@
 					<a class="dropdown-item" href="{url page="information"}">{translate key="plugins.themes.ajlii.information.title"}</a>
 					<a class="dropdown-item" href="{url page="announcements"}">{translate key="announcement.announcements"}</a>
 					<a class="dropdown-item" href="{url page="about" op="submissions"}">{translate key="plugins.themes.ajlii.homeTools.makeSubmission"}</a>
+					{if $ajliiPolicyPagesPublished}
+						<a class="dropdown-item" href="{url page="about"}#ajliiPublicationPolicies">{translate key="plugins.themes.ajlii.policies.title"}</a>
+					{/if}
 					<a class="dropdown-item" href="{url page="about" op="contact"}">{translate key="plugins.themes.ajlii.footer.contactPage"}</a>
 				</div>
 			</div>
