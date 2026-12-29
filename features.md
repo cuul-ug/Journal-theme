@@ -67,6 +67,7 @@ Features:
 - Visible primary links for current issue, archives, and about; secondary links remain in the clearly labelled More menu.
 - High-contrast navigation with wrapped links on small screens and a separate search area on desktop.
 - Search submissions and advanced filters stay within the active journal, preserving the journal theme on results pages.
+- Both journal header layouts use the same AJLII gold masthead and dark navigation colours.
 - OJS user navigation shows account links when signed in; the standard OJS "Keep me logged in" option controls persistent sign-in.
 - Search area.
 - AI Discovery Assistant signal in the navigation region.
@@ -95,7 +96,7 @@ The theme keeps CUUL dark and gold accents for contrast and institutional identi
 
 ## Journal Search and Reference Exports
 
-The active journal's advanced search form offers query, author, title, abstract, galley full text, subject, discipline, article type, coverage, index-term and date-range filters. OJS continues to process the filters and pagination.
+The active journal's advanced search form keeps the main query and submit control visible, with author, title, abstract, galley full text, subject, discipline, article type, coverage, index-term and date-range filters grouped in a collapsible, horizontal layout on larger screens. OJS continues to process the filters and pagination.
 
 Search result actions:
 
@@ -536,7 +537,7 @@ The comprehensive analysis also proposed full native translations, a system-pref
 
 ## Managed Homepage Slider
 
-The theme replaces the single homepage banner position with a managed AJLII slider. Journal managers can configure up to five slides from the theme settings using an image URL, title, description, link URL, and link label.
+The theme replaces the single homepage banner position with a managed AJLII slider. Journal managers can configure up to five slides from the theme settings using an image URL, title, description, link URL, and link label. A theme setting controls whether the complete homepage hero section is shown; disabling it also hides the standard OJS homepage image.
 
 Example slide:
 
@@ -546,7 +547,7 @@ Description: `Submit research, case studies, and reviews for the next AJLII issu
 Link URL: `/1/about/submissions`
 Link label: `Submit paper`
 
-When no custom slide is configured, the slider can still show the configured OJS homepage image, the current issue, and recent homepage announcements.
+When the hero is enabled but no custom slide is configured, the slider can still show the configured OJS homepage image, the current issue, and recent homepage announcements.
 
 Runtime files:
 

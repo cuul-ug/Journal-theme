@@ -176,6 +176,7 @@ class AfricanJournalThemePlugin extends ThemePlugin
         $this->addOption('heroSliderEnabled', 'FieldOptions', [
             'type' => 'radio',
             'label' => __('plugins.themes.ajlii.option.heroSliderEnabled.label'),
+            'description' => __('plugins.themes.ajlii.option.heroSliderEnabled.description'),
             'options' => [
                 [
                     'value' => '1',

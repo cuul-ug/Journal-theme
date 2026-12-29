@@ -92,10 +92,6 @@
 			</div>
 		</div>
 	</section>
-{elseif $homepageImage}
-	<div class="homepage-image{if $issue} homepage-image-behind-issue{/if}">
-		<img src="{$publicFilesDir}/{$homepageImage.uploadName|escape:"url"}" alt="{$homepageImageAltText|escape}">
-	</div>
 {/if}
 
 <div class="container container-homepage-issue page-content">
