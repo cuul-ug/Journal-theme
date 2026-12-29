@@ -68,7 +68,6 @@
 					<span class="ajlii-publisher-subtitle">{translate key="plugins.themes.ajlii.publisher"}</span>
 				</a>
 				<div class="ajlii-header-tools" aria-label="{translate key="common.navigation.user"}">
-					<a class="ajlii-tool-link ajlii-tool-info" href="{url page="information"}" aria-label="{translate key="plugins.themes.ajlii.information.title"}">i</a>
 					{load_menu name="user" id="userNav" ulClass="navbar-nav ajlii-user-nav" liClass="nav-item"}
 				</div>
 			</div>
@@ -124,7 +123,6 @@
 					<span class="ajlii-publisher-subtitle">{translate key="plugins.themes.ajlii.publisher"}</span>
 				</a>
 				<div class="ajlii-header-tools" aria-label="{translate key="common.navigation.user"}">
-					<a class="ajlii-tool-link ajlii-tool-info" href="{url page="information"}" aria-label="{translate key="plugins.themes.ajlii.information.title"}">i</a>
 					{load_menu name="user" id="userNav" ulClass="navbar-nav ajlii-user-nav" liClass="nav-item"}
 				</div>
 			</div>
