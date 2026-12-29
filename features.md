@@ -439,9 +439,9 @@ https://creativecommons.org/licenses/by/4.0/
 
 ## Editable AJLII Policy Centre
 
-The theme settings include a multilingual rich-text policy centre with the 25 policy and journal-information areas from the supplied AJLII draft: journal overview; aims and scope; governance; peer review; reviewer and author guidance; submission checklist; ethics; authorship; conflicts and funding; research ethics and data; similarity screening; generative AI; corrections and retractions; misconduct; complaints and appeals; open access; copyright and licensing; self-archiving; charges and waivers; preservation; privacy; advertising and sponsorship; indexing and metrics; and contact.
+The theme settings include a multilingual rich-text policy centre with the 25 policy and journal-information areas from the supplied AJLII document: journal overview; aims and scope; governance; peer review; reviewer and author guidance; submission checklist; ethics; authorship; conflicts and funding; research ethics and data; similarity screening; generative AI; corrections and retractions; misconduct; complaints and appeals; open access; copyright and licensing; self-archiving; charges and waivers; preservation; privacy; advertising and sponsorship; indexing and metrics; and contact. It also includes step-by-step author submission, editor workflow and reviewer workflow guides.
 
-The content is hidden by default. Theme administrators must confirm operational facts, contacts, charges, active services and the required editorial/publisher approvals before enabling public display. The policy centre uses one editable rich-text field on the About page; it does not create 25 separate OJS routes.
+The approved content is published by default on the About page for new installations and remains editable through the theme's multilingual rich-text setting. Existing installations with a saved disabled value must enable **Publish the AJLII policy centre** in `Settings` > `Website` > `Appearance`; saved policy text is preserved across upgrades, so replace it there to add the new guides. The policy centre uses one editable rich-text field; it does not create 25 separate OJS routes.
 
 ISSN 3136-6562 is shown in the header and footer and included in journal structured metadata. It is labelled neutrally as “ISSN”; the theme does not infer whether it is a print or online identifier.
 

@@ -558,13 +558,13 @@ msgid "plugins.themes.ajlii.option.policyPagesPublished.label"
 msgstr "Publish the AJLII policy centre"
 
 msgid "plugins.themes.ajlii.option.policyPagesPublished.description"
-msgstr "Keep disabled while reviewing the editable policy draft. Publish only after confirming all operating details, contacts, fees, services and required editorial/publisher approvals."
+msgstr "The approved policy centre is shown on the public About page by default. Disable this option to hide it."
 
 msgid "plugins.themes.ajlii.option.policyPagesPublished.no"
-msgstr "Keep policy draft hidden"
+msgstr "Hide policy centre"
 
 msgid "plugins.themes.ajlii.option.policyPagesPublished.yes"
-msgstr "Publish approved policy content"
+msgstr "Publish policy centre"
 
 msgid "plugins.themes.ajlii.option.orcidRegistrationEnabled.label"
 msgstr "ORCID registration"

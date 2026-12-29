@@ -11,9 +11,9 @@ The plugin identity, translation namespace, asset paths, visible journal brandin
 - Vision: to be the leading platform for transformative library and information science research across Africa.
 - Mission: to advance Pan-African scholarship in academic libraries, digital inclusion, consortia partnerships, and emerging areas while amplifying underrepresented voices.
 - Publication model: the existing journal profile lists gold open access, a USD 25 Article Processing Charge, biannual publication in June and December, and English language. Confirm these details against current OJS settings before treating them as current policy.
-- Editorial process: the editable policy draft describes independent peer review. Confirm the review model, editorial roster, review targets and partner relationships before publishing those claims.
+- Editorial process: the policy centre describes double-anonymous review where feasible, independent reviewer responsibilities and OJS editor workflows.
 - Focus areas: open access, scholarly communication, digital transformation, consortia collaboration, indigenous knowledge, decolonising libraries, higher education impact, policy, advocacy, research data management, user services, heritage digitisation, AI and automation in libraries, records, and archival management.
-- Researcher support: the current draft lists a fee-waiver arrangement for eligible CUUL conference presenters; confirm eligibility and procedure before publication.
+- Researcher support: the policy centre lists a USD 25 article processing charge and a waiver route for eligible CUUL conference presenters.
 - Ethics: transparency in funding, AI-assisted tool use, and ethics approval for human or community-based research.
 
 ## GEO and AEO Optimisation
@@ -115,7 +115,7 @@ The theme uses a restrained scholarly layout:
 - consistent page titles, readable content widths, and straightforward navigation;
 - accessible link and focus states.
 
-The theme settings include an editable, multilingual AJLII policy-centre draft covering the journal and its publication policies. It is hidden on the public About page by default and appears only after an administrator enables publication. Review and localise the copy against actual procedures before enabling it.
+The theme settings include an editable, multilingual AJLII policy centre covering the journal and its publication policies, with step-by-step guides for authors, editors and reviewers. It is published on the About page by default for new installations. On an existing installation, enable **Publish the AJLII policy centre** under `Settings` > `Website` > `Appearance`; if the old policy text was saved there, replace it with the updated default text to add the new guides. Saved OJS theme settings are intentionally not overwritten during a theme update.
 
 These policies support transparent editorial practice but do not guarantee Scopus acceptance or a Q1 ranking. Scopus selection also evaluates content, journal standing, publication regularity, online availability, and other criteria; quartile rankings depend on external citation metrics.
 
@@ -145,7 +145,7 @@ The browser sends only the article DOI to that endpoint, without credentials or 
 
 ### AJLII policy centre
 
-The editable policy draft is in the theme's `Editorial and publication policies` setting. It covers the 25 policy and information areas in the supplied AJLII draft and appears in the About page as one linked policy centre. It is hidden by default. Keep `Publish the AJLII policy centre` disabled until the journal confirms operating details, contacts, charges, active services and required editorial/publisher approvals. The draft intentionally avoids claiming an indexing status, preservation service, screening vendor or service-level review deadline that has not been verified.
+The editable policy centre is in the theme's `Editorial and publication policies` setting. It covers the 25 policy and information areas in the supplied AJLII document, plus step-by-step guides for authors, editors and reviewers. It appears as one policy centre on the About page and is published by default for new installations. For an existing installation, enable the publish option and replace old saved policy text if you want the new guides; theme upgrades preserve saved admin content.
 
 ## English Standard
 
