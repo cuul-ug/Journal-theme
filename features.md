@@ -110,7 +110,7 @@ Exports do not fetch later result pages or bypass access restrictions. They use 
 
 ## Journal Statistics Dashboard
 
-The `/statistics` journal page moves the Africa map off the homepage and provides the following views. OJS requires the separate AJLII Statistics Route generic plugin to register this custom page before routing; see the README installation instructions.
+The dedicated `/statistics` journal page moves the Africa map off the homepage and provides:
 
 - selectable author-affiliation, readership/download, and journal-reach measures;
 - a country-name or ISO alpha-2 code filter;
@@ -372,7 +372,7 @@ Example:
 
 ## Journal Statistics Dashboard
 
-The `/statistics` page moves the accessible Africa map off the homepage and offers filters for author affiliations, readership/downloads, and journal reach. The page route is registered by the companion AJLII Statistics Route generic plugin because OJS loads themes after page routing.
+The dedicated `/statistics` page moves the accessible Africa map off the homepage and offers filters for author affiliations, readership/downloads, and journal reach.
 
 Features:
 
