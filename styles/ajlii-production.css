@@ -34,7 +34,6 @@ body {
 	font-size: 16px;
 	font-size: var(--ajlii-wcag-font-scale, 100%);
 	line-height: 1.58;
-	overflow-x: hidden;
 	-webkit-font-smoothing: antialiased;
 	text-rendering: optimizeLegibility;
 }
@@ -47,24 +46,8 @@ iframe {
 	max-width: 100%;
 }
 
-img,
-svg,
-video,
-canvas {
+img {
 	height: auto;
-}
-
-iframe {
-	border: 0;
-}
-
-table {
-	display: block;
-	width: 100%;
-	max-width: 100%;
-	overflow-x: auto;
-	-webkit-overflow-scrolling: touch;
-	border-collapse: collapse;
 }
 
 pre,
@@ -318,13 +301,13 @@ a:focus {
 	min-height: var(--ajlii-touch-target);
 }
 
-.navbar-nav {
+.main-header .navbar-nav {
 	align-items: center;
 	gap: 0.25rem;
 }
 
-.navbar-nav .nav-link,
-.navbar-nav a {
+.main-header .navbar-nav .nav-link,
+.main-header .navbar-nav a {
 	display: inline-flex;
 	align-items: center;
 	min-height: var(--ajlii-touch-target);
@@ -334,23 +317,23 @@ a:focus {
 	text-decoration: none;
 }
 
-.navbar-nav .nav-link:hover,
-.navbar-nav .nav-link:focus,
-.navbar-nav a:hover,
-.navbar-nav a:focus {
+.main-header .navbar-nav .nav-link:hover,
+.main-header .navbar-nav .nav-link:focus,
+.main-header .navbar-nav a:hover,
+.main-header .navbar-nav a:focus {
 	background: rgba(255, 205, 0, 0.16);
 	color: var(--ajlii-gold);
 }
 
-.navbar-nav .dropdown-menu {
+.main-header .navbar-nav .dropdown-menu {
 	background: #fff;
 	border: 1px solid var(--ajlii-line);
 	border-radius: 6px;
 	box-shadow: 0 14px 34px rgba(6, 24, 38, 0.18);
 }
 
-.navbar-nav .dropdown-menu .dropdown-item,
-.navbar-nav .dropdown-menu a {
+.main-header .navbar-nav .dropdown-menu .dropdown-item,
+.main-header .navbar-nav .dropdown-menu a {
 	display: flex;
 	width: 100%;
 	min-height: var(--ajlii-touch-target);
@@ -358,10 +341,10 @@ a:focus {
 	background: transparent;
 }
 
-.navbar-nav .dropdown-menu .dropdown-item:hover,
-.navbar-nav .dropdown-menu .dropdown-item:focus,
-.navbar-nav .dropdown-menu a:hover,
-.navbar-nav .dropdown-menu a:focus {
+.main-header .navbar-nav .dropdown-menu .dropdown-item:hover,
+.main-header .navbar-nav .dropdown-menu .dropdown-item:focus,
+.main-header .navbar-nav .dropdown-menu a:hover,
+.main-header .navbar-nav .dropdown-menu a:focus {
 	background: #fff8d6;
 	color: var(--ajlii-ink) !important;
 }
@@ -675,14 +658,35 @@ a:focus {
 
 .page,
 .page-about,
+.page-about-publishing-system,
+.page-announcement,
+.page-archives,
+.page-catalog-category,
 .page-contact,
+.page-custom,
+.page-editorial-history,
+.page-editorial-masthead,
+.page-error,
+.page-individual-subscription,
+.page-information,
+.page-institutional-subscription,
+.page-login,
+.page-message,
+.page-my-subscriptions,
 .page-privacy,
+.page-register,
+.page-register-complete,
+.page-section,
+.page-site,
+.page-static,
 .page-masthead,
 .page-submissions,
 .page-announcements,
 .page-issue,
 .page-article,
 .page-search,
+.page-subscriptions,
+.page-user-subscriptions,
 .page-user-login,
 .page-user-register,
 .page-lost-password {
@@ -692,20 +696,39 @@ a:focus {
 	margin-bottom: 2rem;
 	padding: 0 1rem 2rem;
 	max-width: 100%;
-	overflow-x: hidden;
-	overflow-x: clip;
 }
 
 .page,
 .page-about,
+.page-about-publishing-system,
+.page-announcement,
+.page-archives,
+.page-catalog-category,
 .page-contact,
+.page-custom,
+.page-editorial-history,
+.page-editorial-masthead,
+.page-error,
+.page-individual-subscription,
+.page-information,
+.page-institutional-subscription,
+.page-login,
+.page-message,
+.page-my-subscriptions,
 .page-privacy,
+.page-register,
+.page-register-complete,
+.page-section,
+.page-site,
+.page-static,
 .page-masthead,
 .page-submissions,
 .page-announcements,
 .page-issue,
 .page-article,
 .page-search,
+.page-subscriptions,
+.page-user-subscriptions,
 .page-user-login,
 .page-user-register,
 .page-lost-password,
@@ -721,60 +744,30 @@ a:focus {
 	margin-bottom: 1.1rem;
 }
 
-.page-header h1,
-.page h1,
-.page-about h1,
-.page-contact h1,
-.page-privacy h1,
-.page-masthead h1,
-.page-submissions h1,
-.page-article h1 {
-	color: var(--ajlii-ink) !important;
+.page-header h1 {
+	color: var(--ajlii-ink);
 	font-weight: 700;
 	line-height: 1.25;
 	letter-spacing: 0;
 }
 
 .page-content,
-.page-content p,
-.page-content li,
-.page-content div,
-.page-content span,
 .article-details,
-.article-details p,
-.article-details li,
-.article-details div,
-.article-details span,
 .issue-toc,
-.issue-toc p,
-.issue-toc li,
-.obj_article_summary,
-.obj_article_summary p {
-	color: var(--ajlii-text) !important;
+.obj_article_summary {
+	color: var(--ajlii-text);
 	overflow-wrap: break-word;
 }
 
-.page-content h2,
-.page-content h3,
 .article-details-heading,
-.article-details h2,
-.article-details h3,
 .submissions-checklist h2,
 .section_policy h2,
 .submissions-privacy-statement h2 {
-	color: var(--ajlii-ink) !important;
+	color: var(--ajlii-ink);
 	font-weight: 700;
 	letter-spacing: 0;
 }
 
-.page-content a,
-.article-details a,
-.issue-toc a,
-.obj_article_summary a {
-	color: var(--ajlii-link) !important;
-}
-
-.page-content p,
 .article-details p,
 .issue-toc p,
 .article-summary p,
@@ -3630,18 +3623,6 @@ body.ajlii-wcag-bigCursor * {
 }
 
 @media (max-width: 991.98px) {
-	.container,
-	.container-sm,
-	.container-md,
-	.container-lg,
-	.container-xl,
-	.container-xxl {
-		width: 100%;
-		max-width: 100%;
-		padding-left: 1rem;
-		padding-right: 1rem;
-	}
-
 	.search-filters,
 	.pkp_page_search .cmp_form {
 		position: static;
@@ -3693,14 +3674,14 @@ body.ajlii-wcag-bigCursor * {
 		grid-column: 1 / -1;
 	}
 
-	.navbar-nav {
+	.main-header .navbar-nav {
 		align-items: stretch;
 		padding: 0.5rem 0;
 		gap: 0.25rem;
 	}
 
-	.navbar-nav .nav-link,
-	.navbar-nav a {
+	.main-header .navbar-nav .nav-link,
+	.main-header .navbar-nav a {
 		min-height: var(--ajlii-touch-target);
 		width: 100%;
 		border-radius: 6px;
@@ -3801,14 +3782,35 @@ body.ajlii-wcag-bigCursor * {
 
 	.page,
 	.page-about,
+	.page-about-publishing-system,
+	.page-announcement,
+	.page-archives,
+	.page-catalog-category,
 	.page-contact,
+	.page-custom,
+	.page-editorial-history,
+	.page-editorial-masthead,
+	.page-error,
+	.page-individual-subscription,
+	.page-information,
+	.page-institutional-subscription,
+	.page-login,
+	.page-message,
+	.page-my-subscriptions,
 	.page-privacy,
+	.page-register,
+	.page-register-complete,
+	.page-section,
+	.page-site,
+	.page-static,
 	.page-masthead,
 	.page-submissions,
 	.page-announcements,
 	.page-issue,
 	.page-article,
 	.page-search,
+	.page-subscriptions,
+	.page-user-subscriptions,
 	.page-user-login,
 	.page-user-register,
 	.page-lost-password,
@@ -4245,12 +4247,6 @@ body.page-view-pdf .pdf-frame iframe {
 }
 
 @media (max-width: 360px) {
-	.container,
-	.container-sm,
-	.container-md,
-	.container-lg,
-	.container-xl,
-	.container-xxl,
 	.page,
 	.page-content,
 	.container-homepage-issue {
@@ -4270,18 +4266,16 @@ body.page-view-pdf .pdf-frame iframe {
 }
 
 @media (hover: none) and (pointer: coarse) {
-	a,
-	button,
-	summary,
-	.btn,
-	.nav-link,
-	.dropdown-item,
-	input[type="submit"],
-	input[type="button"] {
+	.main-header a,
+	.main-header button,
+	.main-header summary,
+	.main-header .btn,
+	.main-header .nav-link,
+	.main-header .dropdown-item {
 		min-height: var(--ajlii-touch-target);
 	}
 
-	.dropdown-menu {
+	.main-header .navbar-nav .dropdown-menu {
 		position: static;
 		width: 100%;
 		box-shadow: none;
@@ -4605,4 +4599,119 @@ body.page-view-pdf .pdf-frame iframe {
 .ajlii-header-cover-mode .ajlii-primary-nav-links #primaryNav > .nav-item > .nav-link:focus {
 	background: #dff4ff;
 	color: var(--ajlii-ink);
+}
+
+/* Keep shared OJS pages calm and let plugin components control their own layout. */
+.page,
+.page-about,
+.page-about-publishing-system,
+.page-announcement,
+.page-archives,
+.page-catalog-category,
+.page-contact,
+.page-custom,
+.page-editorial-history,
+.page-editorial-masthead,
+.page-error,
+.page-individual-subscription,
+.page-information,
+.page-institutional-subscription,
+.page-login,
+.page-message,
+.page-my-subscriptions,
+.page-privacy,
+.page-register,
+.page-register-complete,
+.page-section,
+.page-site,
+.page-static,
+.page-masthead,
+.page-submissions,
+.page-announcements,
+.page-issue,
+.page-article,
+.page-search,
+.page-subscriptions,
+.page-user-subscriptions,
+.page-user-login,
+.page-user-register,
+.page-lost-password,
+.container-homepage-issue {
+	min-width: 0;
+	max-width: 1200px;
+}
+
+.page,
+.page-about,
+.page-about-publishing-system,
+.page-announcement,
+.page-archives,
+.page-catalog-category,
+.page-contact,
+.page-custom,
+.page-editorial-history,
+.page-editorial-masthead,
+.page-error,
+.page-individual-subscription,
+.page-information,
+.page-institutional-subscription,
+.page-login,
+.page-message,
+.page-my-subscriptions,
+.page-privacy,
+.page-register,
+.page-register-complete,
+.page-section,
+.page-site,
+.page-static,
+.page-masthead,
+.page-submissions,
+.page-announcements,
+.page-issue,
+.page-article,
+.page-search,
+.page-subscriptions,
+.page-user-subscriptions,
+.page-user-login,
+.page-user-register,
+.page-lost-password,
+.container-homepage-issue {
+	width: min(calc(100% - 2rem), 1200px);
+}
+
+.page-header {
+	padding-top: 1rem;
+	margin-bottom: 1rem;
+	text-align: left;
+}
+
+.page-header.row {
+	justify-content: flex-start;
+}
+
+.page-header h1 {
+	margin-top: 0;
+	font-size: clamp(1.45rem, 2.4vw, 2rem);
+}
+
+.search-filters,
+.pkp_page_search .cmp_form {
+	position: static;
+	border-top: 1px solid var(--ajlii-line);
+	border-radius: 4px;
+}
+
+.article-details > .page-header.row {
+	border: 0;
+	border-bottom: 2px solid var(--ajlii-gold);
+	border-radius: 0;
+	background: #fff;
+	padding-left: 0;
+	padding-right: 0;
+}
+
+.pkp_structure_main,
+.pkp_structure_sidebar,
+.pkp_output_region {
+	min-width: 0;
 }

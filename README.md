@@ -57,6 +57,8 @@ The citation monitor is not a country/city analytics dashboard. Geographic visit
 
 This release is prepared for OJS 3.5.0-5 LTS and PHP 8.2+ environments. It uses OJS 3.5 publication DOI objects, publication-level galleys, Bootstrap 5 data attributes/classes, and `PKPApplication::ROUTE_PAGE` route constants.
 
+The shared interface uses a clear, content-first layout across journal pages while keeping the existing AJLII/CUUL colours. Plugin output keeps its own component styles: the theme does not force plugin tables into a different layout, clip page overflow, or set colours on every nested text element.
+
 ## Journal Theme Standards
 
 The theme uses a restrained scholarly layout:
@@ -65,7 +67,7 @@ The theme uses a restrained scholarly layout:
 - high-contrast body text;
 - sky-blue primary branding with CUUL dark and gold accents;
 - serif article typography and sans-serif interface text;
-- simple cards, alerts, buttons, and navigation treatment;
+- consistent page titles, readable content widths, and straightforward navigation;
 - accessible link and focus states.
 
 The theme settings include an editable, multilingual editorial and publication policy draft, displayed on the public About page. It covers peer review, publication ethics, authorship, competing interests, AI use, complaints and appeals, corrections and retractions, open access, charges, publication schedule, and research data. The journal should review and localise the draft to match its actual procedures before publication.
