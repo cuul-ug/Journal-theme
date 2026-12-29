@@ -25,24 +25,7 @@ class AfricanJournalThemePlugin extends ThemePlugin
 
     public function register($category, $path, $mainContextId = null)
     {
-        $success = parent::register($category, $path, $mainContextId);
-        if ($success && $this->getEnabled()) {
-            HookRegistry::add('LoadHandler', [$this, 'setPageHandler']);
-        }
-        return $success;
-    }
-
-    public function setPageHandler($hookName, $args)
-    {
-        $page = &$args[0];
-        $handler = &$args[3];
-        if ($page !== 'statistics' || !$this->getEnabled()) {
-            return false;
-        }
-
-        $this->import('StatisticsHandler');
-        $handler = new AJLIIStatisticsHandler();
-        return true;
+        return parent::register($category, $path, $mainContextId);
     }
 
     /**

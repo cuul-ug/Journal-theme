@@ -17,6 +17,7 @@ class AJLIIStatisticsHandler extends Handler
         }
 
         $this->setupTemplate($request);
+        PluginRegistry::loadCategory('themes', true);
         $theme = PluginRegistry::getPlugin('themes', 'ajlii');
         if (!$theme) {
             throw new \RuntimeException('The AJLII statistics route was loaded without the AJLII theme plugin.');

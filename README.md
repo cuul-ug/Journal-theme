@@ -38,7 +38,9 @@ The citation monitor is not a country/city analytics dashboard. Geographic visit
 
 ## Journal statistics dashboard
 
-The theme adds a dedicated `/statistics` page to the journal. It moves the Africa country map off the homepage and provides map, ranked bar-chart, and table views, metric selection for author affiliations/readership/journal reach, and a country-name or ISO-code filter. Summary totals reflect the current metric and filter. The page uses the theme's existing AJLII/CUUL colour tokens.
+The theme provides a dedicated `/statistics` page that moves the Africa country map off the homepage and provides map, ranked bar-chart, and table views, metric selection for author affiliations/readership/journal reach, and a country-name or ISO-code filter. Summary totals reflect the current metric and filter. The page uses the theme's existing AJLII/CUUL colour tokens.
+
+OJS loads generic plugins before resolving page routes, but loads the active theme later while rendering a page. The separate AJLII Statistics Route companion plugin registers `/statistics` early enough for OJS routing. Install and enable that generic plugin for the page to work; its package build instructions are below.
 
 Configure aggregate feeds in the AJLII theme's **Appearance** settings. No live feed is required for the theme to run; each unconfigured measure reports its unavailable state instead of inventing a value. The feed contract provides country totals, so the page does not claim to filter by time period.
 
@@ -225,6 +227,42 @@ try {
         if ($required -notin $entries) {
             throw "The package is missing required entry: $required"
         }
+    }
+
+    Get-Item -LiteralPath $archivePath | Select-Object FullName, Length
+}
+finally {
+    if (Test-Path -LiteralPath $stage) {
+        Remove-Item -LiteralPath $stage -Recurse -Force
+    }
+}
+```
+
+### Build and install the statistics route companion
+
+OJS initializes generic plugins before resolving `/statistics`, so the theme cannot register this route by itself. Install the companion plugin and enable **AJLII Statistics Route** under `Settings` > `Website` > `Plugins`. Keep the theme installed; the companion delegates to its statistics handler and template.
+
+Run this PowerShell command from the theme repository root to create the companion plugin package:
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$root = (Get-Location).Path
+$stage = Join-Path $env:TEMP ("ajlii-statistics-" + [guid]::NewGuid().ToString('N'))
+$plugin = Join-Path $stage 'ajliiStatistics'
+$source = Join-Path $root 'plugins\generic\ajliiStatistics'
+$archivePath = Join-Path $root 'ajlii-statistics-route.tar.gz'
+
+try {
+    New-Item -ItemType Directory -Path $plugin -Force | Out-Null
+    Copy-Item -Path (Join-Path $source '*') -Destination $plugin -Recurse
+    tar.exe -czf $archivePath -C $stage 'ajliiStatistics'
+    if ($LASTEXITCODE -ne 0) {
+        throw 'Could not create the AJLII statistics route package.'
+    }
+
+    $entries = tar.exe -tzf $archivePath
+    if ($LASTEXITCODE -ne 0 -or 'ajliiStatistics/version.xml' -notin $entries) {
+        throw 'The AJLII statistics route package is invalid.'
     }
 
     Get-Item -LiteralPath $archivePath | Select-Object FullName, Length
