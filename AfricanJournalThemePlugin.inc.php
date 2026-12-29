@@ -20,6 +20,9 @@ use PKP\plugins\ThemePlugin;
 
 class AfricanJournalThemePlugin extends ThemePlugin
 {
+    private string $defaultEditorialPolicies = '';
+    private string $defaultSubmissionGuidelines = '';
+
     public function register($category, $path, $mainContextId = null)
     {
         $success = parent::register($category, $path, $mainContextId);
@@ -190,6 +193,23 @@ class AfricanJournalThemePlugin extends ThemePlugin
             'default' => '1',
         ]);
 
+        $this->addOption('aiDiscoveryEnabled', 'FieldOptions', [
+            'type' => 'radio',
+            'label' => __('plugins.themes.ajlii.option.aiDiscoveryEnabled.label'),
+            'description' => __('plugins.themes.ajlii.option.aiDiscoveryEnabled.description'),
+            'options' => [
+                [
+                    'value' => '1',
+                    'label' => __('plugins.themes.ajlii.option.aiDiscoveryEnabled.enabled'),
+                ],
+                [
+                    'value' => '0',
+                    'label' => __('plugins.themes.ajlii.option.aiDiscoveryEnabled.disabled'),
+                ],
+            ],
+            'default' => '1',
+        ]);
+
         $this->addOption('heroSliderAutoplay', 'FieldOptions', [
             'type' => 'radio',
             'label' => __('plugins.themes.ajlii.option.heroSliderAutoplay.label'),
@@ -315,6 +335,7 @@ class AfricanJournalThemePlugin extends ThemePlugin
 <p>ISSN: 3136-6562.</p>
 POLICIES;
 
+        $this->defaultEditorialPolicies = $defaultEditorialPolicies;
         $this->addOption('editorialPolicies', 'FieldRichTextarea', [
             'label' => 'Editorial and publication policies',
             'description' => 'Published, editable multilingual AJLII policy centre, including step-by-step guidance for authors, editors and reviewers.',
@@ -323,15 +344,21 @@ POLICIES;
             'toolbar' => 'formatselect | bold italic | bullist numlist | link',
         ]);
 
-        $this->addOption('policyPagesPublished', 'FieldOptions', [
-            'type' => 'radio',
-            'label' => __('plugins.themes.ajlii.option.policyPagesPublished.label'),
-            'description' => __('plugins.themes.ajlii.option.policyPagesPublished.description'),
-            'options' => [
-                ['value' => '0', 'label' => __('plugins.themes.ajlii.option.policyPagesPublished.no')],
-                ['value' => '1', 'label' => __('plugins.themes.ajlii.option.policyPagesPublished.yes')],
-            ],
-            'default' => '1',
+        $defaultSubmissionGuidelines = <<<'GUIDELINES'
+<p>AJLII welcomes original scholarship in library and information science and related fields. Before submitting, confirm that your work is within the journal's scope, is not under review elsewhere, and has approval from all listed authors.</p>
+<h3>Prepare your submission</h3>
+<ul><li>Use the manuscript and supplementary-file formats shown in the OJS submission workflow.</li><li>Remove identifying details from files prepared for anonymous review.</li><li>Provide a clear title, abstract, author affiliations and relevant keywords in OJS.</li><li>Include funding, competing-interest, ethics, consent and data-availability statements where applicable.</li><li>Obtain permission for reused text, figures, tables and other copyrighted material.</li></ul>
+<h3>Submit and revise</h3>
+<ol><li>Sign in or create an OJS account, choose <em>New Submission</em>, and complete each workflow step.</li><li>Review the uploaded files and metadata, then select <em>Finish Submission</em> and confirm the final prompt.</li><li>Track editorial messages and decisions from your OJS dashboard.</li><li>If revisions are requested, upload a new version in the current review round and include a point-by-point response.</li></ol>
+<p>Authors are responsible for the accuracy, originality, permissions and integrity of their submissions. See the AJLII policy centre for detailed authorship, peer-review, research-ethics, licensing and publication-ethics policies.</p>
+GUIDELINES;
+        $this->defaultSubmissionGuidelines = $defaultSubmissionGuidelines;
+        $this->addOption('submissionGuidelines', 'FieldRichTextarea', [
+            'label' => __('plugins.themes.ajlii.option.submissionGuidelines.label'),
+            'description' => __('plugins.themes.ajlii.option.submissionGuidelines.description'),
+            'isMultilingual' => true,
+            'default' => ['en_US' => $defaultSubmissionGuidelines],
+            'toolbar' => 'formatselect | bold italic | bullist numlist | link',
         ]);
 
         for ($slideIndex = 1; $slideIndex <= 5; $slideIndex++) {
@@ -599,8 +626,9 @@ POLICIES;
                 'languageToggleLocales' => $locales,
                 'loginUrl' => $loginUrl,
                 'brandImage' => 'templates/images/ojs_brand_white.png',
-                'ajliiHomepageSliderEnabled' => $this->getOption('heroSliderEnabled') !== '0',
+                'ajliiHomepageSliderEnabled' => $this->isOptionEnabled('heroSliderEnabled'),
                 'ajliiHomepageSliderAutoplay' => $this->getOption('heroSliderAutoplay') !== '0',
+                'ajliiAiDiscoveryEnabled' => $this->isOptionEnabled('aiDiscoveryEnabled'),
                 'ajliiHomepageSliderSlides' => $this->getHeroSliderSlides(),
                 'ajliiPdfViewerEnabled' => $this->getOption('pdfViewerEnabled') !== '0',
                 'ajliiJournalHeaderStyle' => $this->getOption('journalHeaderStyle') === 'cover' ? 'cover' : 'current',
@@ -611,10 +639,8 @@ POLICIES;
                 'ajliiCountryMapSources' => $countryMapSources,
                 'ajliiPageUrl' => $request->getRequestUrl(),
                 'ajliiJournalUrl' => $request->url(null, 'index'),
-                'ajliiEditorialPolicies' => $this->getLocalizedOption('editorialPolicies', Locale::getLocale())
-                    ?: $this->getLocalizedOption('editorialPolicies', 'en_US')
-                    ?: '',
-                'ajliiPolicyPagesPublished' => $this->getOption('policyPagesPublished') === '1',
+                'ajliiEditorialPolicies' => $this->getLocalizedOptionWithFallback('editorialPolicies', $this->defaultEditorialPolicies),
+                'ajliiSubmissionGuidelines' => $this->getLocalizedOptionWithFallback('submissionGuidelines', $this->defaultSubmissionGuidelines),
                 'ajliiAltmetricEndpoint' => trim((string) $this->getOption('altmetricEndpoint')),
                 'ajliiIssn' => '3136-6562',
                 'ajliiIssns' => array_values($issns),
@@ -652,6 +678,19 @@ POLICIES;
             'scope' => $scope,
             'redirect_uri' => $redirectUri,
         ], '', '&', PHP_QUERY_RFC3986);
+    }
+
+    private function isOptionEnabled(string $name): bool
+    {
+        return !in_array($this->getOption($name), [false, 0, '0'], true);
+    }
+
+    private function getLocalizedOptionWithFallback(string $name, string $fallback): string
+    {
+        $value = $this->getLocalizedOption($name, Locale::getLocale())
+            ?: $this->getLocalizedOption($name, 'en_US');
+
+        return is_string($value) && trim($value) !== '' ? $value : $fallback;
     }
 
     private function getHeroSliderSlides(): array

@@ -145,7 +145,9 @@ The browser sends only the article DOI to that endpoint, without credentials or 
 
 ### AJLII policy centre
 
-The editable policy centre is in the theme's `Editorial and publication policies` setting. It covers the 25 policy and information areas in the supplied AJLII document, plus step-by-step guides for authors, editors and reviewers. It appears as one policy centre on the About page and is published by default for new installations. For an existing installation, enable the publish option and replace old saved policy text if you want the new guides; theme upgrades preserve saved admin content.
+The editable policy centre is in the theme's `Editorial and publication policies` setting. It covers the policy and information areas in the supplied AJLII document, plus step-by-step guides for authors, editors and reviewers. It is always linked from navigation and appears on the About page; if an existing installation has an empty saved policy field, the bundled AJLII content is used instead. The submissions page also uses OJS author guidelines when configured, with an editable `AJLII submission guidelines` fallback in the theme settings.
+
+The hero can be shown or hidden in the theme settings, as can the AI Discovery control beside the header search. To upload images, use OJS `Settings > Website > Appearance`: the theme reads the OJS homepage image for the hero and the journal thumbnail for the cover-style masthead. Custom slide and feature-card image fields remain optional HTTPS or root-relative image URLs.
 
 ## English Standard
 

@@ -70,8 +70,9 @@ Features:
 - Both journal header layouts use the same AJLII gold masthead and dark navigation colours.
 - OJS user navigation shows account links when signed in; the standard OJS "Keep me logged in" option controls persistent sign-in.
 - Search area.
-- AI Discovery Assistant signal in the navigation region.
-- Admin-selectable cover-style journal masthead with the journal thumbnail, open-access marker, and optional verified CiteScore and Impact Factor values. The current AJLII heading remains the default.
+- AI Discovery Assistant signal in the navigation region, with an independent enable/disable setting.
+- Admin-selectable cover-style journal masthead with the journal thumbnail and optional verified CiteScore and Impact Factor values. The current AJLII heading remains the default.
+- Admin-selectable homepage hero visibility; its standard image is uploaded through OJS Website Appearance settings.
 
 Example navigation areas:
 
@@ -234,6 +235,13 @@ Security note:
 ```text
 Do not place OpenAI, Claude, or other provider API keys in browser JavaScript.
 ```
+
+## Policies, guidelines, and image uploads
+
+- The multilingual policy centre is editable in the theme's `Editorial and publication policies` setting and appears on the public About page.
+- Empty legacy policy settings fall back to the bundled AJLII policy content rather than hiding the page.
+- The submissions page shows OJS author guidelines when configured; otherwise it displays the editable `AJLII submission guidelines` theme setting.
+- Upload the OJS homepage image and journal thumbnail under `Settings > Website > Appearance`. The theme uses these uploaded images for its hero and cover-style masthead. Custom slide and feature-card image settings accept image URLs.
 
 ## Smart Discovery
 

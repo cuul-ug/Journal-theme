@@ -5018,11 +5018,6 @@ body.page-view-pdf .pdf-frame iframe {
 	color: #111;
 }
 
-.ajlii-header-cover-mode .ajlii-masthead-open-access {
-	margin: 0.35rem 0 0;
-	font-size: 0.9rem;
-}
-
 .ajlii-header-cover-mode .ajlii-masthead-metrics {
 	display: flex;
 	align-items: stretch;

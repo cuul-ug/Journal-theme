@@ -37,13 +37,17 @@
 					</div>
 				{/if}
 
-				{if $currentContext->getLocalizedData('authorGuidelines')}
+				{if $currentContext->getLocalizedData('authorGuidelines') || $ajliiSubmissionGuidelines}
 					<div class="submissions-author-guidelines">
 						<h2>
 							{translate key="about.authorGuidelines"}
 							{include file="frontend/components/editLink.tpl" page="management" op="settings" path="workflow" anchor="submission/instructions" sectionTitleKey="about.authorGuidelines"}
 						</h2>
-						{$currentContext->getLocalizedData('authorGuidelines')}
+						{if $currentContext->getLocalizedData('authorGuidelines')}
+							{$currentContext->getLocalizedData('authorGuidelines')}
+						{else}
+							{$ajliiSubmissionGuidelines|strip_unsafe_html}
+						{/if}
 					</div>
 				{/if}
 

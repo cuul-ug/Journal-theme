@@ -90,7 +90,6 @@
 					<{$siteNameTag} class="ajlii-journal-title">
 						<a href="{$homeUrl|escape}">{translate key="plugins.themes.ajlii.journalTitle"}</a>
 					</{$siteNameTag}>
-					<p class="ajlii-masthead-open-access">{translate key="plugins.themes.ajlii.metric.openAccessValue"}</p>
 					<p class="ajlii-journal-issn">{translate key="plugins.themes.ajlii.issn.label"}: {$ajliiIssn|escape}</p>
 				</div>
 				{if $ajliiJournalMastheadCiteScore != '' || $ajliiJournalMastheadImpactFactor != ''}
@@ -174,9 +173,7 @@
 					<a class="dropdown-item" href="{url page="information"}">{translate key="plugins.themes.ajlii.information.title"}</a>
 					<a class="dropdown-item" href="{url page="announcements"}">{translate key="announcement.announcements"}</a>
 					<a class="dropdown-item" href="{url page="about" op="submissions"}">{translate key="plugins.themes.ajlii.homeTools.makeSubmission"}</a>
-					{if $ajliiPolicyPagesPublished}
-						<a class="dropdown-item" href="{url page="about"}#ajliiPublicationPolicies">{translate key="plugins.themes.ajlii.policies.title"}</a>
-					{/if}
+					<a class="dropdown-item" href="{url page="about"}#ajliiPublicationPolicies">{translate key="plugins.themes.ajlii.policies.title"}</a>
 					<a class="dropdown-item" href="{url page="about" op="contact"}">{translate key="plugins.themes.ajlii.footer.contactPage"}</a>
 				</div>
 			</div>
@@ -197,10 +194,12 @@
 			<input id="ajliiHeaderSearch" name="query" type="search" placeholder="{translate key="plugins.themes.ajlii.search.placeholder"}" data-ajlii-search-query>
 			<button type="submit" aria-label="{translate key="common.search"}"></button>
 		</form>
-		<div class="ajlii-ai-discovery" aria-label="{translate key="plugins.themes.ajlii.aiDiscovery"}">
-			<span aria-hidden="true">AI</span>
-			<strong>{translate key="plugins.themes.ajlii.aiDiscovery"}</strong>
-		</div>
+		{if $ajliiAiDiscoveryEnabled}
+			<div class="ajlii-ai-discovery" aria-label="{translate key="plugins.themes.ajlii.aiDiscovery"}">
+				<span aria-hidden="true">AI</span>
+				<strong>{translate key="plugins.themes.ajlii.aiDiscovery"}</strong>
+			</div>
+		{/if}
 	</nav>
 
 	{* Language switcher *}

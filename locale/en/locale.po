@@ -566,6 +566,12 @@ msgstr "Hide policy centre"
 msgid "plugins.themes.ajlii.option.policyPagesPublished.yes"
 msgstr "Publish policy centre"
 
+msgid "plugins.themes.ajlii.option.submissionGuidelines.label"
+msgstr "AJLII submission guidelines"
+
+msgid "plugins.themes.ajlii.option.submissionGuidelines.description"
+msgstr "Editable multilingual fallback shown on the submissions page when no author guidelines are configured in OJS workflow settings."
+
 msgid "plugins.themes.ajlii.option.orcidRegistrationEnabled.label"
 msgstr "ORCID registration"
 
@@ -613,6 +619,18 @@ msgstr "Show the homepage hero section"
 
 msgid "plugins.themes.ajlii.option.heroSliderEnabled.disabled"
 msgstr "Hide the homepage hero section"
+
+msgid "plugins.themes.ajlii.option.aiDiscoveryEnabled.label"
+msgstr "AI Discovery header control"
+
+msgid "plugins.themes.ajlii.option.aiDiscoveryEnabled.description"
+msgstr "Show or hide the AI Discovery control beside the header search without changing article-level discovery tools."
+
+msgid "plugins.themes.ajlii.option.aiDiscoveryEnabled.enabled"
+msgstr "Show the AI Discovery control"
+
+msgid "plugins.themes.ajlii.option.aiDiscoveryEnabled.disabled"
+msgstr "Hide the AI Discovery control"
 
 msgid "plugins.themes.ajlii.option.heroSliderAutoplay.label"
 msgstr "Homepage slider autoplay"
@@ -1159,9 +1177,6 @@ msgstr "Read the latest articles, case studies, and reviews."
 
 msgid "plugins.themes.ajlii.currentIssueStandards"
 msgstr "Journal publishing standards"
-
-msgid "plugins.themes.ajlii.metric.openAccessValue"
-msgstr "Gold OA"
 
 msgid "plugins.themes.ajlii.metric.openAccessLabel"
 msgstr "Open-access publishing"
