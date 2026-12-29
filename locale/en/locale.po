@@ -407,6 +407,18 @@ msgstr "Keywords"
 msgid "plugins.themes.ajlii.search.placeholder"
 msgstr "Search AJLII"
 
+msgid "plugins.themes.ajlii.search.filterHint"
+msgstr "Combine fields to narrow your search. Leave a field blank to ignore that filter."
+
+msgid "plugins.themes.ajlii.search.filterTerms"
+msgstr "Search terms"
+
+msgid "plugins.themes.ajlii.search.filterMetadata"
+msgstr "Topics and article details"
+
+msgid "plugins.themes.ajlii.search.filterDate"
+msgstr "Publication dates"
+
 msgid "plugins.themes.ajlii.search.abstractLabel"
 msgstr "In abstract"
 
@@ -459,7 +471,7 @@ msgid "plugins.themes.ajlii.altmetric.title"
 msgstr "Online attention"
 
 msgid "plugins.themes.ajlii.altmetric.loading"
-msgstr "Loading online-attention data…"
+msgstr "Loading online-attention data..."
 
 msgid "plugins.themes.ajlii.altmetric.unavailable"
 msgstr "Online-attention data is currently unavailable."

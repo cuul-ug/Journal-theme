@@ -423,7 +423,13 @@
 		};
 
 		const csvCell = function (value) {
-			return '"' + String(value || '').replace(/"/g, '""') + '"';
+			let text = String(value || '');
+			if (/^[\u0000-\u0020]*[=+\-@]/.test(text)) text = "'" + text;
+			return '"' + text.replace(/"/g, '""') + '"';
+		};
+
+		const singleLine = function (value) {
+			return String(value || '').replace(/[\u0000-\u001f\u007f]+/g, ' ').trim();
 		};
 
 		const doiValue = function (value) {
@@ -431,7 +437,7 @@
 		};
 
 		const bibtexValue = function (value) {
-			return String(value || '').replace(/\\/g, '\\\\').replace(/[{}]/g, '\\$&').replace(/[\r\n]+/g, ' ');
+			return singleLine(value).replace(/\\/g, '\\\\').replace(/[{}]/g, '\\$&');
 		};
 
 		page.addEventListener('click', function (event) {
@@ -464,12 +470,12 @@
 			if (format === 'ris') {
 				const output = items.map(function (item) {
 					const lines = ['TY  - JOUR'];
-					item.authors.forEach(function (author) { lines.push('AU  - ' + author); });
-					if (item.title) lines.push('TI  - ' + item.title);
+					item.authors.forEach(function (author) { lines.push('AU  - ' + singleLine(author)); });
+					if (item.title) lines.push('TI  - ' + singleLine(item.title));
 					if (item.date) lines.push('PY  - ' + item.date.slice(0, 4));
-					if (item.doi) lines.push('DO  - ' + doiValue(item.doi));
-					if (item.url) lines.push('UR  - ' + item.url);
-					if (criteria.text) lines.push('N1  - AJLII search criteria: ' + criteria.text.replace(/[\r\n]+/g, '; '));
+					if (item.doi) lines.push('DO  - ' + singleLine(doiValue(item.doi)));
+					if (item.url) lines.push('UR  - ' + singleLine(item.url));
+					if (criteria.text) lines.push('N1  - AJLII search criteria: ' + singleLine(criteria.text));
 					lines.push('ER  - ');
 					return lines.join('\r\n');
 				});

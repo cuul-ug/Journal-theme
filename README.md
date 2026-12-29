@@ -29,7 +29,7 @@ The theme supports generative and answer engine discovery through:
 - configurable official profile links for website, ORCID, DOAJ, Crossref, Google Scholar, LinkedIn, YouTube, and repository/archive pages;
 - an optional AI and referral citation monitor endpoint that receives page, referrer, source, timestamp, and user-agent events only after performance-cookie consent.
 
-Configure authority URLs and the citation monitor endpoint in the theme settings. The monitor endpoint must be an HTTPS URL owned by the journal or institution. The endpoint must follow the journal's privacy notice and retention rules.
+Configure authority URLs and the citation monitor endpoint in the theme settings. The monitor endpoint must be an HTTPS URL owned by the journal or institution, accept the documented JSON POST, and follow the journal's privacy notice and retention rules.
 
 ## Cookie consent and visitor analytics
 
@@ -108,7 +108,7 @@ The theme uses a restrained scholarly layout:
 - consistent page titles, readable content widths, and straightforward navigation;
 - accessible link and focus states.
 
-The theme settings include an editable, multilingual editorial and publication policy draft, displayed on the public About page. It covers peer review, publication ethics, authorship, competing interests, AI use, complaints and appeals, corrections and retractions, open access, charges, publication schedule, and research data. The journal should review and localise the draft to match its actual procedures before publication.
+The theme settings include an editable, multilingual AJLII policy-centre draft covering the journal and its publication policies. It is hidden on the public About page by default and appears only after an administrator enables publication. Review and localise the copy against actual procedures before enabling it.
 
 These policies support transparent editorial practice but do not guarantee Scopus acceptance or a Q1 ranking. Scopus selection also evaluates content, journal standing, publication regularity, online availability, and other criteria; quartile rankings depend on external citation metrics.
 
@@ -116,13 +116,13 @@ The theme settings can switch between the current AJLII heading and a cover-styl
 
 The PDF viewer can be switched on or off in the theme settings. When off, the PDF.js plugin's standard viewer markup is used.
 
-Journal search forms keep requests and filters within the active journal so results retain the AJLII theme. Advanced search includes author, title, abstract, full text, subject, discipline, article type, coverage, index terms and publication-date filters. The current results page can be exported as CSV, RIS, BibTeX or CSL-JSON; a text file saves search criteria, and the print action supports browser “Save as PDF”. Exports are limited to results on the current page.
+Journal search forms keep requests and filters within the active journal so results retain the AJLII theme. Advanced search includes author, title, abstract, full text, subject, discipline, article type, coverage, index terms and publication-date filters. The current results page can be exported as CSV, RIS, BibTeX or CSL-JSON; a text file saves search criteria, and the print action supports browser "Save as PDF". Exports are limited to results on the current page.
 
 RIS, BibTeX and CSL-JSON are import formats supported by Zotero, Mendeley, EndNote and other reference managers. The theme does not require user OAuth connections to those services.
 
 ### Altmetric-compatible article attention
 
-The theme can show an Altmetric-compatible score and source counts for an article with a DOI. In `Settings` > `Website` > `Appearance`, configure an HTTPS endpoint or institution-managed proxy. The endpoint can contain `{doi}` as a placeholder; otherwise the theme appends a `doi` query parameter. It must return JSON such as:
+The theme can show an Altmetric-compatible score and source counts for an article with a DOI. In `Settings` > `Website` > `Appearance`, configure an HTTPS endpoint or institution-managed proxy, for example `https://journal.example/api/altmetric?doi={doi}`. The endpoint can contain `{doi}` as a placeholder; otherwise the theme appends a `doi` query parameter. A cross-origin endpoint must allow GET requests from the journal origin using CORS. It must return JSON such as:
 
 ```json
 {
@@ -143,6 +143,8 @@ The editable policy draft is in the theme's `Editorial and publication policies`
 ## English Standard
 
 All AJLII-authored English interface text, documentation, SEO copy, GEO copy, AEO answer capsules, and structured-data prose should use British English spelling, grammar, and punctuation. Preserve technical identifiers, schema.org property names, file names, code symbols, and official licence URLs exactly as required by OJS, JSON-LD, Creative Commons, and related standards.
+
+The English locale is the source for new theme strings. Older locale catalogs now include readable English fallbacks for the new search, policy and metrics controls; those fallbacks are not a substitute for professional translation review.
 
 ## AI Assistant
 
@@ -173,9 +175,9 @@ These signals are reading aids generated from visible page content. They do not 
 
 This repository is trimmed for production deployment. It keeps only the files OJS needs to run the AJLII theme, plus documentation and licence files.
 
-The theme loads static production assets from `libs/app.min.css`, `styles/ajlii-production.css`, and `libs/app.min.js`. After uploading a new release to OJS, clear compiled templates and theme cache so OJS registers the latest stylesheet list.
+The theme loads static production assets from `libs/app.min.css`, `styles/ajlii-production.css`, `libs/app.min.js`, and `libs/ajlii-production.js`. After uploading a new release to OJS, clear compiled templates and theme cache so OJS registers the latest asset list.
 
-Runtime assets are in `templates/`, `styles/`, `fonts/`, `locale/`, and `libs/`. The compiled browser bundle is `libs/app.min.js`, and the compiled CSS bundle is `libs/app.min.css`.
+Runtime assets are in `templates/`, `styles/`, `fonts/`, `locale/`, and `libs/`. OJS/Bootstrap JavaScript is in `libs/app.min.js`; theme interactions are in `libs/ajlii-production.js`; the compiled base CSS is `libs/app.min.css`.
 
 See `features.md` for a comprehensive feature list with examples.
 

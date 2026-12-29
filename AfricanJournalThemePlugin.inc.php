@@ -231,7 +231,7 @@ class AfricanJournalThemePlugin extends ThemePlugin
 
         $defaultEditorialPolicies = <<<'POLICIES'
 <h2>AJLII journal policies and information</h2>
-<p><strong>Draft for editorial and publisher review.</strong> The text below is editable in Theme Settings. Confirm every operational detail, contact route, fee, service and governance commitment against current AJLII practice and obtain the required approval before selecting “Publish”. No indexing, preservation service, contact person or review deadline is claimed here unless verified by the journal.</p>
+<p><strong>Draft for editorial and publisher review.</strong> The text below is editable in Theme Settings. Confirm every operational detail, contact route, fee, service and governance commitment against current AJLII practice and obtain the required approval before selecting "Publish". No indexing, preservation service, contact person or review deadline is claimed here unless verified by the journal.</p>
 <h3>About AJLII</h3>
 <p>The African Journal of Library and Information Innovations (AJLII) is published by the Consortium of Uganda University Libraries (CUUL). The journal provides a scholarly forum for research, practice and innovation in library and information services, information science and related fields, with attention to African contexts and knowledge systems.</p>
 <h3>Aims and scope</h3>

@@ -420,7 +420,97 @@ msgid "plugins.themes.ajlii.option.authorityYouTubeUrl.label"
 msgstr "YouTube channel URL"
 
 msgid "plugins.themes.ajlii.option.citationMonitorUrl.description"
-msgstr "Optional HTTPS endpoint that receives lightweight page, referrer, source, and timestamp events for AI citation tracking and omnichannel visibility monitoring."
+msgstr "Optional HTTPS endpoint that receives page, referrer, source, browser and timestamp events only after the visitor accepts performance cookies. The endpoint must be operated by AJLII or its institution and disclosed in the privacy notice."
 
 msgid "plugins.themes.ajlii.option.citationMonitorUrl.label"
 msgstr "AI and referral citation monitor endpoint"
+
+msgid "plugins.themes.ajlii.search.filterHint"
+msgstr "Combine fields to narrow your search. Leave a field blank to ignore that filter."
+
+msgid "plugins.themes.ajlii.search.filterTerms"
+msgstr "Search terms"
+
+msgid "plugins.themes.ajlii.search.filterMetadata"
+msgstr "Topics and article details"
+
+msgid "plugins.themes.ajlii.search.filterDate"
+msgstr "Publication dates"
+
+msgid "plugins.themes.ajlii.search.abstractLabel"
+msgstr "In abstract"
+
+msgid "plugins.themes.ajlii.search.fullTextLabel"
+msgstr "In full text"
+
+msgid "plugins.themes.ajlii.search.disciplineLabel"
+msgstr "Discipline"
+
+msgid "plugins.themes.ajlii.search.typeLabel"
+msgstr "Article type"
+
+msgid "plugins.themes.ajlii.search.coverageLabel"
+msgstr "Coverage"
+
+msgid "plugins.themes.ajlii.search.indexTermsLabel"
+msgstr "Index terms"
+
+msgid "plugins.themes.ajlii.search.exportTitle"
+msgstr "Export these search results"
+
+msgid "plugins.themes.ajlii.search.exportNote"
+msgstr "Exports include the results on this page and the search criteria. Use the citation files with Zotero, Mendeley, EndNote, or other compatible reference managers. Save as PDF opens your browser's print dialog."
+
+msgid "plugins.themes.ajlii.search.exportCsv"
+msgstr "CSV"
+
+msgid "plugins.themes.ajlii.search.exportRis"
+msgstr "RIS"
+
+msgid "plugins.themes.ajlii.search.exportBibtex"
+msgstr "BibTeX"
+
+msgid "plugins.themes.ajlii.search.exportCsl"
+msgstr "CSL-JSON"
+
+msgid "plugins.themes.ajlii.search.exportQuery"
+msgstr "Save search criteria"
+
+msgid "plugins.themes.ajlii.search.exportPdf"
+msgstr "Save page as PDF"
+
+msgid "plugins.themes.ajlii.issn.label"
+msgstr "ISSN"
+
+msgid "plugins.themes.ajlii.policies.title"
+msgstr "AJLII journal policies"
+
+msgid "plugins.themes.ajlii.altmetric.title"
+msgstr "Online attention"
+
+msgid "plugins.themes.ajlii.altmetric.loading"
+msgstr "Loading online-attention data..."
+
+msgid "plugins.themes.ajlii.altmetric.unavailable"
+msgstr "Online-attention data is currently unavailable."
+
+msgid "plugins.themes.ajlii.altmetric.empty"
+msgstr "No online-attention counts are available for this article yet."
+
+msgid "plugins.themes.ajlii.option.altmetricEndpoint.label"
+msgstr "Altmetric-compatible endpoint or proxy"
+
+msgid "plugins.themes.ajlii.option.altmetricEndpoint.description"
+msgstr "Optional HTTPS endpoint returning JSON with a score and/or cited_by_posts_count (or counts) object. Use {doi} as a URL placeholder, or the theme adds a doi query parameter. Keep provider credentials on your server-side proxy; never put API keys in this public URL. Counts are requested only for article pages with a DOI."
+
+msgid "plugins.themes.ajlii.option.policyPagesPublished.label"
+msgstr "Publish the AJLII policy centre"
+
+msgid "plugins.themes.ajlii.option.policyPagesPublished.description"
+msgstr "Keep disabled while reviewing the editable policy draft. Publish only after confirming all operating details, contacts, fees, services and required editorial/publisher approvals."
+
+msgid "plugins.themes.ajlii.option.policyPagesPublished.no"
+msgstr "Keep policy draft hidden"
+
+msgid "plugins.themes.ajlii.option.policyPagesPublished.yes"
+msgstr "Publish approved policy content"

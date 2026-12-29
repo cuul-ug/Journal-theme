@@ -53,6 +53,8 @@ Examples:
 }
 ```
 
+Older locale catalogs include English fallback strings for the new search, policy and online-attention controls to avoid displaying untranslated message keys. This does not complete professional translation of the theme; locale owners should review and translate the fallback strings.
+
 ## Header Layout
 
 The header uses a journal-style academic layout inspired by large scholarly publishers while preserving CUUL/AJLII branding.
@@ -512,13 +514,15 @@ AI proxy endpoint URL: https://journal.example/api/ai
 
 The production package keeps the files OJS needs to run the theme.
 
-Static frontend assets are loaded from `libs/app.min.css`, `styles/ajlii-production.css`, and `libs/app.min.js`. The production stylesheet provides shared page layout and a stable fallback for the AJLII header, footer, WCAG panel, reader modal, AI assistant, and discovery panels when server-side LESS compilation is unavailable. OJS plugin output keeps its own component styles and is not clipped or given forced table, navigation, or nested-text styles.
+Static frontend assets are loaded from `libs/app.min.css`, `styles/ajlii-production.css`, `libs/app.min.js`, and `libs/ajlii-production.js`. The production stylesheet provides shared page layout and a stable fallback for the AJLII header, footer, WCAG panel, reader modal, AI assistant, and discovery panels when server-side LESS compilation is unavailable. OJS plugin output keeps its own component styles and is not clipped or given forced table, navigation, or nested-text styles.
 
 Search printing has a dedicated `@media print` layout. Citation-monitor requests are only sent after performance-cookie consent; optional Altmetric requests use the DOI only and omit credentials and referrer data.
 
 ## Integration Boundaries
 
 The theme cannot provide a third-party Altmetric API subscription, API credentials, a server-side proxy, or its data-retention policy. The journal must provision and verify those services. The theme also does not implement a separate email-notification system, institutional analytics dashboard, or external preservation service; those require OJS configuration or infrastructure outside the theme.
+
+The comprehensive analysis also proposed full native translations, a system-preference dark-mode toggle, a formal WCAG 2.1 AA audit, article recommendations, enhanced subscription alerts, and reading-time/table-of-contents features. This release adds English fallbacks but does not claim those broader items complete: native translations and accessibility conformance need human review, while email, alert delivery, analytics and preservation depend on OJS plugins or institution-managed services. Article full text may be delivered as external galleys, so a reliable theme-generated reading time or table of contents is not available for every article.
 
 ## Managed Homepage Slider
 
