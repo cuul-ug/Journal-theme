@@ -46,7 +46,13 @@
 			readership: { attribute: 'readership' },
 			journalReach: { attribute: 'journal-reach' }
 		};
-		const bounds = { minLon: -20, maxLat: 38, scale: 7.5, width: 600, height: 555 };
+		const bounds = { minLon: -27, maxLon: 60, minLat: -36, maxLat: 38, width: 600, height: 555 };
+		bounds.scale = Math.min(
+			bounds.width / (bounds.maxLon - bounds.minLon),
+			bounds.height / (bounds.maxLat - bounds.minLat)
+		);
+		bounds.offsetX = (bounds.width - (bounds.maxLon - bounds.minLon) * bounds.scale) / 2;
+		bounds.offsetY = (bounds.height - (bounds.maxLat - bounds.minLat) * bounds.scale) / 2;
 
 		const parseCsv = function (text) {
 			const rows = [];
@@ -130,8 +136,8 @@
 
 		const projectRing = function (ring) {
 			return ring.map(function (point, index) {
-				const x = (point[0] - bounds.minLon) * bounds.scale;
-				const y = (bounds.maxLat - point[1]) * bounds.scale;
+				const x = bounds.offsetX + (point[0] - bounds.minLon) * bounds.scale;
+				const y = bounds.offsetY + (bounds.maxLat - point[1]) * bounds.scale;
 				return (index === 0 ? 'M' : 'L') + x.toFixed(2) + ' ' + y.toFixed(2);
 			}).join(' ') + ' Z';
 		};
@@ -244,7 +250,8 @@
 					const response = await window.fetch(config.url, {
 						credentials: /^https?:\/\//i.test(config.url) ? 'omit' : 'same-origin',
 						headers: { Accept: config.format === 'csv' ? 'text/csv, text/plain' : 'application/json' },
-						cache: 'no-store'
+						cache: 'no-store',
+						referrerPolicy: 'no-referrer'
 					});
 					if (!response.ok) throw new Error('The country data endpoint returned HTTP ' + response.status + '.');
 					const parsed = config.format === 'csv'

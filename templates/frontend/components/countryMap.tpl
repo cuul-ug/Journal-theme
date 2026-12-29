@@ -1,7 +1,7 @@
 {if $ajliiCountryMapEnabled}
 	<section class="ajlii-country-map-section" aria-labelledby="ajliiCountryMapTitle"
 		data-ajlii-country-map
-		data-map-shapes-url="{$baseUrl}/plugins/themes/ajlii/libs/africa-countries.geojson"
+		data-map-shapes-url="{$baseUrl|escape}/plugins/themes/ajlii/libs/africa-countries.geojson"
 		data-map-authors-format="{$ajliiCountryMapSources.authors.format|escape}"
 		data-map-authors-url="{$ajliiCountryMapSources.authors.url|escape}"
 		data-map-readership-format="{$ajliiCountryMapSources.readership.format|escape}"

@@ -55,7 +55,7 @@ The homepage includes an accessible Africa map with filters for author affiliati
    }
    ```
 
-   `countries` may also be an array of `{ "country": "UG", "count": 24 }` records. Country keys must be ISO 3166-1 alpha-2 codes. CSV files must have `country,count` headers, for example:
+   `countries` may also be an array of `{ "country": "UG", "count": 24 }` records. Country keys must be ISO 3166-1 alpha-2 codes and counts must be non-negative integers. CSV files must have `country,count` headers, for example:
 
    ```csv
    country,count
@@ -73,7 +73,7 @@ GeoLite2 is only a server-side input to the journal's own readership endpoint; t
 3. Provide a same-origin HTTPS endpoint managed by the journal or hosting team. The endpoint should use a server-side GeoIP2 reader to look up country codes, aggregate permitted readership/download events, and return the JSON contract above. Configure the Readership source as **GeoLite-backed API** and enter this endpoint URL.
 4. Only include activity covered by the journal's privacy notice and consent policy. Do not retain raw IP addresses longer than operationally necessary; prefer storing daily aggregate counters. Restrict endpoint access/rate, apply retention limits, and return a clear HTTP error if the database or aggregation source is unavailable.
 
-The map displays only countries represented in the feed and reports the feed's counts without changing their meaning. Author affiliation counts must come from publication metadata, not visitor IPs. “Journal reach” is defined by the journal's own feed; this single-journal theme does not report AJOL directory-wide journal totals. Boundary shapes are bundled from public-domain Natural Earth data.
+The map displays only African countries represented in the feed; non-African codes are not drawn. It reports source counts without changing their meaning. Author affiliation counts must come from publication metadata, not visitor IPs. “Journal reach” is defined by the journal's own feed; this single-journal theme does not report AJOL directory-wide journal totals. Boundary shapes are bundled from public-domain Natural Earth data.
 
 ## Plugin Identity
 
