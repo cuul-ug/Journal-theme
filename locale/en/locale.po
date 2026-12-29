@@ -410,9 +410,6 @@ msgstr "Search AJLII"
 msgid "plugins.themes.ajlii.search.filterHint"
 msgstr "Combine fields to narrow your search. Leave a field blank to ignore that filter."
 
-msgid "plugins.themes.ajlii.search.advancedFilters"
-msgstr "More search fields and filters"
-
 msgid "plugins.themes.ajlii.search.filterTerms"
 msgstr "Search terms"
 
@@ -606,13 +603,13 @@ msgid "plugins.themes.ajlii.option.orcidScope.description"
 msgstr "OAuth scope requested from ORCID. Use /authenticate for verified iD collection, or the scope required by the configured OJS ORCID integration."
 
 msgid "plugins.themes.ajlii.option.heroSliderEnabled.label"
-msgstr "Homepage hero section"
+msgstr "Homepage banner slider"
 
 msgid "plugins.themes.ajlii.option.heroSliderEnabled.enabled"
-msgstr "Show the homepage hero and its managed slides"
+msgstr "Enable the managed homepage slider"
 
 msgid "plugins.themes.ajlii.option.heroSliderEnabled.disabled"
-msgstr "Hide the entire homepage hero section"
+msgstr "Use the standard single homepage image"
 
 msgid "plugins.themes.ajlii.option.heroSliderAutoplay.label"
 msgstr "Homepage slider autoplay"

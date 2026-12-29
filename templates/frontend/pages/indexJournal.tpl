@@ -92,6 +92,10 @@
 			</div>
 		</div>
 	</section>
+{elseif $homepageImage}
+	<div class="homepage-image{if $issue} homepage-image-behind-issue{/if}">
+		<img src="{$publicFilesDir}/{$homepageImage.uploadName|escape:"url"}" alt="{$homepageImageAltText|escape}">
+	</div>
 {/if}
 
 <div class="container container-homepage-issue page-content">
@@ -175,7 +179,7 @@
 	{/if}
 
 	{if $issue}
-		<div class="row issue-wrapper{if $ajliiHomepageSliderEnabled && $homepageImage && $issue->hasDescription()} issue-full-data{elseif $ajliiHomepageSliderEnabled && $homepageImage && $issue->getLocalizedCoverImageUrl()} issue-image-cover{elseif $ajliiHomepageSliderEnabled && $homepageImage} issue-only-image{/if}">
+		<div class="row issue-wrapper{if $homepageImage && $issue->hasDescription()} issue-full-data{elseif $homepageImage && $issue->getLocalizedCoverImageUrl()} issue-image-cover{elseif $homepageImage} issue-only-image{/if}">
 			<div class="col-12 col-lg-9">
 				{include file="frontend/objects/issue_toc.tpl" sectionHeading="h3"}
 			</div>
