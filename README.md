@@ -188,6 +188,55 @@ The theme loads static production assets from `libs/app.min.css`, `styles/ajlii-
 
 Runtime assets are in `templates/`, `styles/`, `fonts/`, `locale/`, and `libs/`. OJS/Bootstrap JavaScript is in `libs/app.min.js`; theme interactions are in `libs/ajlii-production.js`; the compiled base CSS is `libs/app.min.css`.
 
+### Build an OJS upgrade ZIP on Windows
+
+OJS requires the uploaded release to be newer than the installed plugin version. The ZIP must contain one top-level `ajlii/` folder, and it must include `StatisticsHandler.inc.php` as well as the theme assets.
+
+Run this PowerShell command from the theme repository root. Increase the `<release>` value in `version.xml` before each subsequent OJS upgrade:
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$root = (Get-Location).Path
+$stage = Join-Path $env:TEMP ("ajlii-ojs-" + [guid]::NewGuid().ToString('N'))
+$plugin = Join-Path $stage 'ajlii'
+$zip = Join-Path $root 'ajlii-ojs-theme.zip'
+
+try {
+    New-Item -ItemType Directory -Path $plugin -Force | Out-Null
+
+    foreach ($file in @('AfricanJournalThemePlugin.inc.php', 'StatisticsHandler.inc.php', 'index.php', 'version.xml', 'LICENSE', 'README.md', 'features.md')) {
+        Copy-Item -LiteralPath (Join-Path $root $file) -Destination $plugin
+    }
+
+    foreach ($folder in @('locale', 'templates', 'styles', 'fonts', 'libs')) {
+        Copy-Item -LiteralPath (Join-Path $root $folder) -Destination $plugin -Recurse
+    }
+
+    Compress-Archive -Path $plugin -DestinationPath $zip -Force
+
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $archive = [System.IO.Compression.ZipFile]::OpenRead($zip)
+    try {
+        $entries = $archive.Entries | ForEach-Object { $_.FullName }
+        foreach ($required in @('ajlii/version.xml', 'ajlii/StatisticsHandler.inc.php')) {
+            if ($required -notin $entries) {
+                throw "The package is missing required entry: $required"
+            }
+        }
+    }
+    finally {
+        $archive.Dispose()
+    }
+
+    Get-Item -LiteralPath $zip | Select-Object FullName, Length
+}
+finally {
+    if (Test-Path -LiteralPath $stage) {
+        Remove-Item -LiteralPath $stage -Recurse -Force
+    }
+}
+```
+
 See `features.md` for a comprehensive feature list with examples.
 
 ## Licence

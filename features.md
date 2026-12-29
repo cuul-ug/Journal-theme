@@ -27,7 +27,7 @@ Examples:
 {url router=\PKP\core\PKPApplication::ROUTE_PAGE page="issue" op="archive"}
 ```
 
-The theme version is declared as `1.1.0.0` in `version.xml`.
+The theme version is declared as `1.1.2.0` in `version.xml`.
 
 ## British English Standard
 
