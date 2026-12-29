@@ -2589,72 +2589,6 @@ a:focus {
 	border-color: #0f766e;
 }
 
-.ajlii-cookie-floating-button {
-	position: fixed;
-	left: 16px;
-	bottom: 88px;
-	z-index: 99998;
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: 56px;
-	height: 56px;
-	border: 2px solid #fff;
-	border-radius: 50%;
-	background: #1f7a5b;
-	color: #fff;
-	box-shadow: 0 12px 28px rgba(6, 24, 38, 0.28);
-	cursor: pointer;
-	transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
-}
-
-.ajlii-cookie-floating-button:hover,
-.ajlii-cookie-floating-button:focus {
-	background: #166349;
-	box-shadow: 0 16px 34px rgba(6, 24, 38, 0.34);
-	transform: translateY(-2px);
-	outline: 3px solid rgba(56, 189, 248, 0.55);
-	outline-offset: 3px;
-}
-
-.ajlii-cookie-floating-icon {
-	position: relative;
-	display: block;
-	width: 29px;
-	height: 29px;
-	border: 2px solid currentColor;
-	border-radius: 50%;
-}
-
-.ajlii-cookie-floating-icon::before {
-	content: "";
-	position: absolute;
-	top: -3px;
-	right: -3px;
-	width: 13px;
-	height: 13px;
-	background: #1f7a5b;
-	border-bottom: 2px solid currentColor;
-	border-left: 2px solid currentColor;
-	border-radius: 0 0 0 999px;
-}
-
-.ajlii-cookie-floating-button:hover .ajlii-cookie-floating-icon::before,
-.ajlii-cookie-floating-button:focus .ajlii-cookie-floating-icon::before {
-	background: #166349;
-}
-
-.ajlii-cookie-floating-icon > span {
-	position: absolute;
-	left: 7px;
-	top: 8px;
-	width: 4px;
-	height: 4px;
-	border-radius: 50%;
-	background: currentColor;
-	box-shadow: 9px 5px 0 currentColor, 4px 15px 0 currentColor;
-}
-
 .ajlii-cookie-dismiss,
 .ajlii-cookie-modal-close {
 	display: inline-flex;
@@ -3161,6 +3095,17 @@ textarea:focus-visible {
 	margin: 0;
 }
 
+.site-footer-cookie-settings {
+	font-weight: 700 !important;
+	text-decoration: underline !important;
+	text-underline-offset: 0.18em;
+}
+
+.site-footer-cookie-settings:focus-visible {
+	outline: 3px solid var(--ajlii-gold);
+	outline-offset: 3px;
+}
+
 .ajlii-wcag-widget {
 	position: fixed !important;
 	left: 16px !important;
@@ -3177,11 +3122,16 @@ textarea:focus-visible {
 	height: 56px;
 	border: 0;
 	border-radius: 50%;
-	background: #2563eb;
+	background: var(--ajlii-sky-dark);
 	color: #fff;
 	box-shadow: 0 12px 28px rgba(6, 24, 38, 0.28);
 	font-weight: 900;
 	cursor: pointer;
+}
+
+.ajlii-wcag-toggle:focus-visible {
+	outline: 3px solid var(--ajlii-gold);
+	outline-offset: 3px;
 }
 
 .ajlii-wcag-panel[hidden],
@@ -3198,8 +3148,8 @@ textarea:focus-visible {
 	max-height: min(720px, calc(100dvh - 96px));
 	max-height: min(720px, calc(100vh - 96px));
 	overflow: auto;
-	background: #f1f3f6;
-	color: #1f2937;
+	background: var(--ajlii-panel);
+	color: var(--ajlii-text);
 	border-radius: 8px;
 	box-shadow: 0 18px 44px rgba(6, 24, 38, 0.3);
 }
@@ -3209,7 +3159,7 @@ textarea:focus-visible {
 	align-items: center;
 	justify-content: space-between;
 	padding: 0.8rem;
-	background: #2563eb;
+	background: var(--ajlii-ink);
 	color: #fff;
 }
 
@@ -3217,6 +3167,12 @@ textarea:focus-visible {
 	margin: 0;
 	font-size: 0.95rem;
 	color: #fff;
+}
+
+.ajlii-wcag-panel button:focus-visible,
+.ajlii-wcag-panel a:focus-visible {
+	outline: 3px solid var(--ajlii-sky-dark);
+	outline-offset: 2px;
 }
 
 .ajlii-wcag-close {
@@ -3239,26 +3195,32 @@ textarea:focus-visible {
 	margin: 0.55rem 0.5rem;
 	min-height: var(--ajlii-touch-target);
 	padding: 0.75rem;
-	border: 0;
+	border: 1px solid var(--ajlii-line);
 	border-radius: 8px;
-	background: #fff;
-	color: #374151;
+	background: var(--ajlii-soft);
+	color: var(--ajlii-ink);
 	text-align: left;
+}
+
+.ajlii-wcag-language output {
+	margin-left: auto;
+	color: var(--ajlii-muted);
+	font-size: 0.85rem;
 }
 
 .ajlii-wcag-panel h3 {
 	margin: 0.9rem 0.5rem 0.45rem;
 	font-size: 0.75rem;
 	font-weight: 700;
-	color: #4b5563;
+	color: var(--ajlii-muted);
 }
 
 .ajlii-wcag-font-control {
 	margin: 0 0.5rem 0.5rem;
 	padding: 0.75rem;
-	background: #fff;
+	background: var(--ajlii-soft);
 	border-radius: 8px;
-	color: #273449;
+	color: var(--ajlii-ink);
 }
 
 .ajlii-wcag-font-control > span {
@@ -3284,8 +3246,8 @@ textarea:focus-visible {
 	justify-content: center;
 	gap: 0.25rem;
 	border: 1px solid #dbe3ea;
-	background: #fff;
-	color: #273449;
+	background: var(--ajlii-panel);
+	color: var(--ajlii-ink);
 	border-radius: 8px;
 	min-height: 4.25rem;
 	font-size: 0.78rem;
@@ -3298,8 +3260,8 @@ textarea:focus-visible {
 	width: 1.75rem;
 	height: 1.75rem;
 	border-radius: 6px;
-	background: #eef6ff;
-	color: #1d4ed8;
+	background: var(--ajlii-panel);
+	color: var(--ajlii-link);
 	font-size: 0.72rem;
 	font-weight: 900;
 	line-height: 1;
@@ -3308,7 +3270,7 @@ textarea:focus-visible {
 .ajlii-wcag-font-control button {
 	min-height: 36px;
 	border-radius: 50%;
-	background: #2563eb;
+	background: var(--ajlii-sky-dark);
 	color: #fff;
 	font-size: 1.2rem;
 	font-weight: 800;
@@ -3322,26 +3284,41 @@ textarea:focus-visible {
 }
 
 .ajlii-wcag-grid button.is-active,
-.ajlii-wcag-language.is-active,
 .ajlii-wcag-profile.is-active,
-.ajlii-wcag-font-control button:focus,
-.ajlii-wcag-grid button:focus {
-	outline: 2px solid #2563eb;
+.ajlii-wcag-font-control button:focus-visible,
+.ajlii-wcag-grid button:focus-visible {
+	outline: 2px solid var(--ajlii-sky-dark);
 	outline-offset: 2px;
 }
 
 .ajlii-wcag-grid button.is-active,
 .ajlii-wcag-profile.is-active {
-	border-color: #2563eb;
-	background: #eff6ff;
-	color: #1e3a8a;
+	border-color: var(--ajlii-sky-dark);
+	background: var(--ajlii-soft);
+	color: var(--ajlii-ink);
 }
 
 .ajlii-wcag-reset {
-	background: #2563eb;
+	background: var(--ajlii-sky-dark);
 	color: #fff;
 	text-align: center;
 	font-weight: 700;
+}
+
+.ajlii-wcag-status,
+.ajlii-wcag-storage-status {
+	margin: 0 0.5rem 0.5rem;
+	padding: 0.5rem 0.75rem;
+	border-left: 3px solid var(--ajlii-sky-dark);
+	background: var(--ajlii-soft);
+	color: var(--ajlii-text);
+	font-size: 0.82rem;
+	line-height: 1.4;
+}
+
+.ajlii-wcag-status:empty,
+.ajlii-wcag-storage-status:empty {
+	display: none;
 }
 
 
@@ -3653,7 +3630,7 @@ body.ajlii-wcag-pauseAnimations *::after {
 
 body.ajlii-wcag-bigCursor,
 body.ajlii-wcag-bigCursor * {
-	cursor: pointer !important;
+	cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M4 2v25l7-7 5 10 5-2-5-10 10-1z' fill='%23111' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2, auto !important;
 }
 
 .ajlii-statistics-intro {
@@ -4617,13 +4594,6 @@ body.ajlii-wcag-bigCursor * {
 		bottom: 12px !important;
 	}
 
-	.ajlii-cookie-floating-button {
-		left: 12px;
-		bottom: 82px;
-		width: 52px;
-		height: 52px;
-	}
-
 	.ajlii-wcag-panel {
 		width: calc(100vw - 24px);
 	}
@@ -5351,7 +5321,6 @@ body.page-view-pdf .pdf-frame iframe {
 	.site-footer,
 	.site-footer-sidebar,
 	.ajlii-cookie-consent,
-	.ajlii-cookie-floating-button,
 	.ajlii-wcag-widget,
 	.ajlii-ai-panel,
 	.ajlii-discovery-panel,

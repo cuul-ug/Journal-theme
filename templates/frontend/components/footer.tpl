@@ -33,6 +33,7 @@
 			<p>&copy; {$smarty.now|date_format:"Y"} {translate key="plugins.themes.ajlii.publisher"}. {translate key="plugins.themes.ajlii.footer.copyright"}</p>
 			<p class="site-footer-issn">{translate key="plugins.themes.ajlii.issn.label"}: {$ajliiIssn|escape}</p>
 			<p>{translate key="plugins.themes.ajlii.footer.hostedOn"} <a href="{url page="about" op="aboutThisPublishingSystem"}">Open Journal Systems</a>.</p>
+			<button type="button" class="site-footer-cookie-settings" data-cookie-settings aria-haspopup="dialog" aria-controls="ajliiCookieConsent">{translate key="plugins.themes.ajlii.cookie.settings"}</button>
 			{if $pageFooter}
 				<div class="site-footer-custom">
 					{$pageFooter}
@@ -46,7 +47,7 @@
 	<div data-ajlii-citation-monitor data-monitor-url="{$ajliiCitationMonitorUrl|escape}" hidden></div>
 {/if}
 
-<div class="ajlii-cookie-consent" data-ajlii-cookie-consent hidden>
+<div class="ajlii-cookie-consent" id="ajliiCookieConsent" data-ajlii-cookie-consent hidden>
 	<div class="ajlii-cookie-banner" role="region" aria-labelledby="ajliiCookieBannerTitle">
 		<div class="ajlii-cookie-banner-copy">
 			<h2 id="ajliiCookieBannerTitle">{translate key="plugins.themes.ajlii.cookie.bannerTitle"}</h2>
@@ -55,7 +56,7 @@
 		<div class="ajlii-cookie-banner-actions">
 			<button type="button" class="btn" data-cookie-action="reject">{translate key="plugins.themes.ajlii.cookie.rejectAll"}</button>
 			<button type="button" class="btn btn-primary" data-cookie-action="accept">{translate key="plugins.themes.ajlii.cookie.acceptAll"}</button>
-			<button type="button" class="ajlii-cookie-manage" data-cookie-settings>{translate key="plugins.themes.ajlii.cookie.settings"}</button>
+			<button type="button" class="ajlii-cookie-manage" data-cookie-settings aria-haspopup="dialog" aria-controls="ajliiCookieConsent">{translate key="plugins.themes.ajlii.cookie.settings"}</button>
 		</div>
 	</div>
 	<div class="ajlii-cookie-modal" data-cookie-modal hidden>
@@ -109,26 +110,31 @@
 		</div>
 	</div>
 </div>
-<button type="button" class="ajlii-cookie-floating-button" data-cookie-settings aria-label="{translate|escape key="plugins.themes.ajlii.cookie.settings"}">
-	<span class="ajlii-cookie-floating-icon" aria-hidden="true"><span></span></span>
-</button>
-
-<div class="ajlii-wcag-widget" data-wcag-widget>
+<div class="ajlii-wcag-widget" data-wcag-widget
+	data-storage-warning="{translate|escape key="plugins.themes.ajlii.wcag.storageWarning"}"
+	data-language-unset="{translate|escape key="plugins.themes.ajlii.wcag.languageUnset"}"
+	data-speech-unavailable="{translate|escape key="plugins.themes.ajlii.wcag.speechUnavailable"}"
+	data-speech-error="{translate|escape key="plugins.themes.ajlii.wcag.speechError"}"
+	data-speech-started="{translate|escape key="plugins.themes.ajlii.wcag.speechStarted"}"
+	data-speech-stopped="{translate|escape key="plugins.themes.ajlii.wcag.speechStopped"}">
 	<button class="ajlii-wcag-toggle" type="button" aria-expanded="false" aria-controls="ajliiWcagPanel">
 		<span aria-hidden="true" class="ajlii-wcag-toggle-icon">Aa</span>
-		<span class="visually-hidden">{translate key="plugins.themes.ajlii.wcag.open"}</span>
+		<span class="visually-hidden" data-wcag-toggle-label
+			data-open-label="{translate|escape key="plugins.themes.ajlii.wcag.open"}"
+			data-close-label="{translate|escape key="plugins.themes.ajlii.wcag.close"}">{translate key="plugins.themes.ajlii.wcag.open"}</span>
 	</button>
-	<div class="ajlii-wcag-panel" id="ajliiWcagPanel" hidden>
+	<div class="ajlii-wcag-panel" id="ajliiWcagPanel" role="region" aria-labelledby="ajliiWcagTitle" hidden>
 		<div class="ajlii-wcag-header">
-			<h2>{translate key="plugins.themes.ajlii.wcag.title"}</h2>
+			<h2 id="ajliiWcagTitle">{translate key="plugins.themes.ajlii.wcag.title"}</h2>
 			<button type="button" class="ajlii-wcag-close" data-wcag-close aria-label="{translate key="common.close"}">x</button>
 		</div>
-		<button type="button" class="ajlii-wcag-language" data-wcag-action="language">
-			<span class="ajlii-wcag-icon" aria-hidden="true">EN</span>
+		<p class="ajlii-wcag-language">
+			<span class="ajlii-wcag-icon" aria-hidden="true">Lg</span>
 			<span>{translate key="plugins.themes.ajlii.wcag.language"}</span>
-		</button>
+			<output data-wcag-page-language></output>
+		</p>
 		<button type="button" class="ajlii-wcag-profile" data-wcag-action="profiles"><span class="ajlii-wcag-icon" aria-hidden="true">AP</span><span>{translate key="plugins.themes.ajlii.wcag.profiles"}</span></button>
-		<h3>{translate key="plugins.themes.ajlii.wcag.contentAdjustments"}</h3>
+		<h3 id="ajliiWcagContentHeading">{translate key="plugins.themes.ajlii.wcag.contentAdjustments"}</h3>
 		<div class="ajlii-wcag-font-control">
 			<span><span class="ajlii-wcag-icon" aria-hidden="true">Tt</span>{translate key="plugins.themes.ajlii.wcag.fontSize"}</span>
 			<div>
@@ -137,7 +143,7 @@
 				<button type="button" data-wcag-action="fontUp" aria-label="{translate key="plugins.themes.ajlii.wcag.fontUp"}">+</button>
 			</div>
 		</div>
-		<div class="ajlii-wcag-grid">
+		<div class="ajlii-wcag-grid" role="group" aria-labelledby="ajliiWcagContentHeading">
 			<button type="button" data-wcag-toggle="highlightTitles"><span class="ajlii-wcag-icon" aria-hidden="true">H1</span><span>{translate key="plugins.themes.ajlii.wcag.highlightTitles"}</span></button>
 			<button type="button" data-wcag-toggle="highlightLinks"><span class="ajlii-wcag-icon" aria-hidden="true">Ln</span><span>{translate key="plugins.themes.ajlii.wcag.highlightLinks"}</span></button>
 			<button type="button" data-wcag-toggle="dyslexiaFont"><span class="ajlii-wcag-icon" aria-hidden="true">Df</span><span>{translate key="plugins.themes.ajlii.wcag.dyslexiaFont"}</span></button>
@@ -146,8 +152,8 @@
 			<button type="button" data-wcag-toggle="fontWeight"><span class="ajlii-wcag-icon" aria-hidden="true">Wt</span><span>{translate key="plugins.themes.ajlii.wcag.fontWeight"}</span></button>
 			<button type="button" data-wcag-toggle="textAlign"><span class="ajlii-wcag-icon" aria-hidden="true">Al</span><span>{translate key="plugins.themes.ajlii.wcag.textAlign"}</span></button>
 		</div>
-		<h3>{translate key="plugins.themes.ajlii.wcag.colorAdjustments"}</h3>
-		<div class="ajlii-wcag-grid">
+		<h3 id="ajliiWcagColourHeading">{translate key="plugins.themes.ajlii.wcag.colorAdjustments"}</h3>
+		<div class="ajlii-wcag-grid" role="group" aria-labelledby="ajliiWcagColourHeading">
 			<button type="button" data-wcag-exclusive="contrastMode" data-wcag-value="darkContrast"><span class="ajlii-wcag-icon" aria-hidden="true">DC</span><span>{translate key="plugins.themes.ajlii.wcag.darkContrast"}</span></button>
 			<button type="button" data-wcag-exclusive="contrastMode" data-wcag-value="lightContrast"><span class="ajlii-wcag-icon" aria-hidden="true">LC</span><span>{translate key="plugins.themes.ajlii.wcag.lightContrast"}</span></button>
 			<button type="button" data-wcag-exclusive="contrastMode" data-wcag-value="highContrast"><span class="ajlii-wcag-icon" aria-hidden="true">HC</span><span>{translate key="plugins.themes.ajlii.wcag.highContrast"}</span></button>
@@ -155,15 +161,22 @@
 			<button type="button" data-wcag-exclusive="colorMode" data-wcag-value="lowSaturation"><span class="ajlii-wcag-icon" aria-hidden="true">LS</span><span>{translate key="plugins.themes.ajlii.wcag.lowSaturation"}</span></button>
 			<button type="button" data-wcag-exclusive="colorMode" data-wcag-value="monochrome"><span class="ajlii-wcag-icon" aria-hidden="true">Mn</span><span>{translate key="plugins.themes.ajlii.wcag.monochrome"}</span></button>
 		</div>
-		<h3>{translate key="plugins.themes.ajlii.wcag.navigationAdjustments"}</h3>
-		<div class="ajlii-wcag-grid">
+		<h3 id="ajliiWcagNavigationHeading">{translate key="plugins.themes.ajlii.wcag.navigationAdjustments"}</h3>
+		<div class="ajlii-wcag-grid" role="group" aria-labelledby="ajliiWcagNavigationHeading">
 			<button type="button" data-wcag-toggle="muteSounds"><span class="ajlii-wcag-icon" aria-hidden="true">Mt</span><span>{translate key="plugins.themes.ajlii.wcag.muteSounds"}</span></button>
-			<button type="button" data-wcag-action="readPage"><span class="ajlii-wcag-icon" aria-hidden="true">Rd</span><span>{translate key="plugins.themes.ajlii.wcag.readPage"}</span></button>
+			<button type="button" data-wcag-action="readPage" aria-pressed="false"
+				data-speech-start-label="{translate|escape key="plugins.themes.ajlii.wcag.readPage"}"
+				data-speech-stop-label="{translate|escape key="plugins.themes.ajlii.wcag.stopReading"}">
+				<span class="ajlii-wcag-icon" aria-hidden="true">Rd</span>
+				<span data-wcag-speech-label>{translate key="plugins.themes.ajlii.wcag.readPage"}</span>
+			</button>
 			<button type="button" data-wcag-toggle="readingGuide"><span class="ajlii-wcag-icon" aria-hidden="true">Gd</span><span>{translate key="plugins.themes.ajlii.wcag.readingGuide"}</span></button>
 			<button type="button" data-wcag-toggle="pauseAnimations"><span class="ajlii-wcag-icon" aria-hidden="true">Ps</span><span>{translate key="plugins.themes.ajlii.wcag.pauseAnimations"}</span></button>
 			<button type="button" data-wcag-toggle="bigCursor"><span class="ajlii-wcag-icon" aria-hidden="true">Pt</span><span>{translate key="plugins.themes.ajlii.wcag.bigCursor"}</span></button>
 		</div>
+		<p class="ajlii-wcag-status" data-wcag-speech-status role="status" aria-live="polite" aria-atomic="true"></p>
 		<button type="button" class="ajlii-wcag-reset" data-wcag-action="reset"><span class="ajlii-wcag-icon" aria-hidden="true">R</span><span>{translate key="plugins.themes.ajlii.wcag.reset"}</span></button>
+		<p class="ajlii-wcag-storage-status" data-wcag-storage-status role="status" aria-live="polite" aria-atomic="true"></p>
 	</div>
 </div>
 

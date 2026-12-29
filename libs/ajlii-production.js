@@ -703,6 +703,7 @@
 		if (!widget) return;
 		const banner = widget.querySelector('.ajlii-cookie-banner');
 		const modal = widget.querySelector('[data-cookie-modal]');
+		let lastSettingsTrigger = null;
 
 		const storedValue = function () {
 			try {
@@ -710,6 +711,18 @@
 			} catch (error) {
 				return null;
 			}
+		};
+
+		const focusSettingsControl = function () {
+			const available = function (button) {
+				return button && !button.closest('[hidden]');
+			};
+			if (available(lastSettingsTrigger)) {
+				lastSettingsTrigger.focus();
+				return;
+			}
+			const fallback = Array.from(settingsButtons).find(available);
+			if (fallback) fallback.focus();
 		};
 
 		const read = function () {
@@ -745,6 +758,7 @@
 			if (banner) banner.hidden = true;
 			if (modal) modal.hidden = true;
 			widget.hidden = true;
+			focusSettingsControl();
 		};
 
 		const openBanner = function () {
@@ -754,7 +768,8 @@
 			if (modal) modal.hidden = true;
 		};
 
-		const openSettings = function () {
+		const openSettings = function (trigger) {
+			if (trigger) lastSettingsTrigger = trigger;
 			syncInputs();
 			widget.hidden = false;
 			if (banner) banner.hidden = Boolean(storedValue());
@@ -769,6 +784,7 @@
 				banner.hidden = true;
 				widget.hidden = true;
 			}
+			focusSettingsControl();
 		};
 
 		widget.querySelectorAll('[data-cookie-action]').forEach(function (button) {
@@ -791,12 +807,42 @@
 		});
 
 		settingsButtons.forEach(function (button) {
-			button.addEventListener('click', openSettings);
+			button.addEventListener('click', function () {
+				openSettings(button);
+			});
 		});
 
 		widget.querySelectorAll('[data-cookie-settings-close]').forEach(function (button) {
 			button.addEventListener('click', closeSettings);
 		});
+
+		if (modal) {
+			modal.addEventListener('keydown', function (event) {
+				if (event.key === 'Escape') {
+					event.preventDefault();
+					closeSettings();
+					return;
+				}
+				if (event.key !== 'Tab') return;
+
+				const focusable = Array.from(modal.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter(function (element) {
+					return !element.hidden;
+				});
+				if (!focusable.length) {
+					event.preventDefault();
+					return;
+				}
+				const first = focusable[0];
+				const last = focusable[focusable.length - 1];
+				if (event.shiftKey && document.activeElement === first) {
+					event.preventDefault();
+					last.focus();
+				} else if (!event.shiftKey && document.activeElement === last) {
+					event.preventDefault();
+					first.focus();
+				}
+			});
+		}
 
 		window.ajliiCookieConsent = {
 			get: function () {
@@ -825,29 +871,99 @@
 		const toggle = widget.querySelector('.ajlii-wcag-toggle');
 		const panel = widget.querySelector('.ajlii-wcag-panel');
 		const close = widget.querySelector('[data-wcag-close]');
+		const toggleLabel = widget.querySelector('[data-wcag-toggle-label]');
 		const fontOutput = widget.querySelector('[data-wcag-font-output]');
+		const pageLanguage = widget.querySelector('[data-wcag-page-language]');
+		const storageStatus = widget.querySelector('[data-wcag-storage-status]');
+		const storageWarning = widget.dataset.storageWarning || '';
+		const speechButton = widget.querySelector('[data-wcag-action="readPage"]');
+		const speechLabel = widget.querySelector('[data-wcag-speech-label]');
+		const speechStatus = widget.querySelector('[data-wcag-speech-status]');
+		const speechStartLabel = speechButton ? speechButton.dataset.speechStartLabel : '';
+		const speechStopLabel = speechButton ? speechButton.dataset.speechStopLabel : '';
 		const storageKey = 'ajliiAccessibility';
 		const toggleNames = ['highlightTitles', 'highlightLinks', 'dyslexiaFont', 'letterSpacing', 'lineHeight', 'fontWeight', 'textAlign', 'muteSounds', 'readingGuide', 'pauseAnimations', 'bigCursor'];
 		const exclusiveNames = ['darkContrast', 'lightContrast', 'highContrast', 'highSaturation', 'lowSaturation', 'monochrome'];
+		const contrastModes = ['darkContrast', 'lightContrast', 'highContrast'];
+		const colorModes = ['highSaturation', 'lowSaturation', 'monochrome'];
+		const defaultState = {
+			fontScale: 100,
+			contrastMode: null,
+			colorMode: null,
+			highlightTitles: false,
+			highlightLinks: false,
+			dyslexiaFont: false,
+			letterSpacing: false,
+			lineHeight: false,
+			fontWeight: false,
+			textAlign: false,
+			muteSounds: false,
+			readingGuide: false,
+			pauseAnimations: false,
+			bigCursor: false,
+		};
 		let guide = document.querySelector('.ajlii-reading-guide');
+		const mediaMuteStates = new WeakMap();
 
-		const defaultState = { fontScale: 100, contrastMode: null, colorMode: null };
+		const showStorageWarning = function () {
+			if (storageStatus) storageStatus.textContent = storageWarning;
+		};
+
 		const readState = function () {
+			let storedValue;
 			try {
-				return Object.assign({}, defaultState, JSON.parse(localStorage.getItem(storageKey)) || {});
+				storedValue = localStorage.getItem(storageKey);
 			} catch (error) {
+				showStorageWarning();
 				return Object.assign({}, defaultState);
 			}
+
+			if (!storedValue) return Object.assign({}, defaultState);
+
+			let storedState;
+			try {
+				storedState = JSON.parse(storedValue);
+			} catch (error) {
+				showStorageWarning();
+				return Object.assign({}, defaultState);
+			}
+			if (!storedState || typeof storedState !== 'object' || Array.isArray(storedState)) {
+				showStorageWarning();
+				return Object.assign({}, defaultState);
+			}
+
+			const nextState = Object.assign({}, defaultState);
+			toggleNames.forEach(function (name) {
+				nextState[name] = storedState[name] === true;
+			});
+			nextState.contrastMode = contrastModes.includes(storedState.contrastMode) ? storedState.contrastMode : null;
+			nextState.colorMode = colorModes.includes(storedState.colorMode) ? storedState.colorMode : null;
+			const fontScale = Number(storedState.fontScale);
+			if (Number.isFinite(fontScale) && storedState.fontScale !== null) {
+				nextState.fontScale = Math.min(160, Math.max(80, Math.round(fontScale / 10) * 10));
+			}
+			return nextState;
 		};
 		let state = readState();
 
 		const save = function () {
-			localStorage.setItem(storageKey, JSON.stringify(state));
+			try {
+				localStorage.setItem(storageKey, JSON.stringify(state));
+				if (storageStatus) storageStatus.textContent = '';
+			} catch (error) {
+				showStorageWarning();
+			}
 		};
 
 		const updateMedia = function () {
 			document.querySelectorAll('audio, video').forEach(function (media) {
-				media.muted = Boolean(state.muteSounds);
+				if (state.muteSounds) {
+					if (!mediaMuteStates.has(media)) mediaMuteStates.set(media, media.muted);
+					media.muted = true;
+				} else if (mediaMuteStates.has(media)) {
+					media.muted = mediaMuteStates.get(media);
+					mediaMuteStates.delete(media);
+				}
 			});
 		};
 
@@ -856,10 +972,17 @@
 				guide = document.createElement('div');
 				guide.className = 'ajlii-reading-guide';
 				document.body.appendChild(guide);
+				guide.style.top = '50vh';
 			}
 			if (guide) {
 				guide.hidden = !state.readingGuide;
 			}
+		};
+
+		const setSpeechState = function (isSpeaking, message) {
+			if (speechButton) speechButton.setAttribute('aria-pressed', String(isSpeaking));
+			if (speechLabel) speechLabel.textContent = isSpeaking ? speechStopLabel : speechStartLabel;
+			if (speechStatus) speechStatus.textContent = message || '';
 		};
 
 		const apply = function () {
@@ -871,8 +994,8 @@
 			});
 			if (state.contrastMode) document.body.classList.add('ajlii-wcag-' + state.contrastMode);
 			if (state.colorMode) document.body.classList.add('ajlii-wcag-' + state.colorMode);
-			document.documentElement.style.setProperty('--ajlii-wcag-font-scale', (state.fontScale || 100) + '%');
-			if (fontOutput) fontOutput.textContent = (state.fontScale || 100) + '%';
+			document.documentElement.style.setProperty('--ajlii-wcag-font-scale', state.fontScale + '%');
+			if (fontOutput) fontOutput.textContent = state.fontScale + '%';
 			widget.querySelectorAll('[data-wcag-toggle]').forEach(function (button) {
 				const name = button.getAttribute('data-wcag-toggle');
 				button.classList.toggle('is-active', Boolean(state[name]));
@@ -885,38 +1008,81 @@
 				button.classList.toggle('is-active', active);
 				button.setAttribute('aria-pressed', String(active));
 			});
+			if (pageLanguage) {
+				pageLanguage.textContent = document.documentElement.lang.replace(/_/g, '-') || widget.dataset.languageUnset || '';
+			}
 			updateMedia();
 			updateGuide();
 		};
 
 		const speakPage = function () {
-			if (!('speechSynthesis' in window)) return;
-			if (window.speechSynthesis.speaking) {
+			if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') {
+				setSpeechState(false, widget.dataset.speechUnavailable || '');
+				return;
+			}
+			if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
 				window.speechSynthesis.cancel();
+				setSpeechState(false, widget.dataset.speechStopped || '');
 				return;
 			}
 			const context = pageContext();
-			const utterance = new SpeechSynthesisUtterance((context.title + '. ' + context.abstract + '. ' + context.text).slice(0, 5000));
-			utterance.lang = 'en-GB';
-			window.speechSynthesis.speak(utterance);
+			const text = [context.title, context.abstract, context.text].filter(Boolean).join('. ').slice(0, 5000);
+			if (!text) {
+				setSpeechState(false, widget.dataset.speechUnavailable || '');
+				return;
+			}
+			const utterance = new window.SpeechSynthesisUtterance(text);
+			utterance.lang = (document.documentElement.lang || 'en-GB').replace(/_/g, '-');
+			utterance.onstart = function () {
+				setSpeechState(true, widget.dataset.speechStarted || '');
+			};
+			utterance.onend = function () {
+				setSpeechState(false, widget.dataset.speechStopped || '');
+			};
+			utterance.onerror = function (event) {
+				setSpeechState(false, event.error === 'canceled' ? widget.dataset.speechStopped : widget.dataset.speechError);
+			};
+			try {
+				window.speechSynthesis.speak(utterance);
+			} catch (error) {
+				setSpeechState(false, widget.dataset.speechError || '');
+			}
 		};
 
 		apply();
 
+		const setPanelOpen = function (isOpen) {
+			if (!toggle || !panel) return;
+			panel.hidden = !isOpen;
+			toggle.setAttribute('aria-expanded', String(isOpen));
+			if (toggleLabel) {
+				toggleLabel.textContent = isOpen ? toggleLabel.dataset.closeLabel : toggleLabel.dataset.openLabel;
+			}
+		};
+		const closePanel = function () {
+			setPanelOpen(false);
+			if (toggle) toggle.focus();
+		};
+
 		if (toggle && panel) {
 			toggle.addEventListener('click', function (event) {
 				event.stopImmediatePropagation();
-				const nextHidden = !panel.hidden;
-				panel.hidden = nextHidden;
-				toggle.setAttribute('aria-expanded', String(!nextHidden));
+				setPanelOpen(panel.hidden);
 			}, true);
 		}
 		if (close && panel && toggle) {
 			close.addEventListener('click', function (event) {
 				event.stopImmediatePropagation();
-				panel.hidden = true;
-				toggle.setAttribute('aria-expanded', 'false');
+				closePanel();
 			}, true);
+		}
+		if (panel) {
+			widget.addEventListener('keydown', function (event) {
+				if (event.key === 'Escape' && !panel.hidden) {
+					event.preventDefault();
+					closePanel();
+				}
+			});
 		}
 		widget.querySelectorAll('[data-wcag-toggle]').forEach(function (button) {
 			button.addEventListener('click', function (event) {
@@ -941,27 +1107,35 @@
 			button.addEventListener('click', function (event) {
 				event.stopImmediatePropagation();
 				const action = button.getAttribute('data-wcag-action');
-				if (action === 'fontUp') state.fontScale = Math.min(160, (state.fontScale || 100) + 10);
-				if (action === 'fontDown') state.fontScale = Math.max(80, (state.fontScale || 100) - 10);
+				if (action === 'fontUp') state.fontScale = Math.min(160, state.fontScale + 10);
+				if (action === 'fontDown') state.fontScale = Math.max(80, state.fontScale - 10);
 				if (action === 'profiles') {
 					state.dyslexiaFont = true;
 					state.lineHeight = true;
 					state.highlightLinks = true;
 				}
-				if (action === 'language') document.documentElement.lang = 'en-GB';
-				if (action === 'readPage') speakPage();
+				if (action === 'readPage') {
+					speakPage();
+					return;
+				}
 				if (action === 'reset') {
 					if ('speechSynthesis' in window) window.speechSynthesis.cancel();
 					state = Object.assign({}, defaultState);
+					setSpeechState(false, '');
 				}
 				save();
 				apply();
 			}, true);
 		});
-		document.addEventListener('mousemove', function (event) {
+		document.addEventListener('pointermove', function (event) {
 			if (guide && state.readingGuide) {
 				guide.style.top = event.clientY + 'px';
 			}
+		});
+		document.addEventListener('focusin', function (event) {
+			if (!guide || !state.readingGuide || !event.target.getBoundingClientRect) return;
+			const bounds = event.target.getBoundingClientRect();
+			guide.style.top = bounds.top + bounds.height / 2 + 'px';
 		});
 	};
 

@@ -1026,7 +1026,13 @@ msgid "plugins.themes.ajlii.reader.newTab"
 msgstr "Open in new tab"
 
 msgid "plugins.themes.ajlii.wcag.language"
-msgstr "English (British English)"
+msgstr "Page language"
+
+msgid "plugins.themes.ajlii.wcag.languageUnset"
+msgstr "Not specified"
+
+msgid "plugins.themes.ajlii.wcag.close"
+msgstr "Close accessibility tools"
 
 msgid "plugins.themes.ajlii.wcag.profiles"
 msgstr "Accessibility profiles"
@@ -1050,7 +1056,7 @@ msgid "plugins.themes.ajlii.wcag.highlightLinks"
 msgstr "Highlight links"
 
 msgid "plugins.themes.ajlii.wcag.dyslexiaFont"
-msgstr "Dyslexia font"
+msgstr "Readable font"
 
 msgid "plugins.themes.ajlii.wcag.letterSpacing"
 msgstr "Letter spacing"
@@ -1089,10 +1095,28 @@ msgid "plugins.themes.ajlii.wcag.navigationAdjustments"
 msgstr "Navigation adjustments"
 
 msgid "plugins.themes.ajlii.wcag.muteSounds"
-msgstr "Mute sounds"
+msgstr "Mute audio and video"
 
 msgid "plugins.themes.ajlii.wcag.readPage"
-msgstr "Page read"
+msgstr "Read page aloud"
+
+msgid "plugins.themes.ajlii.wcag.stopReading"
+msgstr "Stop reading"
+
+msgid "plugins.themes.ajlii.wcag.speechUnavailable"
+msgstr "Text-to-speech is not available in this browser or no readable page text was found."
+
+msgid "plugins.themes.ajlii.wcag.speechError"
+msgstr "Page reading could not start. Try your browser's screen reader."
+
+msgid "plugins.themes.ajlii.wcag.speechStarted"
+msgstr "Reading page aloud."
+
+msgid "plugins.themes.ajlii.wcag.speechStopped"
+msgstr "Page reading stopped."
+
+msgid "plugins.themes.ajlii.wcag.storageWarning"
+msgstr "Browser storage is unavailable. Accessibility changes will apply until you leave this page."
 
 msgid "plugins.themes.ajlii.wcag.readingGuide"
 msgstr "Reading guide"
