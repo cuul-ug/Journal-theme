@@ -42,6 +42,8 @@ The theme adds a dedicated `/statistics` page to the journal. It moves the Afric
 
 Configure aggregate feeds in the AJLII theme's **Appearance** settings. No live feed is required for the theme to run; each unconfigured measure reports its unavailable state instead of inventing a value. The feed contract provides country totals, so the page does not claim to filter by time period.
 
+The same page also reports article abstract views and file-galley views from OJS's server-side `publicationStats` service, with 30-, 90- and 365-day ranges. It does not expose OJS's manager-only statistics API or require an API token in the browser. Counts depend on OJS usage-statistics records being collected and processed; when no events exist, the page says so instead of implying that the theme collected zero visits. Country-map feeds remain separate from these OJS totals.
+
 ### Configure the dashboard feeds
 
 1. In OJS, open `Settings` > `Website` > `Appearance` and find the AJLII country-statistics options.

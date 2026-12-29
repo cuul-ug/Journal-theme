@@ -114,9 +114,10 @@ The dedicated `/statistics` journal page moves the Africa map off the homepage a
 - a country-name or ISO alpha-2 code filter;
 - map, ranked bar-chart, and tabular views;
 - summary totals and leading-country values for the active measure and filter;
-- visible source-unavailable states instead of fabricated zero values.
+- visible source-unavailable states instead of fabricated zero values;
+- OJS-recorded abstract and file-galley views with 30-, 90-, and 365-day filters.
 
-The dashboard uses journal-configured aggregate API, JSON, or CSV feeds. It does not collect visits, calculate author affiliations, or infer a metric. No time-period filter is presented because the feed contract contains country totals, not time-series data.
+The map uses journal-configured aggregate API, JSON, or CSV feeds. It does not collect visits, calculate author affiliations, or infer a metric; its feed contract contains country totals, so no time-period filter is presented for map data. Article and file usage totals are read server-side from OJS's `publicationStats` service, not from its role-protected statistics API. They appear only when OJS usage-statistics records have been collected and processed.
 
 ## Footer
 
@@ -372,8 +373,9 @@ Features:
 - Zoom controls and source-unavailable states instead of invented zero values.
 - No client-side IP lookup or collection of geographic analytics.
 - Bundled Natural Earth country boundaries.
+- OJS-recorded abstract and file-galley views, filterable to the last 30, 90, or 365 days.
 
-JSON/API feeds return a `countries` object keyed by ISO 3166-1 alpha-2 code and an optional `updatedAt` value. CSV feeds use `country,count` columns. The feed contract contains country totals, so the page does not claim to filter by time period. See the README's [journal statistics dashboard setup](./README.md#journal-statistics-dashboard) section for endpoint formats and GeoLite server setup.
+JSON/API feeds return a `countries` object keyed by ISO 3166-1 alpha-2 code and an optional `updatedAt` value. CSV feeds use `country,count` columns. The feed contract contains country totals, so the page does not claim to filter map data by time period. OJS usage totals come separately from its server-side `publicationStats` service; the page does not call the role-protected statistics API from a visitor's browser. See the README's [journal statistics dashboard setup](./README.md#journal-statistics-dashboard) section for endpoint formats and GeoLite server setup.
 
 ## Authority Links
 

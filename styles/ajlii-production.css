@@ -3700,6 +3700,102 @@ body.ajlii-wcag-bigCursor * {
 	color: var(--ajlii-muted);
 }
 
+.ajlii-usage-statistics {
+	padding: 1.5rem 0 2rem;
+}
+
+.ajlii-usage-statistics-header {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 1.5rem;
+}
+
+.ajlii-usage-statistics-header h2 {
+	margin: 0 0 0.5rem;
+	color: var(--ajlii-ink);
+	font-size: clamp(1.4rem, 3vw, 1.9rem);
+}
+
+.ajlii-usage-statistics-header p:last-child {
+	max-width: 62ch;
+	margin: 0;
+	color: var(--ajlii-muted);
+}
+
+.ajlii-usage-statistics-filter {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 0.5rem;
+}
+
+.ajlii-usage-statistics-filter label {
+	width: 100%;
+	color: var(--ajlii-ink);
+	font-weight: 700;
+}
+
+.ajlii-usage-statistics-filter select {
+	min-height: var(--ajlii-touch-target);
+	padding: 0.5rem 0.75rem;
+	border: 1px solid var(--ajlii-line);
+	border-radius: 5px;
+	background: var(--ajlii-panel);
+	color: var(--ajlii-ink);
+}
+
+.ajlii-usage-statistics-range,
+.ajlii-usage-statistics-source {
+	margin: 1rem 0 0;
+	color: var(--ajlii-muted);
+	font-size: 0.9rem;
+}
+
+.ajlii-usage-statistics-summary {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.75rem;
+	margin-top: 1rem;
+}
+
+.ajlii-usage-statistics-summary > div {
+	display: grid;
+	gap: 0.25rem;
+	min-width: 0;
+	padding: 1rem 1.1rem;
+	border: 1px solid var(--ajlii-line);
+	border-radius: 6px;
+	background: var(--ajlii-soft);
+}
+
+.ajlii-usage-statistics-summary span {
+	color: var(--ajlii-muted);
+	font-size: 0.88rem;
+}
+
+.ajlii-usage-statistics-summary strong {
+	color: var(--ajlii-ink);
+	font-size: clamp(1.1rem, 2vw, 1.5rem);
+	overflow-wrap: anywhere;
+}
+
+.ajlii-usage-statistics-table-wrap {
+	margin-top: 1rem;
+}
+
+.ajlii-usage-statistics-table {
+	margin-bottom: 0;
+}
+
+.ajlii-usage-statistics-empty {
+	margin-top: 1rem;
+	padding: 1rem;
+	border-left: 4px solid var(--ajlii-sky);
+	background: var(--ajlii-panel);
+	color: var(--ajlii-muted);
+}
+
 .ajlii-country-map-section {
 	padding: clamp(2rem, 5vw, 4rem) 0;
 	background: var(--ajlii-panel);
@@ -4010,6 +4106,18 @@ body.ajlii-wcag-bigCursor * {
 @media (max-width: 767px) {
 	.ajlii-statistics-breadcrumbs {
 		margin-bottom: 1rem;
+	}
+
+	.ajlii-usage-statistics-header {
+		display: block;
+	}
+
+	.ajlii-usage-statistics-filter {
+		margin-top: 1rem;
+	}
+
+	.ajlii-usage-statistics-summary {
+		grid-template-columns: minmax(0, 1fr);
 	}
 
 	.ajlii-country-map-header {

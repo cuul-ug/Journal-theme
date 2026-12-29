@@ -806,6 +806,51 @@ msgstr "AJLII statistics"
 msgid "plugins.themes.ajlii.statistics.intro"
 msgstr "Explore country-level statistics supplied by the journal. Select a measure, search for a country, and switch between map, chart, and table views."
 
+msgid "plugins.themes.ajlii.statistics.usage.kicker"
+msgstr "OJS publication usage"
+
+msgid "plugins.themes.ajlii.statistics.usage.title"
+msgstr "Article views and file downloads"
+
+msgid "plugins.themes.ajlii.statistics.usage.description"
+msgstr "Review article abstract views and file-galley views recorded by OJS."
+
+msgid "plugins.themes.ajlii.statistics.usage.period"
+msgstr "Reporting period"
+
+msgid "plugins.themes.ajlii.statistics.usage.last30Days"
+msgstr "Last 30 days"
+
+msgid "plugins.themes.ajlii.statistics.usage.last90Days"
+msgstr "Last 90 days"
+
+msgid "plugins.themes.ajlii.statistics.usage.lastYear"
+msgstr "Last 365 days"
+
+msgid "plugins.themes.ajlii.statistics.usage.apply"
+msgstr "Apply"
+
+msgid "plugins.themes.ajlii.statistics.usage.range"
+msgstr "Showing data from"
+
+msgid "plugins.themes.ajlii.statistics.usage.summary"
+msgstr "OJS publication usage totals"
+
+msgid "plugins.themes.ajlii.statistics.usage.abstractViews"
+msgstr "Abstract views"
+
+msgid "plugins.themes.ajlii.statistics.usage.fileViews"
+msgstr "File-galley views (PDF, HTML and other files)"
+
+msgid "plugins.themes.ajlii.statistics.usage.periodColumn"
+msgstr "Period"
+
+msgid "plugins.themes.ajlii.statistics.usage.noData"
+msgstr "No OJS usage-statistics events were recorded for this period. Check that usage-statistics collection and processing are enabled in OJS."
+
+msgid "plugins.themes.ajlii.statistics.usage.source"
+msgstr "These counts come from OJS publication usage records. Country-map counts are supplied separately and are not added to these totals."
+
 msgid "plugins.themes.ajlii.statistics.disabled"
 msgstr "The journal statistics dashboard is currently disabled."
 
