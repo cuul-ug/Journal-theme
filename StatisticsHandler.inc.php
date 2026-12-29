@@ -3,12 +3,20 @@
 use APP\core\Application;
 use APP\handler\Handler;
 use APP\template\TemplateManager;
-use PKP\plugins\PluginRegistry;
+use PKP\plugins\ThemePlugin;
 use PKP\submission\PKPSubmission;
 use PKP\statistics\PKPStatisticsHelper;
 
 class AJLIIStatisticsHandler extends Handler
 {
+    private ThemePlugin $themePlugin;
+
+    public function __construct(ThemePlugin $themePlugin)
+    {
+        parent::__construct();
+        $this->themePlugin = $themePlugin;
+    }
+
     public function index($args, $request)
     {
         $context = $request->getContext();
@@ -17,11 +25,7 @@ class AJLIIStatisticsHandler extends Handler
         }
 
         $this->setupTemplate($request);
-        PluginRegistry::loadCategory('themes', true);
-        $theme = PluginRegistry::getPlugin('themes', 'ajlii');
-        if (!$theme) {
-            throw new \RuntimeException('The AJLII statistics route was loaded without the AJLII theme plugin.');
-        }
+        $theme = $this->themePlugin;
 
         $requestedPeriod = $request->getUserVar('period');
         $days = is_string($requestedPeriod) && in_array($requestedPeriod, ['30', '90', '365'], true)

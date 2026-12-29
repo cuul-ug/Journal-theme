@@ -41,7 +41,7 @@ class AfricanJournalThemePlugin extends ThemePlugin
         }
 
         require_once __DIR__ . '/StatisticsHandler.inc.php';
-        $handler = new AJLIIStatisticsHandler();
+        $handler = new AJLIIStatisticsHandler($this);
         return true;
     }
 
