@@ -546,14 +546,18 @@
 	{ldelim}
 		"@context": "https://schema.org",
 		"@type": "ScholarlyArticle",
+		"@id": "{$ajliiArticleUrl|escape:"javascript"}#article",
 		"headline": "{$publication->getLocalizedFullTitle(null, 'text')|escape:"javascript"}",
 		"name": "{$publication->getLocalizedFullTitle(null, 'text')|escape:"javascript"}",
 		"description": "{$publication->getLocalizedData('abstract')|strip_tags|escape:"javascript"}",
 		"abstract": "{$publication->getLocalizedData('abstract')|strip_tags|escape:"javascript"}",
 		"url": "{$ajliiArticleUrl|escape:"javascript"}",
+		"mainEntityOfPage": {ldelim}
+			"@type": "WebPage",
+			"@id": "{$ajliiArticleUrl|escape:"javascript"}"
+		{rdelim},
 		{if $publication->getData('datePublished')}
 		"datePublished": "{$publication->getData('datePublished')|date_format:"%Y-%m-%d"}",
-		"dateModified": "{$publication->getData('datePublished')|date_format:"%Y-%m-%d"}",
 		{/if}
 		{if $ajliiArticleDoi}
 		"identifier": "{$ajliiArticleDoi|escape:"javascript"}",
@@ -561,7 +565,9 @@
 		{/if}
 		"isPartOf": {ldelim}
 			"@type": "Periodical",
+			"@id": "{$ajliiJournalUrl|escape:"javascript"}#journal",
 			"name": "{$ajliiJournalTitle|escape:"javascript"}",
+			"issn": "{$ajliiIssn|escape:"javascript"}",
 			"publisher": {ldelim}
 				"@type": "Organization",
 				"name": "{$ajliiPublisher|escape:"javascript"}"

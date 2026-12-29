@@ -23,18 +23,6 @@
 	{capture assign="ajliiSeoFocus"}{translate key="plugins.themes.ajlii.seo.focus"}{/capture}
 	{capture assign="ajliiSeoResearcherSupport"}{translate key="plugins.themes.ajlii.seo.researcherSupport"}{/capture}
 	{capture assign="ajliiSeoEthics"}{translate key="plugins.themes.ajlii.seo.ethics"}{/capture}
-	{capture assign="ajliiAeoWhatQuestion"}{translate key="plugins.themes.ajlii.aeo.whatQuestion"}{/capture}
-	{capture assign="ajliiAeoWhatAnswer"}{translate key="plugins.themes.ajlii.aeo.whatAnswer"}{/capture}
-	{capture assign="ajliiAeoOpenAccessQuestion"}{translate key="plugins.themes.ajlii.aeo.openAccessQuestion"}{/capture}
-	{capture assign="ajliiAeoOpenAccessAnswer"}{translate key="plugins.themes.ajlii.aeo.openAccessAnswer"}{/capture}
-	{capture assign="ajliiAeoPeerReviewQuestion"}{translate key="plugins.themes.ajlii.aeo.peerReviewQuestion"}{/capture}
-	{capture assign="ajliiAeoPeerReviewAnswer"}{translate key="plugins.themes.ajlii.aeo.peerReviewAnswer"}{/capture}
-	{capture assign="ajliiAeoFrequencyQuestion"}{translate key="plugins.themes.ajlii.aeo.frequencyQuestion"}{/capture}
-	{capture assign="ajliiAeoFrequencyAnswer"}{translate key="plugins.themes.ajlii.aeo.frequencyAnswer"}{/capture}
-	{capture assign="ajliiAeoApcQuestion"}{translate key="plugins.themes.ajlii.aeo.apcQuestion"}{/capture}
-	{capture assign="ajliiAeoApcAnswer"}{translate key="plugins.themes.ajlii.aeo.apcAnswer"}{/capture}
-	{capture assign="ajliiAeoFocusQuestion"}{translate key="plugins.themes.ajlii.aeo.focusQuestion"}{/capture}
-	{capture assign="ajliiAeoFocusAnswer"}{translate key="plugins.themes.ajlii.aeo.focusAnswer"}{/capture}
 	<meta name="description" content="{$ajliiSeoDescription|escape}">
 	<meta name="keywords" content="{$ajliiSeoKeywords|escape}">
 	<meta name="author" content="{$ajliiPublisher|escape}">
@@ -70,7 +58,8 @@
 	<meta name="geo.position" content="0.3476;32.5825">
 	<meta name="geo.country" content="Uganda">
 	<meta name="ICBM" content="0.3476, 32.5825">
-	<meta property="og:type" content="website">
+	<meta property="og:type" content="{if $requestedPage|default:"index" == "article"}article{else}website{/if}">
+	<meta property="og:url" content="{$ajliiPageUrl|escape}">
 	<meta property="og:site_name" content="{$ajliiJournalTitle|escape}">
 	<meta property="og:title" content="{$pageTitleTranslated|strip_tags|escape}">
 	<meta property="og:description" content="{$ajliiSeoDescription|escape}">
@@ -83,6 +72,7 @@
 	{ldelim}
 		"@context": "https://schema.org",
 		"@type": "Periodical",
+		"@id": "{$ajliiJournalUrl|escape:"javascript"}#journal",
 		"name": "{$ajliiJournalTitle|escape:"javascript"}",
 		"alternateName": "AJLII",
 		{if $ajliiIssns}
@@ -109,7 +99,6 @@
 		"conditionsOfAccess": "Gold Open Access",
 		"inLanguage": "{$currentLocale|replace:"_":"-"|escape}",
 		"keywords": "{$ajliiSeoKeywords|escape:"javascript"}",
-		"dateModified": "{$smarty.now|date_format:"Y-m-d"}",
 		{if $ajliiAuthorityLinks}
 		"sameAs": [
 			{foreach from=$ajliiAuthorityLinks item=authorityLink name=authoritySameAs}
@@ -144,57 +133,13 @@
 	<script type="application/ld+json">
 	{ldelim}
 		"@context": "https://schema.org",
-		"@type": "FAQPage",
-		"mainEntity": [
-			{ldelim}
-				"@type": "Question",
-				"name": "{$ajliiAeoWhatQuestion|escape:"javascript"}",
-				"acceptedAnswer": {ldelim}
-					"@type": "Answer",
-					"text": "{$ajliiAeoWhatAnswer|escape:"javascript"}"
-				{rdelim}
-			{rdelim},
-			{ldelim}
-				"@type": "Question",
-				"name": "{$ajliiAeoOpenAccessQuestion|escape:"javascript"}",
-				"acceptedAnswer": {ldelim}
-					"@type": "Answer",
-					"text": "{$ajliiAeoOpenAccessAnswer|escape:"javascript"}"
-				{rdelim}
-			{rdelim},
-			{ldelim}
-				"@type": "Question",
-				"name": "{$ajliiAeoPeerReviewQuestion|escape:"javascript"}",
-				"acceptedAnswer": {ldelim}
-					"@type": "Answer",
-					"text": "{$ajliiAeoPeerReviewAnswer|escape:"javascript"}"
-				{rdelim}
-			{rdelim},
-			{ldelim}
-				"@type": "Question",
-				"name": "{$ajliiAeoFrequencyQuestion|escape:"javascript"}",
-				"acceptedAnswer": {ldelim}
-					"@type": "Answer",
-					"text": "{$ajliiAeoFrequencyAnswer|escape:"javascript"}"
-				{rdelim}
-			{rdelim},
-			{ldelim}
-				"@type": "Question",
-				"name": "{$ajliiAeoApcQuestion|escape:"javascript"}",
-				"acceptedAnswer": {ldelim}
-					"@type": "Answer",
-					"text": "{$ajliiAeoApcAnswer|escape:"javascript"}"
-				{rdelim}
-			{rdelim},
-			{ldelim}
-				"@type": "Question",
-				"name": "{$ajliiAeoFocusQuestion|escape:"javascript"}",
-				"acceptedAnswer": {ldelim}
-					"@type": "Answer",
-					"text": "{$ajliiAeoFocusAnswer|escape:"javascript"}"
-				{rdelim}
-			{rdelim}
-		]
+		"@type": "WebPage",
+		"@id": "{$ajliiPageUrl|escape:"javascript"}#webpage",
+		"url": "{$ajliiPageUrl|escape:"javascript"}",
+		"name": "{$pageTitleTranslated|strip_tags|escape:"javascript"}",
+		"description": "{$ajliiSeoDescription|escape:"javascript"}",
+		"inLanguage": "{$currentLocale|replace:"_":"-"|escape:"javascript"}",
+		"isPartOf": {ldelim}"@id": "{$ajliiJournalUrl|escape:"javascript"}#journal"{rdelim}
 	{rdelim}
 	</script>
 	{load_header context="frontend"}

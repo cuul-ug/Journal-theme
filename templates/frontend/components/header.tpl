@@ -170,6 +170,7 @@
 			</button>
 			<div class="dropdown-menu ajlii-nav-dropdown">
 				<div class="ajlii-nav-section">
+					<a class="dropdown-item" href="{url page="statistics"}">{translate key="plugins.themes.ajlii.statistics.title"}</a>
 					<a class="dropdown-item" href="{url page="information"}">{translate key="plugins.themes.ajlii.information.title"}</a>
 					<a class="dropdown-item" href="{url page="announcements"}">{translate key="announcement.announcements"}</a>
 					<a class="dropdown-item" href="{url page="about" op="submissions"}">{translate key="plugins.themes.ajlii.homeTools.makeSubmission"}</a>

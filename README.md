@@ -18,14 +18,13 @@ The plugin identity, translation namespace, asset paths, visible journal brandin
 
 ## GEO and AEO Optimisation
 
-The theme supports generative and answer engine discovery through:
+The theme supports generative and answer engine discovery Through:
 
-- visible 40-60 word answer capsules on the journal homepage;
-- FAQPage JSON-LD for common AI/search questions about AJLII;
 - journal-level Periodical JSON-LD with mission, focus areas, ethics, access model, publisher, audience, and sameAs authority links;
+- page-specific WebPage JSON-LD with the page title, canonical request URL, language, and journal relationship;
 - article-level ScholarlyArticle JSON-LD with title, abstract, authors, ORCID links, DOI, publication date, keywords, references, licence, and publisher;
 - journal-level Periodical JSON-LD including configured print/online ISSNs and AJLII ISSN 3136-6562;
-- freshness signals through visible update text and dateModified metadata;
+- publication dates from OJS where available, without inferring an update date;
 - configurable official profile links for website, ORCID, DOAJ, Crossref, Google Scholar, LinkedIn, YouTube, and repository/archive pages;
 - an optional AI and referral citation monitor endpoint that receives page, referrer, source, timestamp, and user-agent events only after performance-cookie consent.
 
@@ -37,14 +36,16 @@ The cookie notice stays visible until a visitor accepts or rejects optional cook
 
 The citation monitor is not a country/city analytics dashboard. Geographic visit reporting requires an institution-managed server-side collector and dashboard; the theme does not resolve visitor locations or send geographic analytics without that integration.
 
-## Country statistics map
+## Journal statistics dashboard
 
-The homepage includes an accessible Africa map with filters for author affiliations, readership/downloads, and journal reach. It reads aggregate data from journal-configured API, JSON, or CSV URLs; readership may instead use a GeoLite-backed API. The map does not collect visits, calculate author affiliations, or infer a metric. The journal must provide and maintain each data source.
+The theme adds a dedicated `/statistics` page to the journal. It moves the Africa country map off the homepage and provides map, ranked bar-chart, and table views, metric selection for author affiliations/readership/journal reach, and a country-name or ISO-code filter. Summary totals reflect the current metric and filter. The page uses the theme's existing AJLII/CUUL colour tokens.
 
-### Configure the map
+Configure aggregate feeds in the AJLII theme's **Appearance** settings. No live feed is required for the theme to run; each unconfigured measure reports its unavailable state instead of inventing a value. The feed contract provides country totals, so the page does not claim to filter by time period.
 
-1. In OJS, open `Settings` > `Website` > `Appearance` and find the AJLII country-map options.
-2. Select a source format and enter a public HTTPS URL or a path on the same OJS site for each metric. Disable the map if no data source should be shown.
+### Configure the dashboard feeds
+
+1. In OJS, open `Settings` > `Website` > `Appearance` and find the AJLII country-statistics options.
+2. Select a source format and enter a public HTTPS URL or a path on the same OJS site for each metric. Disable the dashboard if no data source should be shown.
 3. Ensure the source is readable by visitors without exposing credentials. External endpoints must allow browser CORS requests from the journal origin.
 4. Return only country-level aggregates. For JSON/API sources use this shape:
 
@@ -73,7 +74,11 @@ GeoLite2 is only a server-side input to the journal's own readership endpoint; t
 3. Provide a same-origin HTTPS endpoint managed by the journal or hosting team. The endpoint should use a server-side GeoIP2 reader to look up country codes, aggregate permitted readership/download events, and return the JSON contract above. Configure the Readership source as **GeoLite-backed API** and enter this endpoint URL.
 4. Only include activity covered by the journal's privacy notice and consent policy. Do not retain raw IP addresses longer than operationally necessary; prefer storing daily aggregate counters. Restrict endpoint access/rate, apply retention limits, and return a clear HTTP error if the database or aggregation source is unavailable.
 
-The map displays only African countries represented in the feed; non-African codes are not drawn. It reports source counts without changing their meaning. Author affiliation counts must come from publication metadata, not visitor IPs. “Journal reach” is defined by the journal's own feed; this single-journal theme does not report AJOL directory-wide journal totals. Boundary shapes are bundled from public-domain Natural Earth data.
+The map displays only African countries represented in the feed; non-African codes are not drawn. The chart and table report the same source counts without changing their meaning. Author affiliation counts must come from publication metadata, not visitor IPs. “Journal reach” is defined by the journal's own feed; this single-journal theme does not report AJOL directory-wide journal totals. Boundary shapes are bundled from public-domain Natural Earth data.
+
+## Structured data
+
+Frontend pages include a journal-level `Periodical` entity and a page-specific `WebPage` entity with the rendered page title, canonical request URL, language, and journal relationship. The homepage alone emits the AJLII FAQ schema. Article item pages additionally emit `ScholarlyArticle` metadata with a page identity, main-entity URL, publication date when available, DOI, authors, keywords, citations, licence, journal, and publisher. Unknown update dates are omitted rather than inferred.
 
 ## Plugin Identity
 

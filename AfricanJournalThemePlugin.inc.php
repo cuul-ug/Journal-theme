@@ -20,6 +20,28 @@ use PKP\plugins\ThemePlugin;
 
 class AfricanJournalThemePlugin extends ThemePlugin
 {
+    public function register($category, $path, $mainContextId = null)
+    {
+        $success = parent::register($category, $path, $mainContextId);
+        if ($success && $this->getEnabled()) {
+            HookRegistry::add('LoadHandler', [$this, 'setPageHandler']);
+        }
+        return $success;
+    }
+
+    public function setPageHandler($hookName, $args)
+    {
+        $page = &$args[0];
+        $handler = &$args[3];
+        if ($page !== 'statistics' || !$this->getEnabled()) {
+            return false;
+        }
+
+        $this->import('StatisticsHandler');
+        $handler = new AJLIIStatisticsHandler();
+        return true;
+    }
+
     /**
      * Load the custom styles for our theme
      * @return null
@@ -580,6 +602,8 @@ POLICIES;
                 'ajliiHomepageFeatureCards' => $this->getHomeFeatureCards($request),
                 'ajliiCountryMapEnabled' => $this->getOption('countryMapEnabled') !== '0',
                 'ajliiCountryMapSources' => $countryMapSources,
+                'ajliiPageUrl' => $request->getRequestUrl(),
+                'ajliiJournalUrl' => $request->url(null, 'index'),
                 'ajliiEditorialPolicies' => $this->getLocalizedOption('editorialPolicies', Locale::getLocale())
                     ?: $this->getLocalizedOption('editorialPolicies', 'en_US')
                     ?: '',

@@ -157,9 +157,17 @@
 			const svg = root.querySelector('[data-map-svg]');
 			const layer = root.querySelector('[data-map-layer]');
 			const status = root.querySelector('[data-map-status]');
-			const list = root.querySelector('[data-map-country-list]');
-			const listTitle = root.querySelector('[data-map-list-title]');
+			const totalSummary = root.querySelector('[data-map-total]');
+			const countryCountSummary = root.querySelector('[data-map-country-count]');
+			const leadingCountrySummary = root.querySelector('[data-map-leading-country]');
+			const filterInput = root.querySelector('[data-map-country-filter]');
+			const chart = root.querySelector('[data-map-chart]');
+			const chartTitle = root.querySelector('[data-map-chart-title]');
+			const table = root.querySelector('[data-map-table]');
+			const tableTitle = root.querySelector('[data-map-table-title]');
 			const metricButtons = root.querySelectorAll('[data-map-metric]');
+			const viewButtons = root.querySelectorAll('[data-map-view]');
+			const viewPanels = root.querySelectorAll('[data-map-view-panel]');
 			const featuresByCode = Object.create(null);
 			let dataByCode = Object.create(null);
 			let dataUpdatedAt = '';
@@ -190,14 +198,17 @@
 			};
 
 			const renderCountries = function () {
-				const values = Object.keys(dataByCode).filter(function (code) {
+				const allValues = Object.keys(dataByCode).filter(function (code) {
 					return Boolean(featuresByCode[code]);
 				});
-				const maximum = values.reduce(function (max, code) {
+				const maximum = allValues.reduce(function (max, code) {
 					return Math.max(max, dataByCode[code]);
 				}, 0);
+				const query = filterInput.value.trim().toLocaleLowerCase();
 				Object.keys(featuresByCode).forEach(function (code) {
 					const path = featuresByCode[code].path;
+					const matchesFilter = !query || (featuresByCode[code].name + ' ' + code).toLocaleLowerCase().includes(query);
+					path.setAttribute('data-filter-match', String(matchesFilter));
 					if (!Object.prototype.hasOwnProperty.call(dataByCode, code)) {
 						path.setAttribute('data-value-bin', 'missing');
 					} else {
@@ -206,25 +217,72 @@
 					}
 				});
 
-				list.textContent = '';
+				const values = allValues.filter(function (code) {
+					return !query || (featuresByCode[code].name + ' ' + code).toLocaleLowerCase().includes(query);
+				});
 				values.sort(function (left, right) {
 					return dataByCode[right] - dataByCode[left] || featuresByCode[left].name.localeCompare(featuresByCode[right].name);
-				}).forEach(function (code) {
+				});
+
+				chart.textContent = '';
+				table.textContent = '';
+				const total = values.reduce(function (sum, code) {
+					if (sum === null) return null;
+					const next = sum + dataByCode[code];
+					return Number.isSafeInteger(next) ? next : null;
+				}, 0);
+				totalSummary.textContent = total !== null ? total.toLocaleString() : '-';
+				countryCountSummary.textContent = values.length ? values.length.toLocaleString() : '-';
+				leadingCountrySummary.textContent = values.length ? featuresByCode[values[0]].name : '-';
+
+				values.forEach(function (code) {
+					const count = dataByCode[code];
+					const name = featuresByCode[code].name;
 					const item = document.createElement('li');
 					const label = document.createElement('span');
-					label.textContent = featuresByCode[code].name + ': ' + dataByCode[code].toLocaleString();
+					const amount = document.createElement('strong');
+					const track = document.createElement('span');
+					const fill = document.createElement('span');
+					item.className = 'ajlii-country-map-chart-item';
+					label.textContent = name;
+					amount.textContent = count.toLocaleString();
+					track.className = 'ajlii-country-map-chart-track';
+					fill.className = 'ajlii-country-map-chart-fill';
+					fill.style.width = (maximum > 0 ? (count / maximum * 100) : 0) + '%';
+					track.setAttribute('aria-hidden', 'true');
+					track.appendChild(fill);
 					item.appendChild(label);
-					list.appendChild(item);
+					item.appendChild(amount);
+					item.appendChild(track);
+					chart.appendChild(item);
+
+					const row = document.createElement('tr');
+					const countryCell = document.createElement('th');
+					const codeCell = document.createElement('td');
+					const countCell = document.createElement('td');
+					countryCell.scope = 'row';
+					countryCell.textContent = name;
+					codeCell.textContent = code;
+					countCell.textContent = count.toLocaleString();
+					row.appendChild(countryCell);
+					row.appendChild(codeCell);
+					row.appendChild(countCell);
+					table.appendChild(row);
 				});
 
 				const metricLabel = root.querySelector('[data-map-metric="' + currentMetric + '"]').textContent.trim();
-				listTitle.textContent = metricLabel;
-				if (!values.length) {
+				chartTitle.textContent = metricLabel;
+				tableTitle.textContent = metricLabel;
+				if (!allValues.length) {
 					setStatus('No African country records were returned for ' + metricLabel.toLowerCase() + '.');
 					return;
 				}
+				if (!values.length) {
+					setStatus(root.getAttribute('data-map-filter-empty'));
+					return;
+				}
 				const dateText = dataUpdatedAt ? ' Data updated: ' + dataUpdatedAt + '.' : '';
-				setStatus(metricLabel + ': data available for ' + values.length + ' countries.' + dateText);
+				setStatus(metricLabel + ': showing ' + values.length + ' of ' + allValues.length + ' countries.' + dateText);
 			};
 
 			const loadMetric = async function (metric) {
@@ -233,14 +291,14 @@
 				metricButtons.forEach(function (button) {
 					button.setAttribute('aria-pressed', String(button.getAttribute('data-map-metric') === metric));
 				});
-				list.textContent = '';
 				const metricLabel = root.querySelector('[data-map-metric="' + metric + '"]').textContent.trim();
-				listTitle.textContent = metricLabel;
+				chartTitle.textContent = metricLabel;
+				tableTitle.textContent = metricLabel;
 				const config = configFor(metrics[metric].attribute);
+				dataByCode = Object.create(null);
+				dataUpdatedAt = '';
+				renderCountries();
 				if (!config.url) {
-					dataByCode = Object.create(null);
-					dataUpdatedAt = '';
-					renderCountries();
 					setStatus('No data source is configured for ' + metricLabel.toLowerCase() + '. Set its source and URL in the theme settings.');
 					return;
 				}
@@ -274,6 +332,18 @@
 			metricButtons.forEach(function (button) {
 				button.addEventListener('click', function () {
 					loadMetric(button.getAttribute('data-map-metric'));
+				});
+			});
+			filterInput.addEventListener('input', renderCountries);
+			viewButtons.forEach(function (button) {
+				button.addEventListener('click', function () {
+					const view = button.getAttribute('data-map-view');
+					viewButtons.forEach(function (viewButton) {
+						viewButton.setAttribute('aria-pressed', String(viewButton === button));
+					});
+					viewPanels.forEach(function (panel) {
+						panel.hidden = panel.getAttribute('data-map-view-panel') !== view;
+					});
 				});
 			});
 			root.querySelector('[data-map-zoom-in]').addEventListener('click', function () {

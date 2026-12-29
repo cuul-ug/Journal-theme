@@ -76,6 +76,7 @@ Example navigation areas:
 
 ```text
 Issues | More Content | Submit | Alerts | About
+More: Journal statistics | Information | Announcements
 Search this journal
 AI Discovery Assistant
 ```
@@ -104,6 +105,18 @@ Search result actions:
 - Browser print, including the current result page only, for saving as PDF.
 
 Exports do not fetch later result pages or bypass access restrictions. They use metadata already rendered by OJS and do not require OAuth connections to reference managers.
+
+## Journal Statistics Dashboard
+
+The dedicated `/statistics` journal page moves the Africa map off the homepage and provides:
+
+- selectable author-affiliation, readership/download, and journal-reach measures;
+- a country-name or ISO alpha-2 code filter;
+- map, ranked bar-chart, and tabular views;
+- summary totals and leading-country values for the active measure and filter;
+- visible source-unavailable states instead of fabricated zero values.
+
+The dashboard uses journal-configured aggregate API, JSON, or CSV feeds. It does not collect visits, calculate author affiliations, or infer a metric. No time-period filter is presented because the feed contract contains country totals, not time-series data.
 
 ## Footer
 
@@ -274,41 +287,20 @@ Example:
 
 ## GEO and AEO Optimisation
 
-The theme supports generative engine optimisation and answer engine optimisation.
+The theme exposes accurate journal and page metadata to search and answer engines.
 
 Features:
 
-- Visible answer capsules on the journal homepage.
-- FAQPage JSON-LD.
 - Periodical JSON-LD.
+- Page-specific WebPage JSON-LD with the page title and canonical request URL.
 - Article-level ScholarlyArticle JSON-LD.
-- Freshness metadata.
+- Publication dates from OJS when available; unknown update dates are omitted.
 - AI summary metadata.
 - sameAs links from configured authority URLs.
 
-Example answer capsule:
-
-```text
-What is AJLII?
-AJLII is a peer-reviewed, gold open-access African library and information science journal published by CUUL.
-```
-
-Example FAQPage question:
-
-```json
-{
-  "@type": "Question",
-  "name": "Is AJLII open access?",
-  "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Yes. AJLII follows a gold open-access model..."
-  }
-}
-```
-
 ## Structured Data
 
-The theme provides two main JSON-LD structures.
+Every frontend page includes a journal-level `Periodical` entity and a page-specific `WebPage` entity with the rendered title, canonical request URL, language, and journal relationship. Article item pages add `ScholarlyArticle` metadata with a page identity, main-entity URL, publication date when available, DOI, authors, keywords, citations, licence, journal, and publisher. Unknown update dates are omitted rather than inferred. FAQPage markup is not emitted because equivalent visible FAQ content is not currently rendered.
 
 Journal-level `Periodical`:
 
@@ -322,6 +314,20 @@ Journal-level `Periodical`:
     "@type": "Organization",
     "name": "Consortium of Uganda University Libraries",
     "alternateName": "CUUL"
+  }
+}
+```
+
+Page-level `WebPage`:
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Journal statistics",
+  "url": "https://journal.example/ajlii/statistics",
+  "isPartOf": {
+    "@id": "https://journal.example/ajlii/index#journal"
   }
 }
 ```
@@ -354,18 +360,20 @@ Example:
 <meta name="geo.position" content="0.3476;32.5825">
 ```
 
-## Country Statistics Map
+## Journal Statistics Dashboard
 
-The homepage provides an accessible Africa map with filters for author affiliations, readership/downloads, and journal reach.
+The dedicated `/statistics` page moves the accessible Africa map off the homepage and offers filters for author affiliations, readership/downloads, and journal reach.
 
 Features:
 
 - Journal-managed API, JSON, or CSV aggregate feeds; readership also supports a GeoLite-backed API endpoint.
-- Zoom controls and a text list of reported country counts.
+- Search by country name or ISO code.
+- Map, ranked bar-chart, and table views with summary totals and leading-country values.
+- Zoom controls and source-unavailable states instead of invented zero values.
 - No client-side IP lookup or collection of geographic analytics.
 - Bundled Natural Earth country boundaries.
 
-JSON/API feeds return a `countries` object keyed by ISO 3166-1 alpha-2 code and an optional `updatedAt` value. CSV feeds use `country,count` columns. See the README's [country statistics map setup](./README.md#country-statistics-map) section for endpoint formats and GeoLite server setup.
+JSON/API feeds return a `countries` object keyed by ISO 3166-1 alpha-2 code and an optional `updatedAt` value. CSV feeds use `country,count` columns. The feed contract contains country totals, so the page does not claim to filter by time period. See the README's [journal statistics dashboard setup](./README.md#journal-statistics-dashboard) section for endpoint formats and GeoLite server setup.
 
 ## Authority Links
 

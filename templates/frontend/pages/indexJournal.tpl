@@ -202,6 +202,4 @@
 	</div>
 </div><!-- .container -->
 
-{include file="frontend/components/countryMap.tpl"}
-
 {include file="frontend/components/footer.tpl"}

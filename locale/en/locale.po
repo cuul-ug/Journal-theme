@@ -791,6 +791,66 @@ msgstr "Signals are automated reading aids from visible article metadata and tex
 msgid "plugins.themes.ajlii.map.kicker"
 msgstr "Journal statistics"
 
+msgid "plugins.themes.ajlii.statistics.title"
+msgstr "Journal statistics"
+
+msgid "plugins.themes.ajlii.statistics.breadcrumb"
+msgstr "Statistics page navigation"
+
+msgid "plugins.themes.ajlii.statistics.home"
+msgstr "Home"
+
+msgid "plugins.themes.ajlii.statistics.kicker"
+msgstr "AJLII statistics"
+
+msgid "plugins.themes.ajlii.statistics.intro"
+msgstr "Explore country-level statistics supplied by the journal. Select a measure, search for a country, and switch between map, chart, and table views."
+
+msgid "plugins.themes.ajlii.statistics.disabled"
+msgstr "The journal statistics dashboard is currently disabled."
+
+msgid "plugins.themes.ajlii.statistics.summary"
+msgstr "Summary of the selected statistics"
+
+msgid "plugins.themes.ajlii.statistics.total"
+msgstr "Total for selected countries"
+
+msgid "plugins.themes.ajlii.statistics.countries"
+msgstr "Countries shown"
+
+msgid "plugins.themes.ajlii.statistics.leadingCountry"
+msgstr "Leading country"
+
+msgid "plugins.themes.ajlii.statistics.filterLabel"
+msgstr "Find a country"
+
+msgid "plugins.themes.ajlii.statistics.filterPlaceholder"
+msgstr "Type a country name or ISO code"
+
+msgid "plugins.themes.ajlii.statistics.noFilterResults"
+msgstr "No countries match this filter."
+
+msgid "plugins.themes.ajlii.statistics.views"
+msgstr "Choose a statistics view"
+
+msgid "plugins.themes.ajlii.statistics.viewMap"
+msgstr "Map"
+
+msgid "plugins.themes.ajlii.statistics.viewChart"
+msgstr "Bar chart"
+
+msgid "plugins.themes.ajlii.statistics.viewTable"
+msgstr "Data table"
+
+msgid "plugins.themes.ajlii.statistics.countryColumn"
+msgstr "Country"
+
+msgid "plugins.themes.ajlii.statistics.countryCodeColumn"
+msgstr "ISO code"
+
+msgid "plugins.themes.ajlii.statistics.countColumn"
+msgstr "Reported count"
+
 msgid "plugins.themes.ajlii.map.title"
 msgstr "Research and readership across Africa"
 
@@ -843,7 +903,7 @@ msgid "plugins.themes.ajlii.map.status.loading"
 msgstr "Loading country map…"
 
 msgid "plugins.themes.ajlii.map.option.enabled.label"
-msgstr "Show the country statistics map on the homepage"
+msgstr "Show the country statistics dashboard on the Statistics page"
 
 msgid "plugins.themes.ajlii.map.option.enabled.yes"
 msgstr "Yes"
