@@ -338,6 +338,19 @@ Example:
 <meta name="geo.position" content="0.3476;32.5825">
 ```
 
+## Country Statistics Map
+
+The homepage provides an accessible Africa map with filters for author affiliations, readership/downloads, and journal reach.
+
+Features:
+
+- Journal-managed API, JSON, or CSV aggregate feeds; readership also supports a GeoLite-backed API endpoint.
+- Zoom controls and a text list of reported country counts.
+- No client-side IP lookup or collection of geographic analytics.
+- Bundled Natural Earth country boundaries.
+
+JSON/API feeds return a `countries` object keyed by ISO 3166-1 alpha-2 code and an optional `updatedAt` value. CSV feeds use `country,count` columns. See the README's [country statistics map setup](./README.md#country-statistics-map) section for endpoint formats and GeoLite server setup.
+
 ## Authority Links
 
 The theme supports optional profile links configured in theme settings.

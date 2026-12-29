@@ -33,9 +33,47 @@ Configure authority URLs and the citation monitor endpoint in the theme settings
 
 ## Cookie consent and visitor analytics
 
-The cookie notice appears once per browser tab session and closes automatically after 10 seconds. Dismissing the notice does not grant optional cookie consent; visitors can reopen cookie settings at any time, and optional choices are limited to the current session.
+The cookie notice stays visible until a visitor accepts or rejects optional cookies. Visitors can open cookie settings to choose individual categories and reopen those settings from the persistent cookie control; choices are limited to the current session.
 
 The citation monitor is not a country/city analytics dashboard. Geographic visit reporting requires an institution-managed server-side collector and dashboard; the theme does not resolve visitor locations or send geographic analytics without that integration.
+
+## Country statistics map
+
+The homepage includes an accessible Africa map with filters for author affiliations, readership/downloads, and journal reach. It reads aggregate data from journal-configured API, JSON, or CSV URLs; readership may instead use a GeoLite-backed API. The map does not collect visits, calculate author affiliations, or infer a metric. The journal must provide and maintain each data source.
+
+### Configure the map
+
+1. In OJS, open `Settings` > `Website` > `Appearance` and find the AJLII country-map options.
+2. Select a source format and enter a public HTTPS URL or a path on the same OJS site for each metric. Disable the map if no data source should be shown.
+3. Ensure the source is readable by visitors without exposing credentials. External endpoints must allow browser CORS requests from the journal origin.
+4. Return only country-level aggregates. For JSON/API sources use this shape:
+
+   ```json
+   {
+     "countries": { "UG": 24, "KE": 9, "GH": 3 },
+     "updatedAt": "2026-03-20"
+   }
+   ```
+
+   `countries` may also be an array of `{ "country": "UG", "count": 24 }` records. Country keys must be ISO 3166-1 alpha-2 codes. CSV files must have `country,count` headers, for example:
+
+   ```csv
+   country,count
+   UG,24
+   KE,9
+   GH,3
+   ```
+
+### GeoLite2 server setup
+
+GeoLite2 is only a server-side input to the journal's own readership endpoint; the browser receives aggregated counts, never IP addresses, the MaxMind licence key, or the `.mmdb` file.
+
+1. Have the hosting administrator create a MaxMind account, accept the GeoLite2 terms, and obtain a GeoLite2 Country database download. Keep its licence key in server configuration, not in OJS theme settings or source control.
+2. Install the database outside the web document root (for example, `/var/lib/GeoIP/GeoLite2-Country.mmdb`) and grant read access only to the OJS/PHP service account. Set up a scheduled, authenticated database update process following MaxMind's current instructions.
+3. Provide a same-origin HTTPS endpoint managed by the journal or hosting team. The endpoint should use a server-side GeoIP2 reader to look up country codes, aggregate permitted readership/download events, and return the JSON contract above. Configure the Readership source as **GeoLite-backed API** and enter this endpoint URL.
+4. Only include activity covered by the journal's privacy notice and consent policy. Do not retain raw IP addresses longer than operationally necessary; prefer storing daily aggregate counters. Restrict endpoint access/rate, apply retention limits, and return a clear HTTP error if the database or aggregation source is unavailable.
+
+The map displays only countries represented in the feed and reports the feed's counts without changing their meaning. Author affiliation counts must come from publication metadata, not visitor IPs. “Journal reach” is defined by the journal's own feed; this single-journal theme does not report AJOL directory-wide journal totals. Boundary shapes are bundled from public-domain Natural Earth data.
 
 ## Plugin Identity
 

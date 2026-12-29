@@ -54,7 +54,7 @@
 		<div class="ajlii-cookie-banner-actions">
 			<button type="button" class="btn" data-cookie-action="reject">{translate key="plugins.themes.ajlii.cookie.rejectAll"}</button>
 			<button type="button" class="btn btn-primary" data-cookie-action="accept">{translate key="plugins.themes.ajlii.cookie.acceptAll"}</button>
-			<button type="button" class="ajlii-cookie-dismiss" data-cookie-action="close" aria-label="{translate key="common.close"}">x</button>
+			<button type="button" class="ajlii-cookie-manage" data-cookie-settings>{translate key="plugins.themes.ajlii.cookie.settings"}</button>
 		</div>
 	</div>
 	<div class="ajlii-cookie-modal" data-cookie-modal hidden>

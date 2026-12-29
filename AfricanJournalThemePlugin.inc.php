@@ -55,6 +55,8 @@ class AfricanJournalThemePlugin extends ThemePlugin
             'default' => 'none',
         ]);
 
+        $this->addCountryMapOptions();
+
         $this->addOption('aiProvider', 'FieldOptions', [
             'type' => 'radio',
             'label' => __('plugins.themes.ajlii.option.aiProvider.label'),
@@ -374,9 +376,57 @@ POLICIES;
         if ($name == 'baseColour' && !preg_match('/^#[0-9a-fA-F]{1,6}$/', $value)) $value = null; // pkp/pkp-lib#11974
         if (($name == 'aiProxyUrl' || $name == 'citationMonitorUrl' || $name == 'orcidRedirectUri' || preg_match('/^authority.*Url$/', $name)) && $value && !preg_match('/^https?:\/\//i', $value)) $value = null;
         if (preg_match('/^(heroSlide|homeFeature)\d+(ImageUrl|Url)$/', $name) && $value && !preg_match('/^(https?:\/\/|\/)[^\s"\'<>]+$/i', $value)) $value = null;
+        if (preg_match('/^countryMap(Authors|Readership|JournalReach)Url$/', $name) && $value && !preg_match('/^(https:\/\/|\/(?!\/))[^\s"\'<>]+$/i', $value)) $value = null;
+        if (preg_match('/^countryMap(Authors|Readership|JournalReach)Source$/', $name, $matches)) {
+            $allowedSources = $matches[1] === 'Readership' ? ['api', 'json', 'csv', 'geolite'] : ['api', 'json', 'csv'];
+            if (!in_array($value, $allowedSources, true)) $value = null;
+        }
         if ($name == 'orcidClientId' && $value && !preg_match('/^[A-Za-z0-9._:-]+$/', $value)) $value = null;
         if ($name == 'orcidScope' && $value && !preg_match('/^[A-Za-z0-9_\/ .:-]+$/', $value)) $value = '/authenticate';
         parent::saveOption($name, $value, $contextId);
+    }
+
+    private function addCountryMapOptions(): void
+    {
+        $this->addOption('countryMapEnabled', 'FieldOptions', [
+            'type' => 'radio',
+            'label' => __('plugins.themes.ajlii.map.option.enabled.label'),
+            'options' => [
+                ['value' => '1', 'label' => __('plugins.themes.ajlii.map.option.enabled.yes')],
+                ['value' => '0', 'label' => __('plugins.themes.ajlii.map.option.enabled.no')],
+            ],
+            'default' => '1',
+        ]);
+
+        foreach ([
+            'Authors' => 'authors',
+            'Readership' => 'readership',
+            'JournalReach' => 'journalReach',
+        ] as $optionName => $metric) {
+            $sourceOptions = [
+                ['value' => 'api', 'label' => __('plugins.themes.ajlii.map.source.api')],
+                ['value' => 'json', 'label' => __('plugins.themes.ajlii.map.source.json')],
+                ['value' => 'csv', 'label' => __('plugins.themes.ajlii.map.source.csv')],
+            ];
+            if ($optionName === 'Readership') {
+                $sourceOptions[] = [
+                    'value' => 'geolite',
+                    'label' => __('plugins.themes.ajlii.map.source.geolite'),
+                ];
+            }
+
+            $this->addOption('countryMap' . $optionName . 'Source', 'FieldOptions', [
+                'type' => 'select',
+                'label' => __('plugins.themes.ajlii.map.option.' . $metric . 'Source.label'),
+                'options' => $sourceOptions,
+                'default' => 'json',
+            ]);
+            $this->addOption('countryMap' . $optionName . 'Url', 'FieldText', [
+                'label' => __('plugins.themes.ajlii.map.option.' . $metric . 'Url.label'),
+                'description' => __('plugins.themes.ajlii.map.option.sourceUrl.description'),
+                'default' => '',
+            ]);
+        }
     }
 
     /**
@@ -457,6 +507,18 @@ POLICIES;
                 }
             }
 
+            $countryMapSources = [];
+            foreach ([
+                'authors' => 'Authors',
+                'readership' => 'Readership',
+                'journalReach' => 'JournalReach',
+            ] as $metric => $optionName) {
+                $countryMapSources[$metric] = [
+                    'format' => $this->getOption('countryMap' . $optionName . 'Source') ?: 'json',
+                    'url' => trim((string) $this->getOption('countryMap' . $optionName . 'Url')),
+                ];
+            }
+
             $templateMgr->assign([
                 'languageToggleLocales' => $locales,
                 'loginUrl' => $loginUrl,
@@ -469,6 +531,8 @@ POLICIES;
                 'ajliiJournalMastheadCiteScore' => trim((string) $this->getOption('journalMastheadCiteScore')),
                 'ajliiJournalMastheadImpactFactor' => trim((string) $this->getOption('journalMastheadImpactFactor')),
                 'ajliiHomepageFeatureCards' => $this->getHomeFeatureCards($request),
+                'ajliiCountryMapEnabled' => $this->getOption('countryMapEnabled') !== '0',
+                'ajliiCountryMapSources' => $countryMapSources,
                 'ajliiEditorialPolicies' => $this->getLocalizedOption('editorialPolicies', Locale::getLocale())
                     ?: $this->getLocalizedOption('editorialPolicies', 'en_US')
                     ?: '',

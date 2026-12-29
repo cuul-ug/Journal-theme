@@ -36,6 +36,280 @@
 		});
 	};
 
+	const initCountryMap = function () {
+		const roots = document.querySelectorAll('[data-ajlii-country-map]');
+		if (!roots.length) return;
+
+		const svgNamespace = 'http://www.w3.org/2000/svg';
+		const metrics = {
+			authors: { attribute: 'authors' },
+			readership: { attribute: 'readership' },
+			journalReach: { attribute: 'journal-reach' }
+		};
+		const bounds = { minLon: -20, maxLat: 38, scale: 7.5, width: 600, height: 555 };
+
+		const parseCsv = function (text) {
+			const rows = [];
+			let row = [];
+			let field = '';
+			let quoted = false;
+			for (let i = 0; i < text.length; i++) {
+				const character = text[i];
+				if (quoted) {
+					if (character === '"' && text[i + 1] === '"') {
+						field += '"';
+						i++;
+					} else if (character === '"') {
+						quoted = false;
+					} else {
+						field += character;
+					}
+				} else if (character === '"' && field === '') {
+					quoted = true;
+				} else if (character === ',') {
+					row.push(field.trim());
+					field = '';
+				} else if (character === '\n') {
+					row.push(field.trim());
+					rows.push(row);
+					row = [];
+					field = '';
+				} else if (character !== '\r') {
+					field += character;
+				}
+			}
+			if (field || row.length) {
+				row.push(field.trim());
+				rows.push(row);
+			}
+			if (quoted) throw new Error('CSV data contains an unclosed quoted field.');
+			return rows.filter(function (cells) {
+				return cells.some(function (cell) { return cell !== ''; });
+			});
+		};
+
+		const normalizeCountries = function (value) {
+			const source = value && value.countries;
+			if (!source || (typeof source !== 'object' && !Array.isArray(source))) {
+				throw new Error('Data must include a countries object or array.');
+			}
+			const entries = Array.isArray(source)
+				? source.map(function (item) { return [item && item.country, item && item.count]; })
+				: Object.entries(source);
+			const countries = Object.create(null);
+			entries.forEach(function (entry) {
+				const code = String(entry[0] || '').trim().toUpperCase();
+				const countText = String(entry[1] == null ? '' : entry[1]).trim();
+				const count = Number(countText);
+				if (!/^[A-Z]{2}$/.test(code) || !/^\d+$/.test(countText) || !Number.isSafeInteger(count)) {
+					throw new Error('Country data must use ISO alpha-2 codes and non-negative integer counts.');
+				}
+				const total = (countries[code] || 0) + count;
+				if (!Number.isSafeInteger(total)) throw new Error('Country count exceeds the supported integer range.');
+				countries[code] = total;
+			});
+			const updatedAt = typeof value.updatedAt === 'string' ? value.updatedAt : (typeof value.asOf === 'string' ? value.asOf : '');
+			return { countries: countries, updatedAt: updatedAt };
+		};
+
+		const parseCsvData = function (text) {
+			const rows = parseCsv(text);
+			if (!rows.length) throw new Error('CSV data is empty.');
+			const headers = rows[0].map(function (header) { return header.toLowerCase(); });
+			const countryIndex = headers.indexOf('country');
+			const countIndex = headers.indexOf('count');
+			if (countryIndex === -1 || countIndex === -1) {
+				throw new Error('CSV data needs country and count columns.');
+			}
+			return normalizeCountries({
+				countries: rows.slice(1).map(function (cells) {
+					return { country: cells[countryIndex], count: cells[countIndex] };
+				})
+			});
+		};
+
+		const projectRing = function (ring) {
+			return ring.map(function (point, index) {
+				const x = (point[0] - bounds.minLon) * bounds.scale;
+				const y = (bounds.maxLat - point[1]) * bounds.scale;
+				return (index === 0 ? 'M' : 'L') + x.toFixed(2) + ' ' + y.toFixed(2);
+			}).join(' ') + ' Z';
+		};
+
+		const geometryPath = function (geometry) {
+			const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
+			return polygons.map(function (polygon) {
+				return polygon.map(projectRing).join(' ');
+			}).join(' ');
+		};
+
+		const createSvgElement = function (name) {
+			return document.createElementNS(svgNamespace, name);
+		};
+
+		roots.forEach(function (root) {
+			const svg = root.querySelector('[data-map-svg]');
+			const layer = root.querySelector('[data-map-layer]');
+			const status = root.querySelector('[data-map-status]');
+			const list = root.querySelector('[data-map-country-list]');
+			const listTitle = root.querySelector('[data-map-list-title]');
+			const metricButtons = root.querySelectorAll('[data-map-metric]');
+			const featuresByCode = Object.create(null);
+			let dataByCode = Object.create(null);
+			let dataUpdatedAt = '';
+			let currentMetric = 'authors';
+			let zoom = 1;
+			let requestVersion = 0;
+
+			const setStatus = function (message) {
+				status.textContent = message;
+			};
+
+			const configFor = function (metric) {
+				return {
+					format: root.getAttribute('data-map-' + metric + '-format') || 'json',
+					url: root.getAttribute('data-map-' + metric + '-url') || ''
+				};
+			};
+
+			const updateZoom = function () {
+				const width = bounds.width / zoom;
+				const height = bounds.height / zoom;
+				svg.setAttribute('viewBox', [
+					(bounds.width - width) / 2,
+					(bounds.height - height) / 2,
+					width,
+					height
+				].join(' '));
+			};
+
+			const renderCountries = function () {
+				const values = Object.keys(dataByCode).filter(function (code) {
+					return Boolean(featuresByCode[code]);
+				});
+				const maximum = values.reduce(function (max, code) {
+					return Math.max(max, dataByCode[code]);
+				}, 0);
+				Object.keys(featuresByCode).forEach(function (code) {
+					const path = featuresByCode[code].path;
+					if (!Object.prototype.hasOwnProperty.call(dataByCode, code)) {
+						path.setAttribute('data-value-bin', 'missing');
+					} else {
+						const bin = maximum > 0 ? Math.max(1, Math.ceil(dataByCode[code] / maximum * 5)) : 0;
+						path.setAttribute('data-value-bin', String(bin));
+					}
+				});
+
+				list.textContent = '';
+				values.sort(function (left, right) {
+					return dataByCode[right] - dataByCode[left] || featuresByCode[left].name.localeCompare(featuresByCode[right].name);
+				}).forEach(function (code) {
+					const item = document.createElement('li');
+					const label = document.createElement('span');
+					label.textContent = featuresByCode[code].name + ': ' + dataByCode[code].toLocaleString();
+					item.appendChild(label);
+					list.appendChild(item);
+				});
+
+				const metricLabel = root.querySelector('[data-map-metric="' + currentMetric + '"]').textContent.trim();
+				listTitle.textContent = metricLabel;
+				if (!values.length) {
+					setStatus('No African country records were returned for ' + metricLabel.toLowerCase() + '.');
+					return;
+				}
+				const dateText = dataUpdatedAt ? ' Data updated: ' + dataUpdatedAt + '.' : '';
+				setStatus(metricLabel + ': data available for ' + values.length + ' countries.' + dateText);
+			};
+
+			const loadMetric = async function (metric) {
+				const version = ++requestVersion;
+				currentMetric = metric;
+				metricButtons.forEach(function (button) {
+					button.setAttribute('aria-pressed', String(button.getAttribute('data-map-metric') === metric));
+				});
+				list.textContent = '';
+				const metricLabel = root.querySelector('[data-map-metric="' + metric + '"]').textContent.trim();
+				listTitle.textContent = metricLabel;
+				const config = configFor(metrics[metric].attribute);
+				if (!config.url) {
+					dataByCode = Object.create(null);
+					dataUpdatedAt = '';
+					renderCountries();
+					setStatus('No data source is configured for ' + metricLabel.toLowerCase() + '. Set its source and URL in the theme settings.');
+					return;
+				}
+
+				setStatus('Loading ' + metricLabel.toLowerCase() + ' data…');
+				try {
+					const response = await window.fetch(config.url, {
+						credentials: /^https?:\/\//i.test(config.url) ? 'omit' : 'same-origin',
+						headers: { Accept: config.format === 'csv' ? 'text/csv, text/plain' : 'application/json' },
+						cache: 'no-store'
+					});
+					if (!response.ok) throw new Error('The country data endpoint returned HTTP ' + response.status + '.');
+					const parsed = config.format === 'csv'
+						? parseCsvData(await response.text())
+						: normalizeCountries(await response.json());
+					if (version !== requestVersion) return;
+					dataByCode = parsed.countries;
+					dataUpdatedAt = parsed.updatedAt;
+					renderCountries();
+				} catch (error) {
+					if (version !== requestVersion) return;
+					console.error('AJLII country map data could not be loaded.', error);
+					dataByCode = Object.create(null);
+					dataUpdatedAt = '';
+					renderCountries();
+					setStatus('Could not load ' + metricLabel.toLowerCase() + ' data: ' + error.message);
+				}
+			};
+
+			metricButtons.forEach(function (button) {
+				button.addEventListener('click', function () {
+					loadMetric(button.getAttribute('data-map-metric'));
+				});
+			});
+			root.querySelector('[data-map-zoom-in]').addEventListener('click', function () {
+				zoom = Math.min(5, zoom * 1.25);
+				updateZoom();
+			});
+			root.querySelector('[data-map-zoom-out]').addEventListener('click', function () {
+				zoom = Math.max(1, zoom / 1.25);
+				updateZoom();
+			});
+			root.querySelector('[data-map-zoom-reset]').addEventListener('click', function () {
+				zoom = 1;
+				updateZoom();
+			});
+
+			window.fetch(root.getAttribute('data-map-shapes-url'), { credentials: 'same-origin' })
+				.then(function (response) {
+					if (!response.ok) throw new Error('Map boundary data returned HTTP ' + response.status + '.');
+					return response.json();
+				})
+				.then(function (geoJson) {
+					if (!geoJson || !Array.isArray(geoJson.features)) throw new Error('Map boundary data is not a GeoJSON feature collection.');
+					geoJson.features.forEach(function (feature) {
+						const code = String(feature.properties && feature.properties.iso || '').toUpperCase();
+						const name = String(feature.properties && feature.properties.name || code);
+						if (!/^[A-Z]{2}$/.test(code) || !feature.geometry || !['Polygon', 'MultiPolygon'].includes(feature.geometry.type)) return;
+						const path = createSvgElement('path');
+						path.setAttribute('d', geometryPath(feature.geometry));
+						path.setAttribute('data-country-code', code);
+						path.setAttribute('data-value-bin', 'missing');
+						path.setAttribute('aria-hidden', 'true');
+						layer.appendChild(path);
+						featuresByCode[code] = { path: path, name: name };
+					});
+					loadMetric(currentMetric);
+				})
+				.catch(function (error) {
+					console.error('AJLII country map boundaries could not be loaded.', error);
+					setStatus('Could not load country map boundaries: ' + error.message);
+				});
+		});
+	};
+
 	const initLoginModal = function () {
 		const modalElement = document.getElementById('loginModal');
 		const modalApi = window.bootstrap && window.bootstrap.Modal;
@@ -94,39 +368,10 @@
 		const widget = document.querySelector('[data-ajlii-cookie-consent]');
 		const settingsButtons = document.querySelectorAll('[data-cookie-settings]');
 		const storageKey = 'ajliiCookieConsent.v1';
-		const noticeSeenKey = 'ajliiCookieNoticeSeen.v1';
 		const defaults = { necessary: true, performance: false, functional: false, targeting: false, updatedAt: null };
 		if (!widget) return;
 		const banner = widget.querySelector('.ajlii-cookie-banner');
 		const modal = widget.querySelector('[data-cookie-modal]');
-		let autoDismissTimer = null;
-
-		const noticeWasSeen = function () {
-			try {
-				return sessionStorage.getItem(noticeSeenKey) === '1';
-			} catch (error) {
-				return false;
-			}
-		};
-
-		const markNoticeSeen = function () {
-			try {
-				sessionStorage.setItem(noticeSeenKey, '1');
-			} catch (error) {}
-		};
-
-		const stopAutoDismiss = function () {
-			if (autoDismissTimer) {
-				window.clearTimeout(autoDismissTimer);
-				autoDismissTimer = null;
-			}
-		};
-
-		const dismissNotice = function () {
-			markNoticeSeen();
-			if (banner) banner.hidden = true;
-			if (!modal || modal.hidden) widget.hidden = true;
-		};
 
 		const storedValue = function () {
 			try {
@@ -160,12 +405,10 @@
 		};
 
 		const save = function (nextState) {
-			stopAutoDismiss();
 			state = Object.assign({}, defaults, nextState, { necessary: true, updatedAt: new Date().toISOString() });
 			try {
 				sessionStorage.setItem(storageKey, JSON.stringify(state));
 			} catch (error) {}
-			markNoticeSeen();
 			syncInputs();
 			publish();
 			if (banner) banner.hidden = true;
@@ -181,10 +424,9 @@
 		};
 
 		const openSettings = function () {
-			stopAutoDismiss();
 			syncInputs();
 			widget.hidden = false;
-			if (banner && !storedValue() && !noticeWasSeen()) banner.hidden = false;
+			if (banner) banner.hidden = Boolean(storedValue());
 			if (modal) modal.hidden = false;
 			const firstInput = widget.querySelector('[data-cookie-category]');
 			if (firstInput) firstInput.focus();
@@ -207,13 +449,6 @@
 				}
 				if (action === 'reject') {
 					save({ performance: false, functional: false, targeting: false });
-					return;
-				}
-				if (action === 'close') {
-					stopAutoDismiss();
-					dismissNotice();
-					if (modal) modal.hidden = true;
-					widget.hidden = true;
 					return;
 				}
 				const choices = {};
@@ -240,9 +475,8 @@
 			save: save
 		};
 
-		if (!storedValue() && !noticeWasSeen()) {
+		if (!storedValue()) {
 			openBanner();
-			autoDismissTimer = window.setTimeout(dismissNotice, 10000);
 		} else {
 			widget.hidden = true;
 			if (banner) banner.hidden = true;
@@ -560,6 +794,7 @@
 	ready(function () {
 		initHomepageSlider();
 		initLoginGuidelines();
+		initCountryMap();
 		initLoginModal();
 		initHeaderSearch();
 		initCookieConsent();

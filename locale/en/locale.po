@@ -698,6 +698,102 @@ msgstr "Research signals"
 msgid "plugins.themes.ajlii.discovery.note"
 msgstr "Signals are automated reading aids from visible article metadata and text. They do not replace peer review or editorial judgement."
 
+msgid "plugins.themes.ajlii.map.kicker"
+msgstr "Journal statistics"
+
+msgid "plugins.themes.ajlii.map.title"
+msgstr "Research and readership across Africa"
+
+msgid "plugins.themes.ajlii.map.intro"
+msgstr "Explore country-level counts supplied by the journal. Choose a measure to see its reported distribution."
+
+msgid "plugins.themes.ajlii.map.metric.authors"
+msgstr "Author affiliations"
+
+msgid "plugins.themes.ajlii.map.metric.readership"
+msgstr "Readership and downloads"
+
+msgid "plugins.themes.ajlii.map.metric.journalReach"
+msgstr "Journal reach"
+
+msgid "plugins.themes.ajlii.map.zoom"
+msgstr "Map zoom controls"
+
+msgid "plugins.themes.ajlii.map.zoomIn"
+msgstr "Zoom in"
+
+msgid "plugins.themes.ajlii.map.zoomOut"
+msgstr "Zoom out"
+
+msgid "plugins.themes.ajlii.map.zoomReset"
+msgstr "Reset"
+
+msgid "plugins.themes.ajlii.map.metrics"
+msgstr "Choose a map measure"
+
+msgid "plugins.themes.ajlii.map.countryData"
+msgstr "Country statistics"
+
+msgid "plugins.themes.ajlii.map.legend"
+msgstr "Map colour scale"
+
+msgid "plugins.themes.ajlii.map.lower"
+msgstr "Fewer"
+
+msgid "plugins.themes.ajlii.map.higher"
+msgstr "More"
+
+msgid "plugins.themes.ajlii.map.svgTitle"
+msgstr "Map of Africa showing journal statistics by country"
+
+msgid "plugins.themes.ajlii.map.svgDescription"
+msgstr "Country shapes are shaded according to the selected journal statistic. The accompanying list provides the country values."
+
+msgid "plugins.themes.ajlii.map.status.loading"
+msgstr "Loading country map…"
+
+msgid "plugins.themes.ajlii.map.option.enabled.label"
+msgstr "Show the country statistics map on the homepage"
+
+msgid "plugins.themes.ajlii.map.option.enabled.yes"
+msgstr "Yes"
+
+msgid "plugins.themes.ajlii.map.option.enabled.no"
+msgstr "No"
+
+msgid "plugins.themes.ajlii.map.source.api"
+msgstr "JSON API"
+
+msgid "plugins.themes.ajlii.map.source.json"
+msgstr "JSON file"
+
+msgid "plugins.themes.ajlii.map.source.csv"
+msgstr "CSV file"
+
+msgid "plugins.themes.ajlii.map.source.geolite"
+msgstr "GeoLite-backed API"
+
+msgid "plugins.themes.ajlii.map.option.authorsSource.label"
+msgstr "Author affiliation data format"
+
+msgid "plugins.themes.ajlii.map.option.authorsUrl.label"
+msgstr "Author affiliation data URL"
+
+msgid "plugins.themes.ajlii.map.option.readershipSource.label"
+msgstr "Readership data format"
+
+msgid "plugins.themes.ajlii.map.option.readershipUrl.label"
+msgstr "Readership data URL"
+
+msgid "plugins.themes.ajlii.map.option.journalReachSource.label"
+msgstr "Journal reach data format"
+
+msgid "plugins.themes.ajlii.map.option.journalReachUrl.label"
+msgstr "Journal reach data URL"
+
+msgid "plugins.themes.ajlii.map.option.sourceUrl.description"
+msgstr "Use a public HTTPS URL or a path on this OJS site. JSON and API sources must return the documented JSON object; CSV files need country and count columns. Sources must provide aggregate country counts only."
+
 msgid "plugins.themes.ajlii.ai.title"
 msgstr "AJLII Article Assistant"
 
