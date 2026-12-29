@@ -3849,6 +3849,26 @@ body.ajlii-wcag-bigCursor * {
 	margin-bottom: 0;
 }
 
+.ajlii-usage-statistics-articles {
+	margin-top: 1.5rem;
+}
+
+.ajlii-usage-statistics-articles h3 {
+	margin: 0 0 0.4rem;
+	color: var(--ajlii-ink);
+	font-size: 1.2rem;
+}
+
+.ajlii-usage-statistics-articles > p {
+	margin: 0.35rem 0 0;
+	color: var(--ajlii-muted);
+}
+
+.ajlii-usage-statistics-articles td:not(:first-child) {
+	text-align: right;
+	white-space: nowrap;
+}
+
 .ajlii-usage-statistics-empty {
 	margin-top: 1rem;
 	padding: 1rem;

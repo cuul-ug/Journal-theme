@@ -816,7 +816,7 @@ msgid "plugins.themes.ajlii.statistics.usage.title"
 msgstr "Article views and file downloads"
 
 msgid "plugins.themes.ajlii.statistics.usage.description"
-msgstr "Review article abstract views and file-galley views recorded by OJS."
+msgstr "Review abstract views and file-galley downloads recorded by OJS. These use the same publication statistics source as Article Statistics Display."
 
 msgid "plugins.themes.ajlii.statistics.usage.period"
 msgstr "Reporting period"
@@ -843,16 +843,37 @@ msgid "plugins.themes.ajlii.statistics.usage.abstractViews"
 msgstr "Abstract views"
 
 msgid "plugins.themes.ajlii.statistics.usage.fileViews"
-msgstr "File-galley views (PDF, HTML and other files)"
+msgstr "File-galley downloads (PDF, HTML and other files)"
 
 msgid "plugins.themes.ajlii.statistics.usage.periodColumn"
 msgstr "Period"
+
+msgid "plugins.themes.ajlii.statistics.usage.topArticlesTitle"
+msgstr "Most-used articles"
+
+msgid "plugins.themes.ajlii.statistics.usage.topArticlesDescription"
+msgstr "Top 10 articles by combined abstract views and galley downloads during the selected period."
+
+msgid "plugins.themes.ajlii.statistics.usage.articleColumn"
+msgstr "Article"
+
+msgid "plugins.themes.ajlii.statistics.usage.pdfDownloads"
+msgstr "PDF downloads"
+
+msgid "plugins.themes.ajlii.statistics.usage.htmlDownloads"
+msgstr "HTML downloads"
+
+msgid "plugins.themes.ajlii.statistics.usage.otherDownloads"
+msgstr "Other file downloads"
+
+msgid "plugins.themes.ajlii.statistics.usage.totalUsage"
+msgstr "Total usage"
 
 msgid "plugins.themes.ajlii.statistics.usage.noData"
 msgstr "No OJS usage-statistics events were recorded for this period. Check that usage-statistics collection and processing are enabled in OJS."
 
 msgid "plugins.themes.ajlii.statistics.usage.source"
-msgstr "These counts come from OJS publication usage records. Country-map counts are supplied separately and are not added to these totals."
+msgstr "These counts come from OJS publication usage records, the same source used by Article Statistics Display. Country-map counts are supplied separately and are not added to these totals."
 
 msgid "plugins.themes.ajlii.statistics.disabled"
 msgstr "The journal statistics dashboard is currently disabled."

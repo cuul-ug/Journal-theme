@@ -374,9 +374,10 @@ Features:
 - Zoom controls and source-unavailable states instead of invented zero values.
 - No client-side IP lookup or collection of geographic analytics.
 - Bundled Natural Earth country boundaries.
-- OJS-recorded abstract and file-galley views, filterable to the last 30, 90, or 365 days.
+- OJS-recorded abstract views and file-galley downloads, filterable to the last 30, 90, or 365 days.
+- A top-10 article breakdown of abstract views and PDF, HTML, and other galley downloads for the selected period.
 
-JSON/API feeds return a `countries` object keyed by ISO 3166-1 alpha-2 code and an optional `updatedAt` value. CSV feeds use `country,count` columns. The feed contract contains country totals, so the page does not claim to filter map data by time period. OJS usage totals come separately from its server-side `publicationStats` service; the page does not call the role-protected statistics API from a visitor's browser. See the README's [journal statistics dashboard setup](./README.md#journal-statistics-dashboard) section for endpoint formats and GeoLite server setup.
+JSON/API feeds return a `countries` object keyed by ISO 3166-1 alpha-2 code and an optional `updatedAt` value. CSV feeds use `country,count` columns. The feed contract contains country totals, so the page does not claim to filter map data by time period. OJS usage totals and per-article breakdowns come from the server-side `publicationStats` service used by Article Statistics Display; the page does not call the role-protected statistics API from a visitor's browser. OJS usage statistics must be enabled and processed for these figures to appear. See the README's [journal statistics dashboard setup](./README.md#journal-statistics-dashboard) section for endpoint formats and GeoLite server setup.
 
 ## Authority Links
 

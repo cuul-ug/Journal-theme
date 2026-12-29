@@ -73,6 +73,41 @@
 			{else}
 				<p class="ajlii-usage-statistics-empty" role="status">{translate key="plugins.themes.ajlii.statistics.usage.noData"}</p>
 			{/if}
+			<section class="ajlii-usage-statistics-articles" aria-labelledby="ajliiUsageStatsArticlesTitle">
+				<h3 id="ajliiUsageStatsArticlesTitle">{translate key="plugins.themes.ajlii.statistics.usage.topArticlesTitle"}</h3>
+				<p>{translate key="plugins.themes.ajlii.statistics.usage.topArticlesDescription"}</p>
+				{if $ajliiUsageStatsArticleRows}
+					<div class="table-responsive ajlii-usage-statistics-table-wrap">
+						<table class="table ajlii-usage-statistics-table">
+							<caption class="visually-hidden">{translate key="plugins.themes.ajlii.statistics.usage.topArticlesTitle"}</caption>
+							<thead>
+								<tr>
+									<th scope="col">{translate key="plugins.themes.ajlii.statistics.usage.articleColumn"}</th>
+									<th scope="col">{translate key="plugins.themes.ajlii.statistics.usage.abstractViews"}</th>
+									<th scope="col">{translate key="plugins.themes.ajlii.statistics.usage.pdfDownloads"}</th>
+									<th scope="col">{translate key="plugins.themes.ajlii.statistics.usage.htmlDownloads"}</th>
+									<th scope="col">{translate key="plugins.themes.ajlii.statistics.usage.otherDownloads"}</th>
+									<th scope="col">{translate key="plugins.themes.ajlii.statistics.usage.totalUsage"}</th>
+								</tr>
+							</thead>
+							<tbody>
+								{foreach from=$ajliiUsageStatsArticleRows item=usageStatsArticle}
+									<tr>
+										<th scope="row"><a href="{$usageStatsArticle.url|escape}">{$usageStatsArticle.title|escape}</a></th>
+										<td>{$usageStatsArticle.abstractViews|escape}</td>
+										<td>{$usageStatsArticle.pdfDownloads|escape}</td>
+										<td>{$usageStatsArticle.htmlDownloads|escape}</td>
+										<td>{$usageStatsArticle.otherDownloads|escape}</td>
+										<td>{$usageStatsArticle.totalUsage|escape}</td>
+									</tr>
+								{/foreach}
+							</tbody>
+						</table>
+					</div>
+				{else}
+					<p class="ajlii-usage-statistics-empty" role="status">{translate key="plugins.themes.ajlii.statistics.usage.noData"}</p>
+				{/if}
+			</section>
 			<p class="ajlii-usage-statistics-source">{translate key="plugins.themes.ajlii.statistics.usage.source"}</p>
 		</div>
 	</section>
