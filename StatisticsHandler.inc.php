@@ -122,7 +122,7 @@ class AJLIIStatisticsHandler extends Handler
 
             $articleUsageById[$submissionId] = [
                 'title' => $publication->getLocalizedFullTitle(null, 'text'),
-                'url' => $request->url($context->getPath(), 'article', 'view', $submission->getBestId()),
+                'url' => $request->url($context->getPath(), 'article', 'view', [$submission->getBestId()]),
                 'totalUsage' => (int) $usageTotal->{$metricColumn},
                 'abstractViews' => 0,
                 'pdfDownloads' => 0,
