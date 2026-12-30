@@ -199,7 +199,12 @@ $ErrorActionPreference = 'Stop'
 $root = (Get-Location).Path
 $stage = Join-Path $env:TEMP ("ajlii-ojs-" + [guid]::NewGuid().ToString('N'))
 $plugin = Join-Path $stage 'ajlii'
-$archivePath = Join-Path $root 'ajlii-ojs-theme.tar.gz'
+$releaseMatch = [regex]::Match((Get-Content -Raw -LiteralPath (Join-Path $root 'version.xml')), '<release>([^<]+)</release>')
+if (-not $releaseMatch.Success) {
+    throw 'Could not read the theme release from version.xml.'
+}
+$release = $releaseMatch.Groups[1].Value
+$archivePath = Join-Path $root "ajlii-ojs-theme-$release.tar.gz"
 
 try {
     New-Item -ItemType Directory -Path $plugin -Force | Out-Null
