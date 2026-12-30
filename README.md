@@ -104,6 +104,8 @@ This release is prepared for OJS 3.5.0-5 LTS and PHP 8.2+ environments. It uses 
 
 The shared interface uses a clear, content-first layout across journal pages while keeping the existing AJLII/CUUL colours. Plugin output keeps its own component styles: the theme does not force plugin tables into a different layout, clip page overflow, or set colours on every nested text element.
 
+Article and issue templates retain OJS extension hooks for article details, main content, individual references, article footers, and issue article summaries, so compatible plugins can add their own output.
+
 ## Journal Theme Standards
 
 The theme uses a restrained scholarly layout:

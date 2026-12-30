@@ -476,6 +476,7 @@ Features:
 - Abstract.
 - Galleys.
 - References.
+- OJS plugin extension hooks for article details, main content, individual references and footers, plus issue article summaries.
 - Licence terms.
 - Usage statistics chart when enabled.
 - Optional DOI-based online-attention score and source counts from an administrator-configured HTTPS endpoint.
