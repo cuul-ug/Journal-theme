@@ -72,8 +72,11 @@
 }
 
 .orcid_icon {
-	width: 24px;
-	height: 24px;
+	display: inline-block;
+	width: 1.1rem;
+	height: 1.1rem;
+	max-width: 1.1rem;
+	vertical-align: middle;
 }
 
 .article-details-author-orcid {
@@ -139,8 +142,8 @@
 }
 
 .article-details-references-value p {
-	overflow-x: hidden;
-	text-overflow: ellipsis;
+	overflow-wrap: anywhere;
+	word-break: normal;
 }
 
 @media (min-width: 992px) {

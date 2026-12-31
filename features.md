@@ -125,6 +125,10 @@ The map uses journal-configured aggregate API, JSON, or CSV feeds. It does not c
 
 The footer provides a standard open-access journal footer.
 
+It links to the public AJLII publication-updates policy page. The page content is editable in the theme's Website Appearance settings and explains the journal's processes for corrections, expressions of concern, retractions, preserving the publication record, and Crossmark/DOI status without claiming Crossmark participation before CUUL configures it.
+
+Article templates preserve the OJS article/plugin hooks and standard frontend script loading. Article summaries defer to the OJS DOI-in-summary hook to avoid duplicating a DOI link when that plugin is active.
+
 Features:
 
 - Journal title and scope.

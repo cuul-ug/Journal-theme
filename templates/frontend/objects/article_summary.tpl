@@ -67,13 +67,6 @@
 		</div>
 	{/if}
 
-	{if $doiObject}
-		{assign var="doiUrl" value=$doiObject->getData('resolvingUrl')|escape}
-		<div class="article-summary-doi">
-			<a href="{$doiUrl}">{$doiUrl}</a>
-		</div>
-	{/if}
-
 	{assign var="galleys" value=$publication->getData('galleys')}
 	{if !$hideGalleys && $galleys}
 		<div class="article-summary-galleys">

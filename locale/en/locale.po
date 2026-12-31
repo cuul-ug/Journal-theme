@@ -200,6 +200,30 @@ msgstr "For Readers"
 msgid "plugins.themes.ajlii.footer.forLibrarians"
 msgstr "For Librarians"
 
+msgid "plugins.themes.ajlii.footer.updatePolicy"
+msgstr "Corrections, retractions and Crossmark policy"
+
+msgid "plugins.themes.ajlii.updatePolicy.title"
+msgstr "Publication updates and Crossmark policy"
+
+msgid "plugins.themes.ajlii.updatePolicy.relatedLinks"
+msgstr "Related journal policies and contact"
+
+msgid "plugins.themes.ajlii.updatePolicy.editorialLink"
+msgstr "Editorial and publication policies"
+
+msgid "plugins.themes.ajlii.updatePolicy.contactLink"
+msgstr "Report an issue or contact the journal"
+
+msgid "plugins.themes.ajlii.updatePolicy.intro"
+msgstr "How AJLII handles corrections and other changes to the scholarly record."
+
+msgid "plugins.themes.ajlii.option.updatePolicy.label"
+msgstr "Publication updates and Crossmark policy"
+
+msgid "plugins.themes.ajlii.option.updatePolicy.description"
+msgstr "Editable, public policy page describing how AJLII handles corrections, expressions of concern, retractions and Crossmark. Confirm operational details before publication."
+
 msgid "plugins.themes.ajlii.homeLinks.title"
 msgstr "AJLII publishing and journal information"
 

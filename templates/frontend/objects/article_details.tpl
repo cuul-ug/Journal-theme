@@ -529,10 +529,6 @@
 			</div>
 		</div>
 
-		<div class="col-lg-12 order-lg-3 article-footer-hook">
-			{call_hook name="Templates::Article::Footer::PageFooter"}
-		</div>
-
 	</div>
 	{capture assign="ajliiArticleUrl"}{url page="article" op="view" path=$article->getBestId()}{/capture}
 	{capture assign="ajliiJournalTitle"}{translate key="plugins.themes.ajlii.journalTitle"}{/capture}

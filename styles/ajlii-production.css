@@ -50,6 +50,19 @@ img {
 	height: auto;
 }
 
+.article-details svg.orcid_icon {
+	display: inline-block;
+	width: 1.1rem;
+	height: 1.1rem;
+	max-width: 1.1rem;
+	vertical-align: middle;
+}
+
+.article-details-references-value p {
+	overflow-wrap: anywhere;
+	word-break: normal;
+}
+
 pre,
 code,
 .article-details-references-value,
@@ -1620,7 +1633,9 @@ a:focus {
 }
 
 .ajlii-register-plugin-output ul {
-	display: contents;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.65rem;
 	margin: 0;
 	padding: 0;
 	list-style: none;
@@ -1628,10 +1643,6 @@ a:focus {
 
 .ajlii-register-plugin-output li {
 	margin: 0;
-}
-
-.ajlii-register-plugin-output li > strong {
-	display: none;
 }
 
 .ajlii-register-plugin-output a[id^="openid-provider-"] {
@@ -4504,6 +4515,11 @@ body.ajlii-wcag-bigCursor * {
 	.ajlii-register-plugin-output {
 		align-items: stretch;
 		flex-direction: column;
+	}
+
+	.ajlii-register-plugin-output ul {
+		flex-direction: column;
+		width: 100%;
 	}
 
 	.ajlii-orcid-button,

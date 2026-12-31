@@ -104,7 +104,9 @@ This release is prepared for OJS 3.5.0-5 LTS and PHP 8.2+ environments. It uses 
 
 The shared interface uses a clear, content-first layout across journal pages while keeping the existing AJLII/CUUL colours. Plugin output keeps its own component styles: the theme does not force plugin tables into a different layout, clip page overflow, or set colours on every nested text element.
 
-Article and issue templates retain OJS extension hooks for article details, main content, individual references, article footers, and issue article summaries, so compatible plugins can add their own output.
+Article and issue templates retain OJS extension hooks for article details, main content, individual references, article footers, and article summaries. The shared footer uses OJS's standard frontend script loader so scripts registered by OJS and compatible plugins are not skipped.
+
+The footer and About page link to the editable publication-updates/Crossmark policy at the journal's `updatePolicy` page. Editors can update its multilingual rich-text content in `Settings` > `Website` > `Appearance`; the default policy explains corrections, expressions of concern, retractions, preservation of the original record, and Crossmark participation requirements without claiming Crossmark is active before CUUL configures it.
 
 ## Journal Theme Standards
 
@@ -192,7 +194,7 @@ Runtime assets are in `templates/`, `styles/`, `fonts/`, `locale/`, and `libs/`.
 
 ### Build an OJS upgrade TAR.GZ on Windows
 
-OJS's plugin uploader requires a `.tar.gz` archive, not a `.zip`. The uploaded release must also be newer than the installed plugin version. The archive must contain one top-level `ajlii/` folder and include `StatisticsHandler.inc.php` as well as the theme assets.
+OJS's plugin uploader requires a `.tar.gz` archive, not a `.zip`. The uploaded release must also be newer than the installed plugin version. The archive must contain one top-level `ajlii/` folder and include the custom handler files as well as the theme assets.
 
 Run this PowerShell command from the theme repository root. Increase the `<release>` value in `version.xml` before each subsequent OJS upgrade:
 
@@ -211,7 +213,7 @@ $archivePath = Join-Path $root "ajlii-ojs-theme-$release.tar.gz"
 try {
     New-Item -ItemType Directory -Path $plugin -Force | Out-Null
 
-    foreach ($file in @('AfricanJournalThemePlugin.inc.php', 'StatisticsHandler.inc.php', 'index.php', 'version.xml', 'LICENSE', 'README.md', 'features.md')) {
+    foreach ($file in @('AfricanJournalThemePlugin.inc.php', 'StatisticsHandler.inc.php', 'UpdatePolicyHandler.inc.php', 'index.php', 'version.xml', 'LICENSE', 'README.md', 'features.md')) {
         Copy-Item -LiteralPath (Join-Path $root $file) -Destination $plugin
     }
 
@@ -228,7 +230,7 @@ try {
     if ($LASTEXITCODE -ne 0) {
         throw 'Could not validate the OJS TAR.GZ package.'
     }
-    foreach ($required in @('ajlii/version.xml', 'ajlii/StatisticsHandler.inc.php')) {
+    foreach ($required in @('ajlii/version.xml', 'ajlii/StatisticsHandler.inc.php', 'ajlii/UpdatePolicyHandler.inc.php', 'ajlii/templates/frontend/pages/updatePolicy.tpl')) {
         if ($required -notin $entries) {
             throw "The package is missing required entry: $required"
         }

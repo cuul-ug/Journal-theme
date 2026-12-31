@@ -33,6 +33,7 @@
 			<p>&copy; {$smarty.now|date_format:"Y"} {translate key="plugins.themes.ajlii.publisher"}. {translate key="plugins.themes.ajlii.footer.copyright"}</p>
 			<p class="site-footer-issn">{translate key="plugins.themes.ajlii.issn.label"}: {$ajliiIssn|escape}</p>
 			<p>{translate key="plugins.themes.ajlii.footer.hostedOn"} <a href="{url page="about" op="aboutThisPublishingSystem"}">Open Journal Systems</a>.</p>
+			<a href="{url page="updatePolicy"}">{translate key="plugins.themes.ajlii.footer.updatePolicy"}</a>
 			<button type="button" class="site-footer-cookie-settings" data-cookie-settings aria-haspopup="dialog" aria-controls="ajliiCookieConsent">{translate key="plugins.themes.ajlii.cookie.settings"}</button>
 			{if $pageFooter}
 				<div class="site-footer-custom">
@@ -248,7 +249,7 @@
 	</div>
 </div>
 
-{load_script context="frontend" scripts=$scripts}
+{load_script context="frontend"}
 
 {call_hook name="Templates::Common::Footer::PageFooter"}
 </body>

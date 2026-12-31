@@ -54,6 +54,7 @@
 			<ul>
 				<li><a href="{url page="about" op="contact"}">{translate key="plugins.themes.ajlii.footer.contact"}</a></li>
 				<li><a href="{url page="about" op="privacy"}">{translate key="plugins.themes.ajlii.footer.privacyPolicy"}</a></li>
+				<li><a href="{url page="updatePolicy"}">{translate key="plugins.themes.ajlii.footer.updatePolicy"}</a></li>
 				<li><button type="button" data-cookie-settings>{translate key="plugins.themes.ajlii.footer.cookiePolicy"}</button></li>
 				<li><a href="{url page="about"}">{translate key="plugins.themes.ajlii.information.legalNotice"}</a></li>
 				<li><a href="{url page="about"}">{translate key="plugins.themes.ajlii.information.accessibility"}</a></li>

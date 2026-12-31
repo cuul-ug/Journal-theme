@@ -21,4 +21,6 @@
 	{include file="frontend/objects/article_details.tpl"}
 </div><!-- .page -->
 
+{call_hook name="Templates::Article::Footer::PageFooter"}
+
 {include file="frontend/components/footer.tpl"}

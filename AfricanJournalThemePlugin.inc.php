@@ -22,6 +22,7 @@ class AfricanJournalThemePlugin extends ThemePlugin
 {
     private string $defaultEditorialPolicies = '';
     private string $defaultSubmissionGuidelines = '';
+    private string $defaultUpdatePolicy = '';
 
     public function register($category, $path, $mainContextId = null)
     {
@@ -36,13 +37,23 @@ class AfricanJournalThemePlugin extends ThemePlugin
     {
         $page = &$args[0];
         $handler = &$args[3];
-        if ($page !== 'statistics' || !$this->getEnabled()) {
+        if (!$this->getEnabled()) {
             return false;
         }
 
-        require_once __DIR__ . '/StatisticsHandler.inc.php';
-        $handler = new AJLIIStatisticsHandler($this);
-        return true;
+        if ($page === 'statistics') {
+            require_once __DIR__ . '/StatisticsHandler.inc.php';
+            $handler = new AJLIIStatisticsHandler($this);
+            return true;
+        }
+
+        if ($page === 'updatePolicy') {
+            require_once __DIR__ . '/UpdatePolicyHandler.inc.php';
+            $handler = new AJLIIUpdatePolicyHandler($this);
+            return true;
+        }
+
+        return false;
     }
 
     /**
@@ -344,6 +355,39 @@ POLICIES;
             'toolbar' => 'formatselect | bold italic | bullist numlist | link',
         ]);
 
+        $defaultUpdatePolicy = <<<'POLICY'
+<p>This policy explains how the African Journal of Library and Information Innovations (AJLII), published by the Consortium of Uganda University Libraries (CUUL), handles material changes to the scholarly record after publication. It applies to articles, reviews, editorial content and other scholarly material published by AJLII.</p>
+<p>For peer review, research ethics, authorship and publication-integrity procedures, consult the AJLII editorial and publication policies. Readers may report a suspected error, ethical concern or misleading record through the journal's Contact page. Reports should identify the publication, describe the concern and include supporting information where available. The journal will acknowledge and assess reports fairly, protect confidential information where possible and give affected authors an opportunity to respond.</p>
+<h2>When a published record may be updated</h2>
+<p>AJLII may publish a correction when a verified error affects the accuracy, attribution, interpretation or usability of a work but does not invalidate its central findings. A correction notice will identify the affected work and explain the change. Minor typographical or formatting changes that do not alter meaning may be corrected in the online file without a separate notice; material changes will be documented.</p>
+<p>An expression of concern may be issued when a credible question about the reliability or integrity of a publication is under investigation and the available evidence does not yet support a final correction or retraction. An expression of concern is reviewed when new evidence becomes available and is updated or resolved with a linked notice.</p>
+<p>AJLII may retract a work when reliable evidence establishes serious problems that substantially undermine its findings or integrity, including fabricated or falsified research, plagiarism, material ethical breaches, or duplicate publication that misleads the scholarly record. Retraction is not a penalty for honest disagreement or a request to remove inconvenient results. The journal assesses each case on its evidence, applicable ethical standards and the opportunity for affected parties to respond.</p>
+<h2>How changes are assessed and published</h2>
+<ol>
+<li>The editorial office records the report and screens it for relevance, sufficient detail and any immediate risk to readers or research participants.</li>
+<li>The editor gathers relevant records, consults independent expertise or institutions when appropriate, and gives affected authors a reasonable opportunity to respond. Conflicted editors recuse themselves.</li>
+<li>The editor and publisher decide whether a correction, expression of concern, retraction, or no change is warranted. The decision and its reasons are documented.</li>
+<li>When action is required, AJLII publishes a dated notice that identifies and links to the affected work, describes the reason and scope of the action, and names the correction or retraction status clearly.</li>
+<li>AJLII updates the online record and, where applicable, deposits corresponding metadata updates with DOI registration and indexing services. The journal preserves links between the notice and the original publication.</li>
+</ol>
+<h2>Preservation and versions</h2>
+<p>AJLII does not silently replace or erase a published scholarly record. The original version and its DOI remain identifiable and accessible alongside any correction or retraction notice, except where access must be restricted for a legal, privacy, safety or other compelling reason. If a file must be replaced to prevent harm or meet a legal obligation, the article record will explain that action and retain bibliographic and version information to the extent permitted.</p>
+<p>New versions, notices and their effective dates are linked so that readers can distinguish the original publication from subsequent changes. Retraction notices remain attached to the record; a retracted work is not represented as valid research merely because its file remains available for the scholarly record.</p>
+<h2>Crossmark and DOI registration</h2>
+<p>Crossmark is a Crossref service that can help readers check whether a publication has updates. AJLII will display a Crossmark button only if CUUL has enabled Crossmark participation and deposited the required metadata for the relevant content. This policy page by itself does not indicate that Crossmark is active, and the absence of a button does not mean that a work has never been updated.</p>
+<p>Before representing this page as a Crossmark policy page for participation, CUUL will assign it a persistent DOI, register that DOI with Crossref, and maintain the page and policy details. Where Crossmark is implemented, clicking its button will provide the status information deposited for that work. Readers should also use the article record and linked notices for the authoritative details of a correction, expression of concern or retraction.</p>
+<h2>Review of this policy</h2>
+<p>The publisher reviews this policy when editorial practice, applicable standards or the journal's Crossref services change. The current version is maintained on this page. Questions or reports may be sent through the journal's contact page.</p>
+POLICY;
+        $this->defaultUpdatePolicy = $defaultUpdatePolicy;
+        $this->addOption('updatePolicy', 'FieldRichTextarea', [
+            'label' => __('plugins.themes.ajlii.option.updatePolicy.label'),
+            'description' => __('plugins.themes.ajlii.option.updatePolicy.description'),
+            'isMultilingual' => true,
+            'default' => ['en_US' => $defaultUpdatePolicy],
+            'toolbar' => 'formatselect | bold italic | bullist numlist | link',
+        ]);
+
         $defaultSubmissionGuidelines = <<<'GUIDELINES'
 <p>AJLII welcomes original scholarship in library and information science and related fields. Before submitting, confirm that your work is within the journal's scope, is not under review elsewhere, and has approval from all listed authors.</p>
 <h3>Prepare your submission</h3>
@@ -641,6 +685,7 @@ GUIDELINES;
                 'ajliiJournalUrl' => $request->url(null, 'index'),
                 'ajliiEditorialPolicies' => $this->getLocalizedOptionWithFallback('editorialPolicies', $this->defaultEditorialPolicies),
                 'ajliiSubmissionGuidelines' => $this->getLocalizedOptionWithFallback('submissionGuidelines', $this->defaultSubmissionGuidelines),
+                'ajliiUpdatePolicy' => $this->getLocalizedOptionWithFallback('updatePolicy', $this->defaultUpdatePolicy),
                 'ajliiAltmetricEndpoint' => trim((string) $this->getOption('altmetricEndpoint')),
                 'ajliiIssn' => '3136-6562',
                 'ajliiIssns' => array_values($issns),

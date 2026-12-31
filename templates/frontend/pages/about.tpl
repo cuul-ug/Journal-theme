@@ -32,6 +32,7 @@
 				<section id="ajliiPublicationPolicies" class="page-content ajlii-editorial-policies">
 					{$ajliiEditorialPolicies|strip_unsafe_html}
 				</section>
+				<p><a href="{url page="updatePolicy"}">{translate key="plugins.themes.ajlii.footer.updatePolicy"}</a></p>
 			</div>
 		</div>
 	{/if}
